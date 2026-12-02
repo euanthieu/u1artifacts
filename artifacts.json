@@ -1,4 +1,13 @@
 {
   "siteUrl": "https://u1artifacts.vercel.app",
-  "artifacts": {}
+  "artifacts": {
+    "mapvot": {
+      "title": "MapVot v4 Prototype",
+      "description": "",
+      "visibility": "private",
+      "code": "ZMXCE5T9",
+      "added": "2026-12-02",
+      "updated": "2026-12-02"
+    }
+  }
 }
