@@ -8,6 +8,14 @@
       "code": "ZMXCE5T9",
       "added": "2026-12-02",
       "updated": "2026-12-02"
+    },
+    "biblenprayer": {
+      "title": "BibleNPrayer",
+      "description": "",
+      "visibility": "private",
+      "code": "H6VAJDJH",
+      "added": "2026-12-02",
+      "updated": "2026-12-02"
     }
   }
 }

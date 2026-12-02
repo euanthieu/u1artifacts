@@ -1,0 +1,1682 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>BibleNPrayer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=DM+Mono:wght@500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<style>
+/* Layout: intro notes + the live phone side by side, then a strip of screen stills, then what the meeting agreed with build status. The app inside the phone: light, photo-forward, espresso pill buttons. Single light look, deliberately. */
+:root{
+  --pg-bg:#EAE5DF; --pg-ink:#2B2421; --pg-muted:#766B65; --pg-dim:#9A8F88; --pg-card:rgba(255,255,255,.72); --pg-line:rgba(61,49,44,.12); --pg-acc:#3D312C;
+  --done:#3F7D4E; --part:#A8741F; --todo:#8C827C;
+  --ground:#E9E5E1; --bg:#F5F3F0; --card:#FFFFFF; --soft:#EFEBE7;
+  --ink:#2B2421; --espresso:#3D312C; --muted:#8C827C; --line:#E6E1DC;
+  --star:#F2B33D; --good:#4E8A5C; --warm:#C9875E;
+  --f-ui:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-word:"Newsreader", Georgia, "Times New Roman", serif;
+  --f-mono:"DM Mono", ui-monospace, Consolas, monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--pg-bg)}
+body{color:var(--pg-ink);font-family:var(--f-ui);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 56px;
+  background:radial-gradient(1000px 700px at 8% -10%,#F7F2EC,transparent 60%),radial-gradient(900px 640px at 100% 25%,#DED4CA,transparent 65%),var(--pg-bg);
+  background-attachment:fixed;overflow-x:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--pg-acc);outline-offset:2px}
+h1,h2,h3{margin:0;text-wrap:balance;letter-spacing:-.02em}
+p{margin:0}
+.mono{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+
+/* ---------- page ---------- */
+.wrap{max-width:1180px;margin:0 auto}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px 56px;align-items:start;padding-top:36px}
+.intro{display:flex;flex-direction:column;gap:18px;max-width:500px;justify-self:end;padding-top:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.brand small{font-family:var(--f-mono);font-size:11px;color:#fff;background:var(--pg-acc);padding:2px 7px;border-radius:6px;letter-spacing:.06em}
+.logo{width:24px;height:24px;border-radius:7px;background:var(--pg-acc);display:grid;place-items:center;color:#F5EDE4}
+.intro h1{font-size:clamp(32px,4vw,46px);line-height:1.04;font-weight:800;letter-spacing:-.035em}
+.intro h1 em{font-style:italic;font-family:var(--f-word);font-weight:500;letter-spacing:-.01em;color:#8A5A3E}
+.intro > p{color:var(--pg-muted);max-width:52ch}
+.changes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.changes li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:14px;color:var(--pg-muted)}
+.changes li b{color:var(--pg-ink);font-weight:700}
+.changes li > span:first-child{color:var(--pg-acc);margin-top:2px}
+.changes svg{width:18px;height:18px}
+.try{display:flex;flex-direction:column;gap:8px}
+.try-l{color:var(--pg-dim)}
+.try-row{display:flex;flex-wrap:wrap;gap:8px}
+.try-b{height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--pg-line);background:var(--pg-card);font-size:13px;font-weight:600}
+.try-b:hover{border-color:rgba(61,49,44,.35)}
+.try-b.on{background:var(--pg-acc);border-color:var(--pg-acc);color:#fff}
+.hint{color:var(--pg-dim);font-size:12.5px}
+.phone-fit{position:relative;justify-self:start}
+.phone{position:absolute;left:0;top:0;width:414px;height:868px;transform-origin:0 0;border-radius:60px;padding:12px;
+  background:linear-gradient(145deg,#F7F5F3,#CFC8C2 45%,#F1EEEB);box-shadow:0 0 0 1.5px #FFFFFF inset,0 40px 90px -24px rgba(61,49,44,.45),0 0 120px -30px rgba(201,135,94,.35)}
+.phone::after{content:"";position:absolute;top:24px;left:50%;width:118px;height:34px;margin-left:-59px;border-radius:20px;background:#0E0B0A;z-index:60}
+.screens,.mt{max-width:1180px;margin:64px auto 0;display:flex;flex-direction:column;gap:20px}
+.sc-head,.mt-head>div{display:flex;flex-direction:column;gap:6px;max-width:640px}
+.sc-head h2,.mt-head h2{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.03em}
+.sc-head p,.mt-head p{color:var(--pg-muted);font-size:14px}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(174px,1fr));gap:28px 18px}
+.shot{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;cursor:pointer;border-radius:20px}
+.shot:focus-visible{outline:2px solid var(--pg-acc);outline-offset:4px}
+.shot-f{position:relative;width:174px;height:365px;flex:none;transition:transform .2s}
+.shot:hover .shot-f{transform:translateY(-3px)}
+.shot-f .phone{transform:scale(.42)}
+.shot-f *{animation:none!important}
+.shot b{font-size:14px;font-weight:700}
+.shot small{color:var(--pg-muted);font-size:12px;max-width:24ch;line-height:1.35}
+.mt-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+.mt-open{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:var(--pg-acc);color:#fff;font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap}
+.mt-key{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12.5px;color:var(--pg-muted)}
+.mt-key span{display:inline-flex;align-items:center;gap:6px}
+.mt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.mt-c{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:18px;background:var(--pg-card);border:1px solid var(--pg-line)}
+.mt-c-h{display:flex;align-items:center;gap:10px}
+.mt-n{font-family:var(--f-mono);font-size:11px;color:var(--pg-dim)}
+.mt-c h3{font-size:16px;font-weight:700;line-height:1.25;flex:1}
+.mt-c p{font-size:13.5px;color:var(--pg-muted);line-height:1.5}
+.mt-c p b{color:var(--pg-ink)}
+.st{flex:none;font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px}
+.st.done{background:rgba(63,125,78,.13);color:var(--done)}
+.st.part{background:rgba(168,116,31,.14);color:var(--part)}
+.st.todo{background:rgba(140,130,124,.14);color:var(--todo)}
+.mt-go{align-self:flex-start;margin-top:auto;height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(61,49,44,.25);color:var(--pg-acc);font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.mt-go:hover{background:rgba(61,49,44,.06)}
+.mt-go.off{color:var(--pg-dim);border-color:var(--pg-line);cursor:default}
+.mt-q{padding:14px 16px;border-radius:16px;border:1px dashed rgba(61,49,44,.3);color:var(--pg-muted);font-size:13.5px}
+.mt-q b{color:var(--pg-ink)}
+.dl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.dl-c{padding:16px;border-radius:18px;background:var(--pg-card);border:1px solid var(--pg-line);display:flex;flex-direction:column;gap:8px}
+.dl-c h3{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.dl-c .when{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--pg-dim)}
+.dl-c ul{margin:0;padding-left:18px;color:var(--pg-muted);font-size:13px;display:flex;flex-direction:column;gap:4px}
+.dl-c li b{color:var(--pg-ink)}
+.chg{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;background:rgba(168,116,31,.14);color:var(--part);padding:1px 6px;border-radius:5px;margin-left:4px;white-space:nowrap}
+.foot{max-width:1180px;margin:40px auto 0;color:var(--pg-dim);font-size:12px}
+@media (max-width:900px){.stage{grid-template-columns:1fr}.intro{justify-self:stretch;max-width:none}.phone-fit{justify-self:center}}
+
+/* ================= the app (inside the phone) ================= */
+.app{width:390px;height:844px;border-radius:48px;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;position:relative;overflow:hidden;isolation:isolate;font-size:14px;line-height:1.45;text-align:left}
+.app h1,.app h2,.app h3{font-weight:600}
+.app h1{font-size:30px;line-height:1.05}
+.app h2{font-size:19px;line-height:1.2}
+.app h3{font-size:16px;line-height:1.25}
+.sbar{position:absolute;top:0;left:0;right:0;height:52px;padding:18px 34px 0 40px;display:flex;justify-content:space-between;font-weight:700;font-size:15px;z-index:35;pointer-events:none;color:var(--ink)}
+.sbar.on-photo{color:var(--ink)}
+.sb-r{display:flex;gap:4px;align-items:center}
+.sb-r i{display:block;background:currentColor;border-radius:2px}
+.screen{flex:1;overflow-y:auto;padding:58px 18px 120px;display:flex;flex-direction:column;gap:24px;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.row{display:flex;align-items:center;gap:10px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.tnum{font-variant-numeric:tabular-nums}
+.link{font-size:13px;font-weight:500;color:var(--muted);display:inline-flex;align-items:center;gap:2px}
+
+.top{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:10px}
+.top .ttl{text-align:center;font-weight:600;font-size:17px}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#D9B79B,#9C6B52);display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.circle-btn{color:var(--ink);width:40px;height:40px;border-radius:50%;background:var(--card);display:grid;place-items:center;border:1px solid var(--line)}
+.title-block .kicker{font-size:13px;color:var(--muted);font-weight:500}
+.title-block h1{margin-top:4px}
+
+.photo{position:relative;border-radius:24px;overflow:hidden;background:var(--soft);isolation:isolate}
+.photo > svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,14,12,.08) 0%,rgba(20,14,12,.3) 40%,rgba(20,14,12,.78))}
+.feature{min-height:250px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.pill{display:inline-flex;align-items:center;gap:5px;background:rgba(30,24,22,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:500;padding:6px 11px;border-radius:999px}
+.pill.light{background:#fff;color:var(--ink);font-weight:600}
+.pill svg{color:var(--star)}
+.feature blockquote{margin:0;font-family:var(--f-word);font-size:24px;line-height:1.15;font-weight:500}
+.feature .cap{font-size:12.5px;opacity:.85;margin-top:4px}
+.hscroll{display:flex;gap:12px;overflow-x:auto;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.hscroll::-webkit-scrollbar{display:none}
+.tile{flex:none;width:150px;text-align:left;display:flex;flex-direction:column;gap:8px;scroll-snap-align:start}
+.tile .photo{height:150px;border-radius:20px;padding:10px;display:flex;justify-content:flex-end;align-items:flex-start}
+.tile .photo::after{background:none}
+.tile h3{font-size:14.5px}
+.tile p{font-size:12px;color:var(--muted);line-height:1.35}
+
+.panel{background:var(--card);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:14px;border:1px solid var(--line)}
+.bar{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.bar > i{display:block;height:100%;border-radius:3px;background:var(--espresso)}
+.big-num{font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.level{align-items:center;text-align:center}
+.level .lv{font-size:13px;color:var(--muted);font-weight:500}
+.level h2{font-size:26px;margin-top:-6px}
+.steps{display:flex;align-items:center;justify-content:center;width:100%}
+.steps .s{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--muted);background:var(--card);position:relative;flex:none}
+.steps .s.done{color:var(--ink)}
+.steps .s.cur{background:var(--espresso);color:#fff;border-color:var(--espresso)}
+.steps .s.cur::before{content:"";position:absolute;top:-12px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--espresso)}
+.steps .ln{flex:1;max-width:28px;height:1px;background:var(--line)}
+.level-stats{display:grid;grid-template-columns:1fr 1fr;width:100%;border-top:1px solid var(--line);padding-top:12px}
+.level-stats div{font-size:12.5px;color:var(--muted);text-align:left;padding:0 6px}
+.level-stats div + div{border-left:1px solid var(--line);padding-left:14px}
+.level-stats b{color:var(--ink);font-weight:600}
+.lb{display:flex;flex-direction:column}
+.lb-row{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.lb-row:last-child{border:0}
+.lb-row .n{font-weight:600;color:var(--muted)}
+.lb-row.me .n,.lb-row.me b{color:var(--ink)}
+.you{font-size:11px;font-weight:600;background:var(--soft);padding:2px 7px;border-radius:999px;margin-left:4px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:14px 20px;font-weight:600;font-size:14.5px;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn-dark{background:var(--espresso);color:#fff}
+.btn-white{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn-plain{color:var(--ink)}
+.btn-sm{padding:9px 14px;font-size:13px}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.icon-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--soft);flex:none}
+.icon-btn.play{background:var(--espresso);color:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chip{flex:none;padding:8px 15px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:500;font-size:13px;color:var(--muted)}
+.chip.on{background:var(--espresso);color:#fff;border-color:var(--espresso)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--soft);border-radius:999px;padding:4px}
+.seg button{padding:10px;border-radius:999px;font-weight:600;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--warm);color:#fff;font-size:11px;font-weight:700}
+
+.book{display:grid;grid-template-columns:64px 1fr auto;gap:4px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px 14px 10px 10px;text-align:left;width:100%}
+.book .photo{width:64px;height:64px;border-radius:14px;grid-row:span 2}
+.book .photo::after{background:none}
+.book .bar{grid-column:2/-1}
+.verse{display:grid;grid-template-columns:24px 1fr;gap:10px;text-align:left;width:100%;padding:12px 10px;border-radius:16px}
+.verse:hover{background:var(--card)}
+.verse .vn{font-weight:600;color:var(--muted);font-size:13px;padding-top:4px}
+.verse .vt{font-family:var(--f-word);font-size:var(--vf,19px);line-height:1.35}
+.verse.playing{background:var(--card);box-shadow:inset 3px 0 0 var(--espresso)}
+.vtag{margin-top:6px;font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.vtag.need{color:var(--warm);font-weight:600}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--good)}
+.vtag.need .dot{background:var(--warm)}
+.ch-hero{min-height:170px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;gap:2px;margin-top:-4px}
+.ch-hero h1{font-size:28px}
+
+.req{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px;text-align:left;width:100%}
+.req h3{font-size:17px}
+.who{font-size:12px;color:var(--muted)}
+.ring{--p:.5;width:42px;height:42px;border-radius:50%;flex:none;background:conic-gradient(var(--espresso) calc(var(--p)*360deg),var(--soft) 0);display:grid;place-items:center}
+.ring span{width:34px;height:34px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:11px;font-weight:700}
+.faces{display:flex}
+.face{width:26px;height:26px;border-radius:50%;border:2px solid var(--card);margin-left:-8px;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff}
+.face:first-child{margin-left:0}
+.wave-mini{display:flex;gap:2px;align-items:center;height:22px;flex:1;min-width:0;overflow:hidden}
+.wave-mini i{display:block;width:3px;flex:none;border-radius:2px;background:#CFC7C1}
+.wave-mini.on i{background:var(--espresso)}
+.voice{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 12px 8px 8px}
+.voice .nm{font-weight:600;font-size:13px}
+.voice .sub{font-size:11.5px;color:var(--muted)}
+.like{display:flex;align-items:center;gap:4px;font-weight:600;font-size:13px;color:var(--muted);padding:6px 8px;border-radius:999px}
+.like.on{color:#C4553F}
+.top-pill{font-size:10.5px;font-weight:600;color:#fff;background:var(--espresso);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.top-pill.ok{background:var(--good)}
+.fab{position:absolute;right:18px;bottom:98px;z-index:5;box-shadow:0 10px 24px rgba(61,49,44,.3)}
+
+.wallet{min-height:170px;padding:18px;color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.wallet .big-num{font-size:46px}
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pack{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.pack b{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.pack small{font-size:11.5px;color:var(--muted)}
+.pack .price{margin-top:6px;font-weight:600;font-size:13px;background:var(--soft);padding:4px 10px;border-radius:999px}
+.act{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.act:last-child{border:0}
+.act .amt{font-weight:600;grid-row:span 2;align-self:center}
+.act .amt.plus{color:var(--good)}
+.act small{color:var(--muted);font-size:12px}
+
+.nav{position:absolute;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:8px 10px 0}
+.nav-in{display:grid;grid-template-columns:repeat(5,1fr)}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font-size:11px;font-weight:500;color:#A79E98}
+.nav button.on{color:var(--ink);font-weight:600}
+.nav svg{width:22px;height:22px}
+.home-ind{width:134px;height:5px;border-radius:3px;background:var(--ink);margin:10px auto 8px}
+
+.np{position:absolute;left:12px;right:12px;bottom:100px;z-index:7;background:var(--espresso);color:#fff;border-radius:22px;padding:10px 10px 10px 12px;display:flex;align-items:center;gap:12px;box-shadow:0 12px 30px rgba(43,36,33,.35)}
+.np .t{flex:1;min-width:0}
+.np .t b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np .t span{font-size:12px;opacity:.75;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np .icon-btn{background:rgba(255,255,255,.14);color:#fff}
+.np .eq{display:flex;gap:2px;align-items:flex-end;height:18px;width:22px;flex:none;padding-left:4px}
+.np .eq i{width:3px;background:#fff;border-radius:1px;animation:eq .9s infinite ease-in-out}
+.np .eq i:nth-child(2){animation-delay:-.3s}.np .eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{0%,100%{height:4px}50%{height:18px}}
+
+.scrim{position:absolute;inset:0;background:rgba(30,24,22,.4);z-index:20;display:flex;align-items:flex-end;animation:fade .2s}
+.sheet{width:100%;max-height:88%;overflow-y:auto;background:var(--bg);border-radius:30px 30px 0 0;padding:10px 20px 28px;display:flex;flex-direction:column;gap:18px;animation:up .25s ease-out;scrollbar-width:none}
+.grab{width:40px;height:5px;border-radius:3px;background:#D5CEC8;margin:0 auto}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.close{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none}
+.verse-big{font-family:var(--f-word);font-size:26px;line-height:1.3}
+.kicker{font-size:12.5px;color:var(--muted);font-weight:500}
+@keyframes up{from{transform:translateY(30px);opacity:.4}}
+@keyframes fade{from{opacity:0}}
+
+.rec{display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:24px}
+.rec canvas{width:100%;height:56px}
+.mic{width:80px;height:80px;border-radius:50%;background:var(--espresso);color:#fff;display:grid;place-items:center;position:relative}
+.mic.live{animation:pulse 1.2s infinite}
+.mic > svg:not(.mic-ring){width:30px;height:30px}
+.mic-ring{position:absolute;left:-8px;top:-8px;width:96px;height:96px;transform:rotate(-90deg)}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(61,49,44,.08)}}
+.timer{font-size:22px;font-weight:600}
+.note{font-size:12px;color:var(--muted);text-align:center}
+.field{width:100%;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:14px 16px;font-size:15px}
+.field::placeholder{color:#A79E98}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.sw{width:46px;height:28px;border-radius:14px;background:#DDD6D0;position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw.on{background:var(--espresso)}
+.sw.on::after{left:21px}
+.amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.amounts button{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 0;font-weight:600}
+.amounts button.on{background:var(--espresso);color:#fff;border-color:var(--espresso)}
+.amounts button[disabled]{opacity:.35}
+.sum-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sum-row:last-child{border:0}
+.done-mark{width:68px;height:68px;border-radius:50%;background:var(--espresso);color:#fff;display:grid;place-items:center;margin:0 auto}
+
+.welcome{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:space-between;background:#9DB0B4;isolation:isolate}
+.welcome > svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.welcome h1{font-size:44px!important;line-height:1!important;text-align:center;letter-spacing:-.035em;color:var(--ink);padding:100px 24px 0}
+.welcome .tag{text-align:center;color:var(--ink);opacity:.75;margin-top:10px;font-size:14px}
+.auth{margin:0 14px 22px;background:var(--card);border-radius:30px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.auth .or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:8px 0 6px;justify-content:center;border-top:1px solid var(--line);padding-top:14px}
+.socials{display:flex;justify-content:center;gap:16px}
+.socials button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:var(--card)}
+
+.toast{position:absolute;left:50%;top:58px;transform:translateX(-50%);z-index:40;background:var(--espresso);color:#fff;font-weight:500;padding:10px 16px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.2);max-width:90%;text-align:center;animation:fade .2s;font-size:13px}
+.proto{font-size:11.5px;color:var(--muted);text-align:center}
+/* V3 additions */
+.fontc{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.fontc button{width:38px;height:34px;border-radius:999px;font-family:var(--f-word);font-weight:500;display:grid;place-items:center}
+.fontc button.on{background:var(--espresso);color:#fff}
+.next-cta{display:flex;align-items:center;gap:12px;background:var(--espresso);color:#fff;border-radius:22px;padding:14px 14px 14px 16px;text-align:left;width:100%}
+.next-cta .k{font-size:12px;opacity:.75}
+.next-cta b{display:block;font-size:16px;font-weight:600}
+.next-cta .go{margin-left:auto;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:none}
+.next-cta.calm{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.next-cta.calm .go{background:var(--soft)}
+.vtag.mine{color:var(--ink);font-weight:600}
+.vtag.mine .dot{background:var(--espresso)}
+.reasons{display:flex;flex-direction:column;gap:8px}
+.reasons button{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 16px;font-weight:500;text-align:left}
+.reasons button.on{border-color:var(--espresso);box-shadow:inset 0 0 0 1px var(--espresso)}
+.flag-btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#A0503C;padding:8px 2px}
+.flag-btn svg{width:15px;height:15px}
+.full-note{display:flex;gap:10px;align-items:flex-start;background:#F4ECE4;border-radius:18px;padding:12px 14px;font-size:13px;color:#6D5446}
+.full-note b{color:var(--ink)}
+.cap{font-size:11px;font-weight:700;color:var(--muted);background:var(--soft);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.cap.full{background:#F4ECE4;color:#8A5A3E}
+.hist{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.hist h3{font-size:16px}
+.status{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.status.answered{background:rgba(78,138,92,.14);color:var(--good)}
+.status.praying{background:#F4ECE4;color:#8A5A3E}
+.hist .meta{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px}
+.hist .acts{display:flex;gap:8px;flex-wrap:wrap}
+.keep-note{font-size:12px;color:var(--muted);background:var(--soft);border-radius:14px;padding:10px 12px;line-height:1.45}
+.adm{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.adm.resolved{opacity:.6}
+.cnt{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:54px;height:54px;border-radius:16px;background:#F4ECE4;color:#8A5A3E;flex:none}
+.cnt b{font-size:22px;line-height:1;font-weight:700}
+.cnt small{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.rchips{display:flex;flex-wrap:wrap;gap:6px}
+.rchips span{font-size:11.5px;background:var(--soft);padding:4px 9px;border-radius:999px;color:var(--ink)}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats3 div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;font-size:11.5px;color:var(--muted)}
+.stats3 b{display:block;font-size:22px;color:var(--ink);font-weight:600;letter-spacing:-.02em}
+.admin-bar{display:flex;align-items:center;gap:10px}
+.admin-bar .ttl{font-weight:600;font-size:17px;flex:1}
+.admin-tag{font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:var(--espresso);color:#fff;padding:3px 8px;border-radius:6px}
+.lr-row{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.lr-row:last-child{border:0}
+.lr-row small{display:block;color:var(--muted);font-size:11.5px}
+.mreq{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.mreq-main{display:flex;flex-direction:column;gap:10px;text-align:left;width:100%}
+.mreq .who svg{vertical-align:-1px}
+.circ{display:grid;grid-template-columns:64px 1fr auto;gap:4px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:10px 14px 12px 10px;text-align:left;width:100%}
+.circ .photo{width:64px;height:64px;border-radius:16px;grid-row:span 2}
+.circ .photo::after{background:none}
+.circ .bar{grid-column:2/-1}
+.kind{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.c-hero{min-height:200px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;gap:4px;margin-top:-4px}
+.c-hero h1{font-size:28px}
+.c-hero .sub{font-size:13px;opacity:.88}
+.code-box{display:flex;justify-content:center;gap:6px}
+.code-box span{width:44px;height:54px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-family:var(--f-mono);font-size:24px;font-weight:500}
+.share-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.share-row button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--muted)}
+.share-row i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;font-size:15px}
+.mem{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mem:last-child{border:0}
+.mem .face{width:38px;height:38px;font-size:13px;margin:0;border:0}
+.mem .nm{font-weight:600}
+.role{font-size:10.5px;font-weight:700;background:var(--espresso);color:#fff;padding:2px 8px;border-radius:999px;margin-left:6px}
+.code-in{font-family:var(--f-mono);font-size:26px;text-align:center;letter-spacing:.3em;text-transform:uppercase}
+.free-note{display:flex;gap:10px;align-items:flex-start;background:rgba(78,138,92,.1);border-radius:16px;padding:11px 13px;font-size:12.5px;color:#3D6A48}
+.free-note b{color:var(--ink)}
+.dayp{font-size:10.5px;font-weight:700;background:var(--espresso);color:#fff;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.star{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#B9AFA8;flex:none}
+.star.on{color:#E2A33B}
+.star svg{width:18px;height:18px}
+.searchbar{display:flex;gap:8px;align-items:center}
+.searchbar .field{padding:11px 14px;font-size:14px;flex:1}
+.fbtn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:13px;flex:none}
+.fbtn.on{background:var(--espresso);color:#fff;border-color:var(--espresso)}
+.chip.sm{padding:6px 12px;font-size:12px}
+.dec-panel{background:#F4ECE4;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.dec-panel b{color:var(--ink)}
+.dec-panel .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.dec-panel .row3 .btn{padding:10px 6px;font-size:12.5px}
+.gtab{width:100%;border-collapse:collapse;font-size:12.5px}
+.gtab td{padding:7px 0;border-bottom:1px solid var(--line)}
+.gtab td:last-child{text-align:right;font-weight:600}
+.gtab tr:last-child td{border:0}
+.status.cancelled{background:var(--soft);color:var(--muted)}
+.feed{display:flex;flex-direction:column}
+.feed .it{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.feed .it:last-child{border:0}
+.feed .it .face{margin:0;border:0;width:30px;height:30px;flex:none}
+.feed small{display:block;color:var(--muted);font-size:11.5px}
+.vis{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.vis.pub{background:rgba(78,138,92,.14);color:var(--good)}
+.rm-btn{font-size:12px;font-weight:600;color:#A0503C;padding:6px 10px;border-radius:999px;border:1px solid rgba(160,80,60,.3)}
+.req-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;text-align:left;width:100%}
+.voice.sm{padding:6px 10px 6px 6px;border-radius:16px;background:var(--bg)}
+.voice.sm .icon-btn{width:32px;height:32px}
+.voice.sm .icon-btn svg{width:13px;height:13px}
+.req-text{font-family:var(--f-word);font-size:16px;line-height:1.4;background:var(--bg);border-radius:16px;padding:10px 14px}
+.req-text.big{font-size:19px;background:var(--card);border:1px solid var(--line)}
+.req-text .tag{display:flex;align-items:center;gap:5px;font-family:var(--f-ui);font-size:11px;font-weight:600;color:var(--muted);margin-bottom:4px}
+textarea.field{resize:none;line-height:1.45;display:block}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <div class="stage">
+    <section class="intro" aria-labelledby="t">
+      <div class="brand"><span class="logo" aria-hidden="true" id="logo"></span>BibleNPrayer <small>V3</small></div>
+      <h1 id="t">The Bible, read aloud <em>by all of us.</em></h1>
+      <p>Updated after the fourth meeting. Each verse has one voice, first come, first served. A prayer request lives for 24 hours with up to 100 voice prayers, then continues day by day until God answers. Circles give churches and friend groups their own Bible and prayer page.</p>
+      <ul class="changes" aria-label="What is in the prototype" id="changes"></ul>
+      <div class="try">
+        <span class="mono try-l">Bible and admin</span>
+        <div class="try-row" id="try1"></div>
+        <span class="mono try-l">Prayer and points</span>
+        <div class="try-row" id="try2"></div>
+        <span class="mono try-l">Circles</span>
+        <div class="try-row" id="try3"></div>
+      </div>
+      <p class="hint">Tap around inside the phone. Verses and prayers play with stand-in voices. Recording is simulated on this page (the microphone is not available here), so every step still works.</p>
+    </section>
+    <div class="phone-fit" id="fit">
+      <div class="phone" id="phone">
+        <div class="app" id="app">
+          <main class="screen" id="screen"></main>
+          <div id="np"></div>
+          <nav class="nav"><div class="nav-in" id="nav"></div><div class="home-ind"></div></nav>
+          <div id="layer"></div>
+          <div id="welcome"></div>
+          <div id="toast"></div>
+          <div class="sbar" aria-hidden="true" id="sbar"><span>9:41</span><span class="sb-r"><i style="width:3px;height:6px"></i><i style="width:3px;height:8px"></i><i style="width:3px;height:10px"></i><i style="width:3px;height:12px"></i><i style="width:24px;height:11px;border-radius:3px;margin-left:5px"></i></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="screens" aria-labelledby="sc-h">
+    <div class="sc-head"><span class="mono try-l">Screens</span><h2 id="sc-h">Every screen, one tap away</h2><p>Each still is drawn from the live prototype. Tap one to open it in the phone.</p></div>
+    <div class="strip" id="strip"></div>
+  </section>
+
+  <section class="mt" aria-labelledby="mt-h">
+    <div class="mt-head"><div><span class="mono try-l">From the voice meeting</span><h2 id="mt-h">What we agreed to build</h2><p>Everything from both meetings, and where each one stands in this prototype. The second meeting replaced “many takes, best wins” with one voice per verse. Tap a button to jump the phone to that screen.</p></div>
+      <a class="mt-open" href="#fit">Open the prototype &uarr;</a></div>
+    <div class="mt-key"><span><span class="st done">Built</span>in the prototype now</span><span><span class="st part">Partly</span>started, not complete</span><span><span class="st todo">Not yet</span>agreed, not built</span></div>
+    <div class="mt-grid" id="mtgrid"></div>
+    <p class="mt-q"><b>Before launch, NIV:</b> the English text is now the NIV, which is owned by Biblica. Its free quotation limit is 500 verses, so a full audio Bible needs a license from Biblica, or a free translation such as KJV or WEB. Each language needs a translation we are allowed to use.</p>
+    <p class="mt-q"><b>Storage:</b> voice prayers are deleted after 24 hours, and each request takes at most 100 prayers, to keep data costs down. Only the request text, its status and the names of the people who prayed are kept, which costs almost nothing.</p>
+    <p class="mt-q"><b>Still to decide:</b> the daily limit for “Pray again”, who staffs the admin report queue, which of our voice-upload and streaming systems to reuse, and how points work with App Store and Google Play in-app purchase.</p>
+  </section>
+  <section class="mt" aria-labelledby="dl-h">
+    <div class="mt-head"><div><span class="mono try-l">Decisions log</span><h2 id="dl-h">What each meeting decided</h2><p>Every decision in order, so we can see what changed and why. Items marked <span class="chg">changed</span> replace an earlier decision.</p></div></div>
+    <div class="dl-grid" id="dlog"></div>
+  </section>
+  <p class="foot">Prototype with example people, churches, prayer requests, reports and points. Bible text: Genesis 1:1–14 and Psalm 23:1 from the Holy Bible, New International Version® (NIV®), © 1973, 1978, 1984, 2011 by Biblica, Inc.™, shown here for an internal prototype only. Landscapes are drawn stand-ins for photos.</p>
+</div>
+
+<script>
+/* ---------- icons ---------- */
+const I = {
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.6 4 5v13.5c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5z"/><path d="M12 6.5V20"/></svg>',
+  pray:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/></svg>',
+  coin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M14.5 9.6c-.4-.9-1.4-1.4-2.5-1.4-1.4 0-2.5.8-2.5 1.9 0 2.6 5 1.3 5 3.9 0 1.1-1.1 1.9-2.5 1.9-1.1 0-2.1-.5-2.5-1.4"/></svg>',
+  mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+  stop:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>',
+  play:'<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+  star:'<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>',
+  back:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  x:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  chev:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  gift:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M3.5 13h17M12 9v11M12 9c-1-3-5-4-5-1.5S12 9 12 9zm0 0c1-3 5-4 5-1.5S12 9 12 9z"/></svg>',
+  dl:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+  check:'<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  levels:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 19v-4M10 19V11M15 19V8M20 19V5"/></svg>',
+  edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg>',
+  flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>',
+  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/></svg>',
+  again:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>',
+  circles:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="7.5" r="3.5"/><circle cx="6.5" cy="15.5" r="3.5"/><circle cx="17.5" cy="15.5" r="3.5"/></svg>',
+  share:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>',
+  door:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h5v16h-5M10 8l4 4-4 4M14 12H4"/></svg>',
+  apple:'<svg viewBox="0 0 24 24" width="20" height="20" fill="#111"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 6.9 1.2 9.1.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.3 1.2-2.5 1.2-2.6 0 0-2.4-.9-2.4-3.6zM14.2 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.100 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg>',
+  google:'<svg viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14a6 6 0 0 1 0-3.9V7.5H3.1a10 10 0 0 0 0 9z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.5l3.3 2.6C7.2 7.7 9.4 5.9 12 5.9z"/></svg>',
+  fb:'<svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="10" fill="#1877F2"/><path fill="#fff" d="M13.2 22v-7.2h2.4l.4-2.8h-2.8v-1.8c0-.8.2-1.4 1.4-1.4h1.5V6.3c-.3 0-1.1-.1-2.2-.1-2.2 0-3.6 1.3-3.6 3.7V12H8v2.8h2.3V22z"/></svg>',
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sz = (svg,n) => svg.replace('<svg',`<svg width="${n}" height="${n}"`);
+
+/* ---------- drawn landscapes (stand-ins for photos) ---------- */
+let sceneId = 0;
+const PAL = {
+  lake:  {sky:['#C9D8DD','#EEE8DE'], far:'#A6B6B8', mid:'#56705A', near:'#2E4331', water:['#9AB0B5','#6F888D'], sun:null},
+  dawn:  {sky:['#F3C9A2','#F7E6D2'], far:'#C99A80', mid:'#8D5B45', near:'#4A2F25', water:['#E3B696','#A87660'], sun:'#FFF3E2'},
+  meadow:{sky:['#D5E3EA','#F5F2EA'], far:'#B5C3A6', mid:'#7F9566', near:'#4F6640', water:null, sun:'#FFFBEF'},
+  dusk:  {sky:['#58607A','#D6A28B'], far:'#6E6A7C', mid:'#45435A', near:'#2A2838', water:['#8E7D8A','#4B4659'], sun:'#FBD9B9'},
+  olive: {sky:['#E8DCC4','#F7F1E6'], far:'#CDBB98', mid:'#9A8B5E', near:'#5D5636', water:null, sun:'#FFF8EA'},
+};
+function rnd(seed){ let s=seed*9301+49297; return ()=> (s=(s*9301+49297)%233280)/233280; }
+function scene(kind, seed=3){
+  const p=PAL[kind], id='s'+(++sceneId), r=rnd(seed), W=400, H=300, hz=p.water?190:205;
+  const row=(base,hMin,hMax,color,step)=>{ let x=-10, d=''; while(x<W+10){ const h=hMin+r()*(hMax-hMin), w=h*.42; d+=`M${x.toFixed(1)} ${base} L${(x+w/2).toFixed(1)} ${(base-h).toFixed(1)} L${(x+w).toFixed(1)} ${base}Z`; x+=w*step+r()*6; } return `<path d="${d}" fill="${color}"/>`; };
+  const ridge=(y,amp,color)=>{ let d=`M0 ${H}L0 ${y}`; for(let x=0;x<=W;x+=25){ d+=` L${x} ${(y - r()*amp).toFixed(1)}`; } return `<path d="${d} L${W} ${H}Z" fill="${color}"/>`; };
+  let land = ridge(hz-40,40,p.far);
+  land += p.water ? row(hz,26,58,p.mid,.55) + row(hz+2,18,40,p.near,.7) : ridge(hz-6,18,p.mid) + `<path d="M0 ${H} L0 ${hz+20} Q120 ${hz-6} 220 ${hz+16} T400 ${hz+6} L400 ${H}Z" fill="${p.near}"/>` + row(hz+18,20,44,p.near,1.8);
+  const water = p.water ? `<rect y="${hz}" width="${W}" height="${H-hz}" fill="url(#${id}w)"/>
+     <g transform="translate(0 ${2*hz}) scale(1 -1)" opacity=".28">${row(hz,26,58,p.mid,.55)}</g>
+     <g stroke="#fff" stroke-opacity=".35" stroke-width="1.2">${[0,1,2,3,4].map(i=>`<line x1="${(r()*300).toFixed(0)}" x2="${(r()*300+60).toFixed(0)}" y1="${hz+20+i*16}" y2="${hz+20+i*16}"/>`).join('')}</g>` : '';
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.sky[0]}"/><stop offset="1" stop-color="${p.sky[1]}"/></linearGradient>
+    ${p.water?`<linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.water[0]}"/><stop offset="1" stop-color="${p.water[1]}"/></linearGradient>`:''}</defs>
+    <rect width="${W}" height="${H}" fill="url(#${id})"/>
+    ${p.sun?`<circle cx="${(260+r()*80).toFixed(0)}" cy="${(70+r()*30).toFixed(0)}" r="26" fill="${p.sun}" opacity=".9"/>`:''}
+    ${land}${water}</svg>`;
+}
+
+/* ---------- example data ---------- */
+const PEOPLE = [
+  {name:'Maria Santos', place:'Davao', church:'Davao Victory Church', c:'#C9875E'},
+  {name:'Kim Ji-hoon', place:'Seoul', church:'Onnuri Church', c:'#7E989E'},
+  {name:'Lola Remedios', place:'Baguio', church:'Baguio Cathedral', c:'#9C6B52'},
+  {name:'Joshua Reyes', place:'Cebu', church:'Cebu Grace Fellowship', c:'#56705A'},
+  {name:'Anna Müller', place:'Munich', church:'St. Paul Gemeinde', c:'#8D7A6E'},
+  {name:'Pastor Ben', place:'Manila', church:'Manila Bible Church', c:'#3D312C'},
+  {name:'Grace Lim', place:'Singapore', church:'Bethesda Chapel', c:'#B48A6A'},
+  {name:'Tito Ramon', place:'Iloilo', church:'Iloilo Baptist', c:'#6F7F5C'},
+];
+const ME = {name:'You', place:'Davao', church:'Davao Victory Church', c:'#9C6B52'};
+const person = w => w===-1 ? ME : PEOPLE[w];
+const initials = n => n.split(' ').map(w=>w[0]).slice(0,2).join('');
+/* Genesis 1:1–14, NIV (© Biblica, internal prototype only) */
+const GEN1 = [
+ 'In the beginning God created the heavens and the earth.',
+ 'Now the earth was formless and empty, darkness was over the surface of the deep, and the Spirit of God was hovering over the waters.',
+ 'And God said, “Let there be light,” and there was light.',
+ 'God saw that the light was good, and he separated the light from the darkness.',
+ 'God called the light “day,” and the darkness he called “night.” And there was evening, and there was morning—the first day.',
+ 'And God said, “Let there be a vault between the waters to separate water from water.”',
+ 'So God made the vault and separated the water under the vault from the water above it. And it was so.',
+ 'God called the vault “sky.” And there was evening, and there was morning—the second day.',
+ 'And God said, “Let the water under the sky be gathered to one place, and let dry ground appear.” And it was so.',
+ 'God called the dry ground “land,” and the gathered waters he called “seas.” And God saw that it was good.',
+ 'Then God said, “Let the land produce vegetation: seed-bearing plants and trees on the land that bear fruit with seed in it, according to their various kinds.” And it was so.',
+ 'The land produced vegetation: plants bearing seed according to their kinds and trees bearing fruit with seed in it according to their kinds. And God saw that it was good.',
+ 'And there was evening, and there was morning—the third day.',
+ 'And God said, “Let there be lights in the vault of the sky to separate the day from the night, and let them serve as signs to mark sacred times, and days and years,',
+];
+const VOTD = 'The Lord is my shepherd, I lack nothing.';
+function seedVerses(){ return GEN1.map((_,i)=> (i===11||i===13) ? null : {who:(i*3)%PEOPLE.length, secs:6+i%7}); }
+const BOOKS = [
+  {name:'Genesis', total:1533, voiced:1247, sc:'dawn'},
+  {name:'Exodus', total:1213, voiced:688, sc:'olive'},
+  {name:'Psalms', total:2461, voiced:1902, sc:'meadow', mine:'Psalm 23:4'},
+  {name:'Proverbs', total:915, voiced:540, sc:'lake'},
+  {name:'Matthew', total:1071, voiced:1071, sc:'dusk', mine:'Matthew 5:9'},
+  {name:'John', total:879, voiced:812, sc:'lake', mine:'John 3:16'},
+  {name:'Romans', total:433, voiced:205, sc:'olive'},
+  {name:'Revelation', total:404, voiced:96, sc:'dusk'},
+];
+const LANGS = [
+  {n:'Korean', tr:'개역개정', done:2565, pct:61},
+  {n:'English', tr:'NIV', done:200, pct:27},
+  {n:'Español', tr:'RVR1960', done:112, pct:44},
+  {n:'Tagalog', tr:'MBBTAG', done:48, pct:83},
+  {n:'日本語', tr:'新改訳', done:9, pct:35},
+];
+const langOf = n => LANGS.find(l=>l.n===n);
+const PRAYERS_TEXT = [
+  'Lord Jesus, I lift up this little one to you. Touch her body and give her parents your peace tonight. Amen.',
+  'Father, you are the great physician. Bring healing and strength, and let this family feel how loved they are. In Jesus name.',
+  'God, we stand together from far away. Calm every fear and restore health completely. Amen.',
+  'Heavenly Father, hold this family close. Guide the doctors hands and give rest to the tired parents. Amen.',
+  'Lord, nothing is impossible for you. We ask for a full recovery and for joy in this home again. Amen.',
+];
+const REASONS = ['Not the Bible verse','Cursing or insults','Sexual content','Politics or ads','Other'];
+const CAP = 100;
+function freshState(){ return {
+  tab:'today', points:1240, lang:'English', welcome:true, bibleView:'books', font:1,
+  verses: seedVerses(), myGen:null, downloaded:{Matthew:true}, reported:{}, reportPick:null, playing:null, prayTab:'wall',
+  queue:[
+    {id:'q1', ref:'Genesis 1:7', v:6, who:6, reports:5, reasons:{'Not the Bible verse':3,'Cursing or insults':2}, status:null},
+    {id:'q2', ref:'Psalm 51:3', v:null, who:7, reports:3, reasons:{'Not the Bible verse':2,'Sexual content':1}, status:null},
+    {id:'q3', ref:'John 3:8', v:null, who:3, reports:2, reasons:{'Politics or ads':2}, status:null},
+    {id:'q4', ref:'Exodus 20:2', v:null, who:1, reports:1, reasons:{'Other':1}, status:null},
+  ],
+  removedWeek:12,
+  requests:[
+    {id:'r1', title:'Healing for my 6-year-old daughter', who:'Anonymous', place:'Davao, Philippines', country:'Philippines', lang:'English', cat:'Health', day:1, total:23, hoursLeft:18, count:23, said:'Please pray for my daughter Ana. She has had a high fever for five days and the doctors are running tests. I am scared.', prayers:[0,1,2,3,4,5,6], age:2},
+    {id:'r2', type:'text', title:'Job interview on Friday', who:'Joshua R.', place:'Cebu, Philippines', country:'Philippines', lang:'English', cat:'Work', day:2, total:88, hoursLeft:9, count:41, said:'I have a job interview this Friday. My family depends on it. Pray for calm and wisdom.', prayers:[2,4,6], age:5},
+    {id:'r3', title:'Father in surgery tomorrow', who:'Anonymous', place:'Seoul, Korea', country:'Korea', lang:'Korean', cat:'Health', day:1, total:100, hoursLeft:22, count:100, said:'My father has heart surgery tomorrow morning. Please pray for the surgeons and for his recovery.', prayers:[1,3,5,7,0,2], age:1},
+    {id:'r4', title:'Bar exam in 10 days', who:'Anonymous', place:'Manila, Philippines', country:'Philippines', lang:'Tagalog', cat:'Exams', day:6, total:512, hoursLeft:4, count:67, said:'My bar exam is in 10 days. I post this every day until the exam. Pray for focus, memory and peace.', prayers:[0,5,3], age:9},
+    {id:'r5', type:'text', title:'Reconciliation with my brother', who:'Grace L.', place:'Singapore', country:'Singapore', lang:'English', cat:'Family', day:12, total:640, hoursLeft:15, count:18, said:'My brother and I have not spoken in three years. Pray that God softens both our hearts.', prayers:[6,2], age:4},
+  ],
+  favs:{r4:true},
+  wf:{q:'', sort:'new', notToday:false, favOnly:false, cat:'All', country:'All', lang:'All'},
+  prayed:{},
+  myReqs:[
+    {id:'m1', type:'voice', title:'Healing for my 6-year-old daughter', anon:true, day:1, total:23, people:23, count:23, newCount:3, hoursLeft:18, status:'open', ppl:[0,1,2,3,4,5,6,7], sc:'meadow', since:'Today'},
+    {id:'m2', type:'text', title:'Wisdom for our move to Manila', anon:false, said:'We are moving the whole family to Manila next month for my husband’s work. Pray for a good school for our kids and a church to call home.', day:4, total:241, people:160, count:57, newCount:0, hoursLeft:0, status:'ended', ppl:[3,5,1,6,0,2,7,4], sc:'olive', since:'Nov 28'},
+    {id:'m3', type:'voice', title:'Pray for Billy to get married', anon:true, day:45, total:3912, people:1204, count:31, newCount:1, hoursLeft:20, status:'open', ppl:[2,7,4,1,6,0,3,5], sc:'dawn', since:'Oct 18'},
+  ],
+  mineOpen:null,
+  circles: seedCircles(), circleOpen:null, circleTab:'updates', circleView:'list', cf:{q:'', lang:'All', country:'All'},
+  pubCircles: seedPublic(),
+  history:[
+    {id:'h1', title:'Pass the bar exam', status:'answered', days:10, people:640, shares:1000, top:[[0,10],[3,9],[5,7],[6,4]], ppl:[0,3,5,6], since:'Sep 2', last:'Sep 11', gifted:false},
+    {id:'h2', title:'Lose weight this year', status:'answered', days:3, people:38, shares:61, top:[[0,3],[7,3],[5,2],[3,1]], ppl:[0,7,5,3], since:'Sep 14', last:'Sep 16', gifted:false},
+    {id:'h3', title:'A new job for my husband', status:'answered', days:2, people:52, shares:70, top:[[5,2],[2,2],[1,1],[6,1]], ppl:[5,2,1,6], since:'Jun 8', last:'Jun 9', gifted:true},
+    {id:'h4', title:'Our church building fund', status:'cancelled', reason:'No longer needed', days:5, people:211, shares:390, top:[[1,5],[4,4]], ppl:[1,4,2], since:'May 3', last:'May 7', gifted:false},
+  ],
+  activity:[
+    {t:'Love gift from Anonymous', s:'You prayed for "Father in surgery tomorrow"', a:+12},
+    {t:'Downloaded Matthew', s:'Audio Bible · 1,071 voices', a:-10},
+    {t:'Bought 1,000 points', s:'Demo purchase', a:+1000},
+  ],
+};}
+const S = freshState();
+const LEVELS = [[1,'Listener',0],[2,'Reader',5],[3,'Faithful Reader',10],[4,'Voice of the Word',25],[5,'Psalmist',50]];
+const myBookCount = () => 11 + (S.myGen!==null?1:0);
+function level(){ const v=myBookCount(); let L=LEVELS[0]; for(const l of LEVELS) if(v>=l[2]) L=l; const nx=LEVELS.find(l=>l[2]>v); return {v, L, toNext: nx? nx[2]-v : 0}; }
+const nextOpen = () => S.verses.findIndex(v=>v===null);
+const openReports = () => S.queue.filter(q=>!q.status).length;
+
+/* ---------- audio: Claude voices if available, else browser speech, else timed ---------- */
+const VOICES = ['buttery','airy','glassy','rounded'];
+let ttsP = null;
+function getTts(){
+  if(ttsP) return ttsP;
+  ttsP = (window.claude && window.claude.use) ? Promise.race([window.claude.use('tts').catch(()=>null), new Promise(r=>setTimeout(()=>r(null),3000))]) : Promise.resolve(null);
+  return ttsP;
+}
+getTts();
+let playToken = 0, recAudio = null;
+async function speak(text, voiceIdx, token){
+  const t = await getTts();
+  if(token!==playToken) return;
+  if(t){ try{ await t.speak(text,{voice:VOICES[voiceIdx%4], rate:1, language:'en'}); return; }catch(e){ if(e && e.code==='viewer_stopped') throw e; } }
+  if('speechSynthesis' in window){
+    await new Promise(res=>{
+      const u = new SpeechSynthesisUtterance(text);
+      const vs = speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+      if(vs.length) u.voice = vs[voiceIdx % vs.length];
+      u.pitch = [1,.8,1.25,.95,1.1,.85,1.35,1.05][voiceIdx%8]; u.rate = .95;
+      let done=false; const fin=()=>{if(!done){done=true;res();}};
+      u.onend=fin; u.onerror=fin; setTimeout(fin, 2000 + text.length*90);
+      speechSynthesis.speak(u);
+    });
+    return;
+  }
+  await new Promise(r=>setTimeout(r, 1500 + text.length*50));
+}
+async function stopAudio(){
+  playToken++;
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  const t = await getTts(); if(t){ try{ t.stop(); }catch(e){} }
+  if(recAudio){ recAudio.pause(); recAudio=null; }
+  S.playing=null; renderNP(); markPlaying();
+}
+async function playQueue(items){
+  await stopAudio();
+  const token = ++playToken;
+  for(let i=0;i<items.length;i++){
+    if(token!==playToken) return;
+    const it = items[i];
+    S.playing = {label:it.label, sub:it.sub, idx:i, n:items.length, key:it.key};
+    renderNP(); markPlaying();
+    try{ await speak(it.text, it.voice, token); }catch(e){ break; }
+  }
+  if(token===playToken){ S.playing=null; renderNP(); markPlaying(); }
+}
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+let toastT;
+function toast(msg){ const el=$('#toast'); el.innerHTML=`<div class="toast">${esc(msg)}</div>`; clearTimeout(toastT); toastT=setTimeout(()=>el.innerHTML='',2600); }
+function waveMini(seed, n=26){ let s=''; for(let i=0;i<n;i++){ const h=4+Math.abs(Math.sin(seed*13.7+i*1.9))*16; s+=`<i style="height:${h.toFixed(0)}px"></i>`; } return `<div class="wave-mini">${s}</div>`; }
+const face = p => `<span class="face" style="background:${PEOPLE[p].c}">${esc(initials(PEOPLE[p].name))}</span>`;
+const prayCount = r => r.count + (S.prayed[r.id]?1:0);
+const MAXOPEN = 3;
+const FEE = 0.10;
+const CATS = ['Health','Family','Work','Exams','Faith','Other'];
+const COUNTRIES = ['Philippines','Korea','Singapore'];
+const RLANGS = ['English','Tagalog','Korean'];
+const fmtPts = v => v>=10 ? v.toFixed(1) : v>=0.1 ? v.toFixed(2) : v.toFixed(3);
+const mineNew = () => S.myReqs.reduce((a,m)=>a+m.newCount,0);
+const myReq = id => S.myReqs.find(m=>m.id===id);
+const minePrayers = (m, onlyNew) => m.ppl.slice(0, Math.min(m.count, onlyNew?m.newCount:8)).map((p,i)=>({text:PRAYERS_TEXT[(i+m.title.length)%PRAYERS_TEXT.length], voice:p, label:`Prayer from ${PEOPLE[p].name}`, sub:m.title, key:`mine-${m.id}-${i}`}));
+
+/* ---------- screens ---------- */
+const TABS = [['today','Home',I.home],['bible','Bible',I.book],['pray','Prayers',I.pray],['circles','Circles',I.circles],['points','Points',I.coin]];
+const navHTML = () => TABS.map(([k,l,ic])=>`<button data-tab="${k}" class="${S.tab===k?'on':''}" aria-label="${l}">${ic}<span>${l}</span></button>`).join('');
+function topBar(title){
+  return `<div class="top"><span class="avatar">JD</span><span class="ttl">${esc(title)}</span><button class="circle-btn" data-tab="points" aria-label="Points: ${S.points}">${sz(I.coin,18)}</button></div>`;
+}
+function langRace(){
+  return `<section class="panel">
+    <div class="between"><h2>Language race</h2><span class="muted small">Bibles finished</span></div>
+    <div>${LANGS.map((l,i)=>`<div class="lr-row"><span class="muted tnum" style="font-weight:600">${i+1}</span>
+      <div><b>${esc(l.n)}</b>${l.n===S.lang?'<span class="you">You</span>':''}<small>Round ${(l.done+1).toLocaleString()} is ${l.pct}% voiced</small><div class="bar" style="margin-top:6px"><i style="width:${l.pct}%"></i></div></div>
+      <b class="tnum">${l.done.toLocaleString()}×</b></div>`).join('')}</div>
+    <p class="muted small">When every verse has a voice, that Bible is finished and a new round starts from Genesis 1:1.</p>
+  </section>`;
+}
+function vToday(){
+  const nv = nextOpen();
+  const wall = S.requests.filter(r=>!S.prayed[r.id] && r.count<CAP).length;
+  const lv = level();
+  return `${topBar('BibleNPrayer')}
+  <button class="photo feature" data-act="votd" style="text-align:left">
+    ${scene('lake',7)}
+    <div class="between"><span class="pill">Verse of the day</span><span class="pill light">${I.play} Listen</span></div>
+    <div><blockquote>${esc(VOTD)}</blockquote><p class="cap">Psalm 23:1 · Read by Kim Ji-hoon, Seoul</p></div>
+  </button>
+  <section class="stack">
+    <div class="between"><h2>Today’s journey</h2><span class="link">3 steps</span></div>
+    <div class="hscroll">
+      <button class="tile" data-act="next"><div class="photo">${scene('dawn',3)}<span class="pill light">${sz(I.mic,13)} 1 min</span></div>
+        <h3>Read a verse</h3><p>${S.myGen===null&&nv>=0?`Genesis 1:${nv+1} is next in line for a voice.`:'You read Genesis. Exodus is next for you.'}</p></button>
+      <button class="tile" data-tab="pray"><div class="photo">${scene('meadow',5)}<span class="pill light">${wall} open</span></div>
+        <h3>Pray for someone</h3><p>Send a 20-second voice prayer to a stranger.</p></button>
+      <button class="tile" data-act="mine"><div class="photo">${scene('dusk',9)}<span class="pill light">${I.heart} ${mineNew()} new</span></div>
+        <h3>Prayers for you</h3><p>${mineNew()?`${mineNew()} new voices across your ${S.myReqs.length} requests.`:`Listen to everyone praying for your ${S.myReqs.length} requests.`}</p></button>
+    </div>
+  </section>
+  <section class="panel level">
+    <span class="lv">Level ${lv.L[0]}</span><h2>${esc(lv.L[1])}</h2>
+    <div class="steps">${LEVELS.map((l,i)=>`${i?'<span class="ln"></span>':''}<span class="s ${l[0]<lv.L[0]?'done':''} ${l[0]===lv.L[0]?'cur':''}">${l[0]}</span>`).join('')}</div>
+    <div class="level-stats"><div>Books you voiced<br><b class="tnum">${lv.v} of 66</b></div><div>To next level<br><b class="tnum">${lv.toNext} books</b></div></div>
+  </section>
+  ${langRace()}
+  <section class="panel">
+    <div class="between"><h2>Church race</h2><span class="muted small">This month</span></div>
+    <div class="lb">
+      <div class="lb-row"><span class="n">1</span><span>Onnuri Church, Seoul</span><b class="tnum">2,318</b></div>
+      <div class="lb-row me"><span class="n">2</span><span>Davao Victory Church<span class="you">You</span></span><b class="tnum">${(1204+(S.myGen!==null?1:0)).toLocaleString()}</b></div>
+      <div class="lb-row"><span class="n">3</span><span>Baguio Cathedral</span><b class="tnum">987</b></div>
+    </div>
+  </section>
+  <button class="btn btn-white btn-block" data-tab="admin">${sz(I.shield,17)} Admin: report queue <span class="badge">${openReports()}</span></button>
+  <p class="proto">Prototype with example data. In the real app the admin queue is a separate dashboard. Points and payments are not real.</p>`;
+}
+function vBible(){
+  if(S.bibleView==='chapter') return vChapter();
+  const L = langOf(S.lang);
+  const voiced = Math.round(31102*L.pct/100) + (S.lang==='English' && S.myGen!==null ? 1 : 0);
+  return `${topBar('Bible')}
+  <div class="title-block"><span class="kicker">One verse, one voice</span><h1>The Bible, read by all of us</h1></div>
+  <div class="chips">${LANGS.map(l=>`<button class="chip ${S.lang===l.n?'on':''}" data-lang="${esc(l.n)}">${esc(l.n)}</button>`).join('')}</div>
+  <section class="panel">
+    <div class="between"><span class="muted small">${esc(S.lang)} · ${esc(L.tr)} · Round ${(L.done+1).toLocaleString()}</span><span class="top-pill ok">Finished ${L.done.toLocaleString()}×</span></div>
+    <div class="row" style="align-items:baseline"><span class="big-num tnum">${voiced.toLocaleString()}</span><span class="muted">of 31,102 verses</span></div>
+    <div class="bar"><i style="width:${L.pct}%"></i></div>
+    <p class="muted small">First come, first served. You can read one verse in each of the 66 books, and anyone is welcome: kids, grandparents, every accent.</p>
+  </section>
+  <section class="stack" style="gap:10px">
+    <div class="between"><h2>Books</h2><span class="link">All 66 ${I.chev}</span></div>
+    ${BOOKS.map((b,i)=>{const mine = b.name==='Genesis' ? (S.myGen!==null?`Genesis 1:${S.myGen+1}`:null) : b.mine;
+      const v=b.name==='Genesis'?b.voiced+(S.myGen!==null?1:0):b.voiced; const pct=Math.round(v/b.total*100);
+      return `<button class="book" data-book="${esc(b.name)}"><div class="photo">${scene(b.sc,i+2)}</div>
+        <div><h3>${esc(b.name)}</h3><span class="muted small tnum">${mine?`You read ${esc(mine)}`:`${v.toLocaleString()} / ${b.total.toLocaleString()} verses${pct>=100?' · finished':''}`}</span></div>
+        ${mine?'<span class="top-pill ok">Done</span>':`<span class="muted small tnum">${pct}%</span>`}
+        <div class="bar"><i style="width:${Math.min(100,pct)}%"></i></div></button>`;}).join('')}
+  </section>`;
+}
+function nextCTA(){
+  const nv = nextOpen();
+  if(S.myGen!==null) return `<button class="next-cta calm" data-act="next"><div><span class="k">One verse per book</span><b>You read Genesis 1:${S.myGen+1}</b><span class="muted small">Exodus is your next book.</span></div><span class="go">${I.chev}</span></button>`;
+  if(nv<0) return `<div class="next-cta calm"><div><span class="k">This chapter</span><b>Every verse has a voice</b></div></div>`;
+  return `<button class="next-cta" data-act="next"><div><span class="k">Next open verse</span><b>Read Genesis 1:${nv+1}</b></div><span class="go">${sz(I.mic,18)}</span></button>`;
+}
+function vChapter(){
+  const voices = new Set(S.verses.filter(Boolean).map(x=>x.who)).size;
+  return `<div class="photo ch-hero">${scene('dawn',3)}
+    <div class="between" style="position:absolute;top:12px;left:12px;right:12px"><button class="circle-btn" data-act="books" aria-label="Back to books">${I.back}</button><span class="pill">${esc(S.lang)} · NIV</span></div>
+    <span style="font-size:13px;opacity:.85">Genesis · Chapter 1</span><h1>In the beginning</h1></div>
+  <div class="between"><button class="btn btn-dark" data-act="playch">${I.play} Play chapter</button>
+    <div class="fontc" role="group" aria-label="Text size">${[['Small',13],['Medium',16],['Large',20]].map(([l,px],k)=>`<button class="${S.font===k?'on':''}" data-font="${k}" aria-label="${l} text" style="font-size:${px}px">A</button>`).join('')}</div></div>
+  ${nextCTA()}
+  <section class="stack" style="gap:2px;margin:0 -10px;--vf:${[16,19,24][S.font]}px">
+    ${GEN1.map((t,i)=>{const v=S.verses[i];const p=v?person(v.who):null;
+      return `<button class="verse" data-act="verse" data-v="${i}" data-key="g1-${i}"><span class="vn">${i+1}</span><div><div class="vt">${esc(t)}</div>
+        ${v?`<div class="vtag ${v.who===-1?'mine':''}"><span class="dot"></span>${esc(p.name)} · ${esc(p.place)}</div>`
+           :`<div class="vtag need"><span class="dot"></span>${i===nextOpen()&&S.myGen===null?'Next in line. Tap to read it.':'Open, waiting for a voice'}</div>`}</div></button>`;}).join('')}
+  </section>
+  <p class="proto">Genesis 1:1–14, NIV. © Biblica, shown for an internal prototype only.</p>`;
+}
+function praySeg(){
+  return `<div class="seg"><button class="${S.prayTab==='wall'?'on':''}" data-pt="wall">Wall</button><button class="${S.prayTab==='mine'?'on':''}" data-pt="mine">For me ${mineNew()?`<span class="badge">${mineNew()}</span>`:''}</button><button class="${S.prayTab==='history'?'on':''}" data-pt="history">History</button></div>`;
+}
+function reqBody(r, big){
+  if(r.type==='text') return `<div class="req-text ${big?'big':''}"><span class="tag">${sz(I.edit,12)} Written request</span>${esc(r.said)}</div>`;
+  return `<div class="voice ${big?'':'sm'}" data-key="req-${r.id}"><button class="icon-btn play" data-act="playreq" data-r="${r.id}" aria-label="Play their request">${I.play}</button>
+      <div style="flex:none;width:92px"><div class="nm">Their request</div><div class="sub">Voice · 0:${String(12+r.title.length%15).padStart(2,'0')}</div></div>${waveMini(r.title.length,big?20:14)}</div>`;
+}
+const STAR = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>';
+const nFilters = () => ['cat','country','lang'].filter(k=>S.wf[k]!=='All').length;
+function wallItems(){
+  const f=S.wf, q=f.q.trim().toLowerCase();
+  let list=S.requests.filter(r=>
+    (!q || (r.title+' '+r.said+' '+r.place+' '+(r.cat||'')).toLowerCase().includes(q)) &&
+    (!f.notToday || !S.prayed[r.id]) && (!f.favOnly || S.favs[r.id]) &&
+    (f.cat==='All' || r.cat===f.cat) && (f.country==='All' || r.country===f.country) && (f.lang==='All' || r.lang===f.lang));
+  list.sort(f.sort==='ending' ? (a,b)=>a.hoursLeft-b.hoursLeft : (a,b)=>(a.age||0)-(b.age||0));
+  return list;
+}
+function wallCard(r){
+  const done=S.prayed[r.id], full=r.count>=CAP, n=Math.min(CAP,prayCount(r)), shown=r.prayers.slice(0,3), fav=S.favs[r.id];
+  return `<article class="req">
+      <div class="between" style="align-items:flex-start;gap:8px">
+        <button class="req-top" data-req="${r.id}" style="flex:1"><div class="stack" style="gap:4px"><div class="row" style="gap:6px"><span class="dayp">Day ${r.day||1}</span><span class="muted small">${esc(r.cat||'')}</span></div><h3>${esc(r.title)}</h3><span class="who">${esc(r.who)} · ${esc(r.place)}</span></div></button>
+        <div class="stack" style="gap:4px;align-items:center"><div class="ring" style="--p:${(r.hoursLeft/24).toFixed(2)}" title="${r.hoursLeft} hours left"><span class="tnum">${r.hoursLeft}h</span></div>
+        <button class="star ${fav?'on':''}" data-act="fav" data-r="${r.id}" aria-pressed="${fav?'true':'false'}" aria-label="${fav?'Remove from saved':'Save this request'}">${STAR}</button></div></div>
+      ${reqBody(r)}
+      <div class="between"><span class="small" style="font-weight:600">Who prayed today</span><span class="cap tnum ${full?'full':''}">${n} / ${CAP}${(r.day||1)>1?` · ${(r.total+(done?1:0)).toLocaleString()} in ${r.day} days`:''}</span></div>
+      ${shown.length?`<div class="stack" style="gap:6px">${shown.map((p,k)=>`<div class="voice sm" data-key="rp-${r.id}-${k}"><button class="icon-btn play" data-act="playrp" data-r="${r.id}" data-k="${k}" aria-label="Play prayer from ${esc(PEOPLE[p].name)}">${I.play}</button>
+        <div style="flex:none;width:104px"><div class="nm">${esc(PEOPLE[p].name)}</div><div class="sub">${esc(PEOPLE[p].place)} · 0:${String(15+k*2).padStart(2,'0')}</div></div>${waveMini(k+r.title.length,12)}</div>`).join('')}</div>`
+        :'<p class="muted small">No one has prayed yet today. Be the first voice.</p>'}
+      <div class="between">${n>shown.length?`<button class="link" data-req="${r.id}">+ ${n-shown.length} more today ${I.chev}</button>`:'<span></span>'}
+      ${done?'<span class="top-pill ok">Prayed today</span>':full?`<button class="btn btn-white btn-sm" data-req="${r.id}">Full · listen</button>`:`<button class="btn btn-dark btn-sm" data-req="${r.id}">${sz(I.mic,15)} Pray</button>`}</div>
+    </article>`;
+}
+function wallList(){
+  const list=wallItems();
+  return list.length ? list.map(wallCard).join('') : `<div class="panel" style="text-align:center;gap:6px"><b>No requests match</b><span class="muted small">Try another search or clear the filters.</span><button class="btn btn-white btn-sm" data-act="wclear" style="align-self:center">Clear filters</button></div>`;
+}
+function vPray(){
+  if(S.prayTab==='mine' && S.mineOpen && myReq(S.mineOpen)) return vMineOne(myReq(S.mineOpen));
+  if(S.prayTab==='mine') return `${topBar('Prayers')}<div class="title-block"><span class="kicker">${S.myReqs.length} of ${MAXOPEN} requests</span><h1>Your prayer requests</h1></div>${praySeg()}${vMine()}`;
+  if(S.prayTab==='history') return `${topBar('Prayers')}<div class="title-block"><span class="kicker">Answered and cancelled</span><h1>Prayer history</h1></div>${praySeg()}${vHistory()}`;
+  const f=S.wf, open=S.requests.filter(r=>r.count<CAP).length, nf=nFilters();
+  const qc=(k,v,l)=>`<button class="chip sm ${f[k]===v?'on':''}" data-wf="${k}" data-v="${v}">${l}</button>`;
+  return `${topBar('Prayers')}<div class="title-block"><span class="kicker">${open} open requests</span><h1>Someone needs your voice</h1></div>${praySeg()}
+  <div class="stack" style="gap:10px">
+    <div class="searchbar"><input class="field" id="wsearch" type="search" placeholder="Search requests" value="${esc(f.q)}" aria-label="Search prayer requests"><button class="fbtn ${nf?'on':''}" data-act="wfilters">${sz(I.levels,15)} Filters${nf?` ${nf}`:''}</button></div>
+    <div class="chips">${qc('sort','new','Newest')}${qc('sort','ending','Ending soon')}
+      <button class="chip sm ${f.favOnly?'on':''}" data-wf="favOnly">★ Saved</button><button class="chip sm ${f.notToday?'on':''}" data-wf="notToday">Not prayed today</button></div>
+  </div>
+  <section class="stack" id="wall-list">${wallList()}</section>
+  <p class="keep-note">You can pray for each request once a day. When the owner continues it the next day, it starts a new Day with room for another ${CAP} prayers.</p>
+  <button class="btn btn-dark fab" data-act="newreq">${I.plus} Ask for prayer</button>`;
+}
+function decidePanel(m){
+  return `<div class="dec-panel"><span><b>Day ${m.day} has ended.</b> The voices were deleted. What next?</span>
+    <div class="row3"><button class="btn btn-dark" data-act="mcontinue" data-m="${m.id}">${I.again} Day ${m.day+1}</button><button class="btn btn-white" data-act="manswered" data-m="${m.id}">Answered</button><button class="btn btn-white" data-act="mcancel" data-m="${m.id}">Cancel</button></div></div>`;
+}
+function vMine(){
+  const list=[...S.myReqs].sort((a,b)=>(b.status==='ended')-(a.status==='ended') || (b.newCount>0)-(a.newCount>0) || b.hoursLeft-a.hoursLeft);
+  const nn=mineNew(), full=S.myReqs.length>=MAXOPEN;
+  return `${nn?`<button class="next-cta" data-act="playnew"><div><span class="k">Across your requests</span><b>Play ${nn} new prayer${nn>1?'s':''}</b></div><span class="go">${I.play}</span></button>`:''}
+  <section class="stack" style="gap:10px">
+  ${list.map(m=>`<article class="mreq">
+    <button class="mreq-main" data-mine="${m.id}" aria-label="Open ${esc(m.title)}">
+      <div class="between" style="align-items:flex-start"><div class="stack" style="gap:4px;min-width:0"><div class="row" style="gap:6px"><span class="dayp">Day ${m.day}</span><span class="muted small">since ${esc(m.since)}</span></div><h3>${esc(m.title)}</h3>
+        <span class="who">${m.type==='text'?sz(I.edit,11)+' Text':sz(I.mic,11)+' Voice'} · ${m.anon?'Anonymous':'Your name'}</span></div>
+        ${m.status==='ended'?'<span class="cap full">Ended</span>':`<div class="ring" style="--p:${(m.hoursLeft/24).toFixed(2)}" title="${m.hoursLeft} hours left"><span class="tnum">${m.hoursLeft}h</span></div>`}</div>
+      <div class="row" style="flex-wrap:wrap"><div class="faces">${m.ppl.slice(0,4).map(face).join('')}</div><span class="cap tnum">${m.count} / ${CAP} today</span><span class="muted small tnum">${m.total.toLocaleString()} total</span>${m.newCount?`<span class="badge">${m.newCount} new</span>`:''}</div>
+    </button>
+    ${m.status==='ended'?decidePanel(m):`<div class="between"><button class="btn btn-dark btn-sm" data-act="playmine" data-m="${m.id}" ${m.count?'':'disabled'}>${I.play} ${m.newCount?'Play new':'Play all'}</button>
+      <button class="link" data-mine="${m.id}">Open ${I.chev}</button></div>`}
+  </article>`).join('')}
+  </section>
+  <p class="keep-note">Each request is live for 24 hours with up to ${CAP} voice prayers. Then the voices are deleted and you choose: <b>continue</b> to the next day, mark <b>God answered</b>, or <b>cancel</b>. Up to ${MAXOPEN} requests at a time${full?' (you are at the limit)':''}.</p>
+  <button class="btn btn-dark fab" data-act="newreq">${I.plus} Ask for prayer</button>`;
+}
+function vMineOne(m){
+  const ppl=m.ppl.slice(0,Math.min(m.count,8));
+  return `<div class="admin-bar"><button class="circle-btn" data-act="mine-back" aria-label="Back to your requests">${I.back}</button><span class="ttl">Your request</span><span class="dayp">Day ${m.day}</span></div>
+  <section class="photo wallet" style="min-height:190px">${scene(m.sc||'meadow',11)}
+    <div class="between"><span class="pill">${m.anon?'Posted anonymously':'Posted with your name'}</span><span class="pill light">${m.status==='ended'?'Ended':`${m.hoursLeft}h left`}</span></div>
+    <div><h2 style="color:#fff">${esc(m.title)}</h2><div class="row" style="margin-top:6px;align-items:baseline"><span class="big-num tnum">${m.count}</span><span style="opacity:.85">prayed today · ${m.total.toLocaleString()} over ${m.day} day${m.day>1?'s':''}</span></div></div>
+  </section>
+  ${m.type==='text'?`<div class="req-text big"><span class="tag">${sz(I.edit,12)} Your written request</span>${esc(m.said)}</div>`:''}
+  ${m.status==='ended'?decidePanel(m):`<div class="row"><button class="btn btn-dark" style="flex:1" data-act="playall" data-m="${m.id}" ${m.count?'':'disabled'}>${I.play} Play all</button>
+    <button class="btn btn-white" style="flex:1" data-act="manswered" data-m="${m.id}">God answered</button></div>
+  <p class="keep-note">Today’s voices are kept for ${m.hoursLeft} more hours. Then you can continue to Day ${m.day+1}, mark it answered, or cancel. <button class="link" data-act="mcancel" data-m="${m.id}" style="display:inline">Cancel request</button></p>`}
+  ${m.status==='ended'?`<p class="muted small" style="text-align:center">Day ${m.day}’s voices were deleted. ${m.people.toLocaleString()} people prayed across all days; their names are kept for the love gift.</p>`:`<section class="stack" style="gap:8px">
+    ${ppl.length?ppl.map((p,i)=>`<div class="voice" data-key="mine-${m.id}-${i}">
+      <button class="icon-btn play" data-act="playprayer" data-m="${m.id}" data-i="${i}" aria-label="Play prayer from ${esc(PEOPLE[p].name)}">${I.play}</button>
+      <div style="flex:none;width:116px"><div class="nm">${esc(PEOPLE[p].name)}</div><div class="sub">${esc(PEOPLE[p].place)} · 0:${String(14+(i*3)%7).padStart(2,'0')}</div></div>
+      ${waveMini(i+3,18)}${i<m.newCount?'<span class="badge">new</span>':''}</div>`).join(''):'<p class="muted small" style="text-align:center">No prayers yet today. Your request is on the wall now.</p>'}
+    ${m.count>ppl.length?`<p class="muted small" style="text-align:center">+ ${m.count-ppl.length} more prayers today</p>`:''}
+  </section>`}`;
+}
+function vHistory(){
+  return `<p class="keep-note">Voice prayers are deleted after each 24-hour day. History keeps the text, how many days it ran, and the names of everyone who prayed, so you can thank them.</p>
+  <section class="stack" style="gap:10px">
+  ${S.history.map(h=>{const ans=h.status==='answered';
+    return `<article class="hist">
+      <div class="between" style="align-items:flex-start"><h3>${esc(h.title)}</h3><span class="status ${h.status}">${ans?'God answered':'Cancelled'}</span></div>
+      <div class="row"><div class="faces">${h.ppl.map(face).join('')}</div><span class="muted small tnum"><b style="color:var(--ink)">${h.people.toLocaleString()}</b> people · ${h.shares.toLocaleString()} prayers</span></div>
+      <div class="meta"><span>${h.days} day${h.days>1?'s':''}</span><span>${esc(h.since)} – ${esc(h.last)}</span>${h.reason?`<span>${esc(h.reason)}</span>`:''}</div>
+      ${ans?`<div class="acts"><button class="btn ${h.gifted?'btn-white':'btn-dark'} btn-sm" data-act="gift" data-h="${h.id}" ${h.gifted?'disabled':''}>${sz(I.gift,15)} ${h.gifted?'Gift sent':'Love gift'}</button></div>`:''}
+    </article>`;}).join('')}
+  </section>`;
+}
+function vPoints(){
+  return `${topBar('Points')}
+  <section class="photo wallet">${scene('olive',4)}
+    <div class="between"><span class="pill">Your balance</span><span class="pill light">100 pts = $1</span></div>
+    <div><div class="big-num tnum">${S.points.toLocaleString()}</div><span style="font-size:13px;opacity:.9">Points stay inside the app</span></div>
+  </section>
+  <section class="stack"><h2>Add points</h2>
+    <div class="packs">${[[500,5],[1000,10],[2500,25]].map(([p,d])=>`<button class="pack" data-buy="${p}"><b class="tnum">${p.toLocaleString()}</b><small>points</small><span class="price">$${d}</span></button>`).join('')}</div>
+    <p class="muted small">Demo only: tapping a pack adds points without charging anything. The real app would use App Store / Google Play in-app purchase.</p>
+  </section>
+  <section class="stack" style="gap:10px">
+    <div class="between"><h2>Download books</h2><span class="muted small">10 pts each</span></div>
+    ${BOOKS.slice(0,6).map((b,i)=>`<div class="book"><div class="photo" style="grid-row:auto">${scene(b.sc,i+2)}</div>
+      <div><h3>${esc(b.name)}</h3><span class="muted small">${Math.round(b.total*6/60).toLocaleString()} min · ${b.voiced.toLocaleString()} voices</span></div>
+      ${S.downloaded&&S.downloaded[b.name]?'<span class="top-pill ok">Saved</span>':`<button class="btn btn-white btn-sm" data-dl="${esc(b.name)}">${I.dl} 10</button>`}</div>`).join('')}
+    <p class="muted small">Finished Bibles can be downloaded too, for example English round 200, once every verse has a voice.</p>
+  </section>
+  <section class="panel"><h2>Activity</h2>
+    <div>${S.activity.map(a=>`<div class="act"><span>${esc(a.t)}</span><span class="amt tnum ${a.a>0?'plus':''}">${a.a>0?'+':''}${a.a.toLocaleString()}</span><small>${esc(a.s)}</small></div>`).join('')}</div>
+  </section>`;
+}
+function vAdmin(){
+  const total = S.queue.reduce((a,q)=>a+q.reports,0);
+  const list = [...S.queue].sort((a,b)=>(!!a.status-!!b.status)||b.reports-a.reports);
+  return `<div class="admin-bar"><button class="circle-btn" data-tab="today" aria-label="Back to Home">${I.back}</button><span class="ttl">Report queue</span><span class="admin-tag">Admin</span></div>
+  <div class="stats3"><div><b class="tnum">${openReports()}</b>to review</div><div><b class="tnum">${total}</b>reports in total</div><div><b class="tnum">${S.removedWeek}</b>removed this week</div></div>
+  <p class="muted small">Listeners report recordings that are not the Bible. Nothing is hidden until an admin decides. Removing a recording reopens the verse for the next person.</p>
+  <section class="stack" style="gap:10px">
+  ${list.map(q=>{const p=person(q.who);
+    return `<article class="adm ${q.status?'resolved':''}">
+      <div class="row" style="align-items:flex-start"><div class="cnt"><b class="tnum">${q.reports}</b><small>report${q.reports>1?'s':''}</small></div>
+        <div style="flex:1;min-width:0"><h3>${esc(q.ref)}</h3><span class="who">Read by ${esc(p.name)} · ${esc(p.church)}</span></div></div>
+      <div class="rchips">${Object.entries(q.reasons).map(([r,n])=>`<span>${esc(r)} ×${n}</span>`).join('')}</div>
+      <div class="voice" data-key="adm-${q.id}"><button class="icon-btn play" data-act="playadm" data-q="${q.id}" aria-label="Play reported recording">${I.play}</button>${waveMini(q.reports+q.ref.length,22)}</div>
+      ${q.status?`<span class="top-pill ${q.status==='kept'?'ok':''}" style="align-self:flex-start">${q.status==='kept'?'Kept':'Removed · verse reopened'}</span>`
+        :`<div class="row"><button class="btn btn-dark btn-sm" style="flex:1" data-act="adm-remove" data-q="${q.id}">Remove, reopen verse</button><button class="btn btn-white btn-sm" style="flex:1" data-act="adm-keep" data-q="${q.id}">Keep</button></div>`}
+    </article>`;}).join('')}
+  </section>`;
+}
+/* ---------- Circles: private groups (church, family, Bible study) ---------- */
+function seedCircles(){
+  const mk = (filled, mem) => GEN1.map((_,i)=> filled.includes(i) ? {who: mem[i%mem.length], secs:6+i%7} : null);
+  return [
+    {id:'c1', name:'Davao Victory Church', vis:'Public', lang:'English', place:'Davao', country:'Philippines', sc:'dawn', code:'DVC7K2', role:'Member', admin:5,
+      mem:[5,0,3,7,2,6,1,4], voiced:11240, finished:3, weekPrayers:46,
+      verses: mk([0,1,2,3,4,5,6,7,8,9,10], [0,3,7,2,6]),
+      reqs:[
+        {id:'cr1', type:'voice', title:'Strength for Pastor Ben this Sunday', who:5, said:'Please pray for me as I preach this Sunday. I have lost my voice a little this week.', count:14, ppl:[0,3,7,2], prayedMe:false},
+        {id:'cr2', type:'text', title:'Our youth camp in January', who:0, said:'We are taking 40 young people to camp in January. Pray for safe travel and open hearts.', count:9, ppl:[6,1,4], prayedMe:false},
+      ], newCount:2,
+      feed:[[0,'read Genesis 1:11','2h'],[5,'asked for prayer: “Strength for Pastor Ben this Sunday”','5h'],[3,'prayed for Maria’s request','6h'],[7,'read Psalm 91:1','1d'],[null,'Our Bible was finished for the 3rd time','3w']]},
+    {id:'c2', name:'Santos Family', vis:'Private', lang:'Tagalog', place:'Davao & Dubai', country:'Philippines', sc:'meadow', code:'SNTS4F', role:'Admin', admin:-1,
+      mem:[0,2,6], voiced:920, finished:0, weekPrayers:12,
+      verses: mk([0,1,2,4], [0,2,6]),
+      reqs:[{id:'cr3', type:'voice', title:'Tita Grace’s visa interview', who:6, said:'My visa interview in Dubai is on Thursday. Pray it goes smoothly so I can come home for Christmas.', count:5, ppl:[0,2], prayedMe:false}],
+      newCount:0, feed:[[6,'asked for prayer: “Tita Grace’s visa interview”','1d'],[2,'read Genesis 1:5','2d']]},
+    {id:'c3', name:'Tuesday Bible Study', vis:'Private', lang:'English', place:'Davao', country:'Philippines', sc:'olive', code:'TBS9QX', role:'Member', admin:3,
+      mem:[3,4,7,1], voiced:2140, finished:1, weekPrayers:7,
+      verses: mk([0,1,2,3,5,6], [3,4,7,1]),
+      reqs:[], newCount:0, feed:[[4,'read Genesis 1:7','3h'],[null,'Our Bible was finished for the 1st time','2mo']]},
+  ];
+}
+function seedPublic(){ return [
+  {id:'p1', name:'Onnuri Church', lang:'Korean', place:'Seoul', country:'Korea', sc:'lake', finished:112, admin:1},
+  {id:'p2', name:'Bethesda Chapel', lang:'English', place:'Singapore', country:'Singapore', sc:'meadow', finished:41, admin:6},
+  {id:'p3', name:'Baguio Cathedral Youth', lang:'Tagalog', place:'Baguio', country:'Philippines', sc:'dusk', finished:20, admin:2},
+  {id:'p4', name:'Cebu Grace Youth', lang:'English', place:'Cebu', country:'Philippines', sc:'olive', finished:8, admin:3},
+];}
+const circ = id => S.circles.find(c=>c.id===id);
+const cPct = c => Math.max(1, Math.round(c.voiced/31102*100));
+const cNext = c => c.verses.findIndex(v=>v===null);
+const ord = n => n+((n%10===1&&n%100!==11)?'st':(n%10===2&&n%100!==12)?'nd':(n%10===3&&n%100!==13)?'rd':'th');
+function vCircles(){
+  if(S.circleView==='find') return vFind();
+  if(S.circleOpen && circ(S.circleOpen)) return vCircle(circ(S.circleOpen));
+  return `${topBar('Circles')}
+  <div class="title-block"><span class="kicker">Churches, fellowships, friends</span><h1>Your circles</h1></div>
+  <p class="muted" style="margin-top:-12px">Any group can make a circle: a church, a Bible study or a group of friends. Each reads its own Bible and prays together, with no limits inside.</p>
+  <div class="row"><button class="btn btn-dark" style="flex:1" data-act="ccreate">${I.plus} Create</button><button class="btn btn-white" style="flex:1" data-act="cfind">Find public</button><button class="btn btn-white" style="flex:1" data-act="cjoin">Code</button></div>
+  <section class="stack" style="gap:10px">
+  ${S.circles.map((c,i)=>`<button class="circ" data-circle="${c.id}"><div class="photo">${scene(c.sc,i+4)}</div>
+    <div style="min-width:0"><div class="row" style="gap:6px"><span class="vis ${c.vis==='Public'?'pub':''}">${c.vis}</span><span class="kind">${esc(c.lang)} · ${esc(c.country)}${c.role==='Admin'?' · admin':''}</span></div><h3>${esc(c.name)}</h3><span class="muted small tnum">Bible finished ${c.finished}× · round ${c.finished+1} at ${cPct(c)}%</span></div>
+    ${c.newCount?`<span class="badge">${c.newCount}</span>`:`<span class="muted small tnum">${cPct(c)}%</span>`}
+    <div class="bar"><i style="width:${cPct(c)}%"></i></div></button>`).join('')}
+  </section>
+  <p class="keep-note">Member counts are never shown, so a big church and a small group are equal. Circles are compared by how many times they have finished the Bible.</p>`;
+}
+function vFind(){
+  const f=S.cf, q=f.q.trim().toLowerCase(), joined=new Set(S.circles.map(c=>c.pubId));
+  const list=S.pubCircles.filter(c=>(!q||(c.name+' '+c.place).toLowerCase().includes(q)) && (f.lang==='All'||c.lang===f.lang) && (f.country==='All'||c.country===f.country)).sort((a,b)=>b.finished-a.finished);
+  const chips=(k,opts)=>['All',...opts].map(o=>`<button class="chip sm ${f[k]===o?'on':''}" data-cf="${k}" data-v="${o}">${o==='All'?(k==='lang'?'Any language':'Any country'):o}</button>`).join('');
+  return `<div class="admin-bar"><button class="circle-btn" data-act="cfind-back" aria-label="Back to your circles">${I.back}</button><span class="ttl">Find a public circle</span></div>
+  <input class="field" id="csearch" type="search" placeholder="Search by name or city" value="${esc(f.q)}" aria-label="Search public circles">
+  <div class="chips">${chips('lang',RLANGS)}</div><div class="chips">${chips('country',COUNTRIES)}</div>
+  <div class="between"><h2>Circle race</h2><span class="muted small">Bibles finished</span></div>
+  <section class="stack" style="gap:10px">
+  ${list.length?list.map((c,i)=>`<div class="circ" style="cursor:default"><div class="photo">${scene(c.sc,i+9)}</div>
+    <div style="min-width:0"><span class="kind">${esc(c.lang)} · ${esc(c.place)}, ${esc(c.country)}</span><h3>${esc(c.name)}</h3><span class="muted small tnum">Finished the Bible ${c.finished}×</span></div>
+    ${joined.has(c.id)?'<span class="top-pill ok">Joined</span>':`<button class="btn btn-dark btn-sm" data-act="cpjoin" data-p="${c.id}">Join</button>`}</div>`).join('')
+    :'<div class="panel" style="text-align:center"><b>No public circles match</b></div>'}
+  </section>
+  <p class="keep-note">Public circles are listed here and anyone can join instantly, or through their link. Private circles never appear here: they need the link and a code.</p>`;
+}
+function vCircle(c){
+  const seg = `<div class="seg">${[['updates','Updates'],['bible','Bible'],['pray','Prayers'],['members','Members']].map(([k,l])=>`<button class="${S.circleTab===k?'on':''}" data-ctab="${k}">${l}${k==='pray'&&c.newCount&&S.circleTab!=='pray'?` <span class="badge">${c.newCount}</span>`:''}</button>`).join('')}</div>`;
+  const hero = `<div class="photo c-hero">${scene(c.sc,8)}
+    <div class="between" style="position:absolute;top:12px;left:12px;right:12px"><button class="circle-btn" data-act="cback" aria-label="Back to circles">${I.back}</button><span class="pill">${c.vis}</span></div>
+    <h1>${esc(c.name)}</h1><span class="sub">${esc(c.lang)} · ${esc(c.place)}, ${esc(c.country)}${c.role==='Admin'?' · you are admin':''}</span></div>
+    <div class="row"><button class="btn btn-dark" style="flex:1" data-act="cinvite" data-c="${c.id}">${I.share} Invite</button><button class="btn btn-white" style="flex:1" data-act="cplay" data-c="${c.id}">${I.play} Listen</button></div>`;
+  let body='';
+  if(S.circleTab==='updates'){
+    body = `<div class="stats3"><div><b class="tnum">${c.finished}×</b>Bible finished</div><div><b class="tnum">${cPct(c)}%</b>round ${c.finished+1}</div><div><b class="tnum">${c.weekPrayers}</b>prayers this week</div></div>
+    <section class="panel"><div class="between"><h2>Latest</h2><span class="muted small">Dashboard</span></div>
+      <div class="feed">${c.feed.map(([w,t,ago])=>`<div class="it">${w===null?`<span class="face" style="background:var(--good)">${sz(I.check,14)}</span>`:`<span class="face" style="background:${person(w).c}">${esc(w===-1?'JD':initials(person(w).name))}</span>`}<div>${w===null?'':`<b>${esc(person(w).name)}</b> `}${esc(t)}<small>${ago} ago</small></div></div>`).join('')}</div></section>
+    ${c.role==='Admin'?`<button class="btn btn-white btn-block" data-act="cpost" data-c="${c.id}">${I.plus} Post an update to the circle</button>`:''}`;
+  } else if(S.circleTab==='bible'){
+    const nv=cNext(c), pct=cPct(c);
+    body = `<section class="panel">
+      <div class="between"><span class="muted small">Our Bible · ${esc(c.lang)} · Round ${c.finished+1}</span><span class="cap">Finished ${c.finished}×</span></div>
+      <div class="row" style="align-items:baseline"><span class="big-num tnum">${c.voiced.toLocaleString()}</span><span class="muted">of 31,102 verses</span></div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="free-note">${sz(I.check,16)}<span><b>No limits here.</b> Read as many verses as you like, in any book. When every verse is read, the circle starts the next round.</span></div>
+    </section>
+    ${nv>=0?`<button class="next-cta" data-act="cverse" data-c="${c.id}" data-v="${nv}"><div><span class="k">Next open verse in ${esc(c.name)}</span><b>Read Genesis 1:${nv+1}</b></div><span class="go">${sz(I.mic,18)}</span></button>`
+      :`<div class="next-cta calm"><div><span class="k">Genesis 1</span><b>Every verse here has a voice</b></div></div>`}
+    <section class="stack" style="gap:2px;margin:0 -10px;--vf:17px">
+      ${GEN1.slice(0,8).map((t,i)=>{const v=c.verses[i]; const p=v?person(v.who):null;
+        return `<button class="verse" data-act="cverse" data-c="${c.id}" data-v="${i}" data-key="c-${c.id}-${i}"><span class="vn">${i+1}</span><div><div class="vt">${esc(t)}</div>
+        ${v?`<div class="vtag ${v.who===-1?'mine':''}"><span class="dot"></span>${esc(p.name)}</div>`:'<div class="vtag need"><span class="dot"></span>Open. Anyone in the circle can read it.</div>'}</div></button>`;}).join('')}
+      <p class="muted small" style="padding:6px 10px">Showing Genesis 1:1–8.</p>
+    </section>
+    <section class="panel"><div class="between"><h2>Download per book</h2><span class="muted small">10 pts per book</span></div>
+      <p class="muted small">Members stream for free. Downloading a book of the circle’s Bible for offline listening costs points.</p>
+      <button class="btn btn-white" data-act="cdl" data-c="${c.id}" ${c.dl?'disabled':''}>${I.dl} ${c.dl?'Genesis saved':'Download Genesis · 10 pts'}</button></section>`;
+  } else if(S.circleTab==='pray'){
+    body = `<div class="free-note">${sz(I.check,16)}<span><b>Only members see these.</b> No limit on prayers or requests inside a circle.</span></div>
+    <section class="stack">
+    ${c.reqs.length?c.reqs.map(r=>{const p=person(r.who), n=r.count+(r.prayedMe?1:0);
+      return `<article class="req">
+        <div class="stack" style="gap:4px"><h3>${esc(r.title)}</h3><span class="who">${esc(p.name)}</span></div>
+        ${r.type==='text'?`<div class="req-text"><span class="tag">${sz(I.edit,12)} Written request</span>${esc(r.said)}</div>`
+          :`<div class="voice sm" data-key="creq-${r.id}"><button class="icon-btn play" data-act="cplayreq" data-c="${c.id}" data-r="${r.id}" aria-label="Play request">${I.play}</button><div style="flex:none;width:92px"><div class="nm">Their request</div><div class="sub">Voice · 0:18</div></div>${waveMini(r.title.length,14)}</div>`}
+        <div class="between"><span class="small" style="font-weight:600">Who prayed</span><span class="cap tnum">${n} prayed</span></div>
+        <div class="stack" style="gap:6px">${r.ppl.slice(0,3).map((q,k)=>`<div class="voice sm" data-key="crp-${r.id}-${k}"><button class="icon-btn play" data-act="cplayrp" data-c="${c.id}" data-r="${r.id}" data-k="${k}" aria-label="Play prayer from ${esc(PEOPLE[q].name)}">${I.play}</button>
+          <div style="flex:none;width:104px"><div class="nm">${esc(PEOPLE[q].name)}</div><div class="sub">0:${String(15+k*2).padStart(2,'0')}</div></div>${waveMini(k+r.title.length,12)}</div>`).join('')}</div>
+        <div class="between">${n>3?`<span class="muted small">+ ${n-Math.min(3,r.ppl.length)} more</span>`:'<span></span>'}
+          ${r.prayedMe?'<span class="top-pill ok">You prayed</span>':`<button class="btn btn-dark btn-sm" data-act="cpray" data-c="${c.id}" data-r="${r.id}">${sz(I.mic,15)} Pray</button>`}</div>
+      </article>`;}).join(''):'<div class="panel" style="text-align:center;gap:4px"><b>No requests yet</b><span class="muted small">Be the first to ask your circle for prayer.</span></div>'}
+    </section>
+    <button class="btn btn-dark btn-block" data-act="cask" data-c="${c.id}">${I.plus} Ask ${esc(c.name)} for prayer</button>`;
+  } else {
+    const isAdm=c.role==='Admin';
+    const list = [...(isAdm?[-1]:[]), ...c.mem, ...(!isAdm?[-1]:[])];
+    body = `<section class="panel" style="gap:0;padding:6px 16px">
+      ${list.map(w=>{const p=person(w); const adm=(w===c.admin);
+        return `<div class="mem"><span class="face" style="background:${p.c}">${esc(w===-1?'JD':initials(p.name))}</span><div style="flex:1;min-width:0"><div class="nm">${esc(w===-1?'You':p.name)}${adm?'<span class="role">Admin</span>':''}</div><div class="muted small">${esc(p.place)} · ${(Math.abs(w)*7+13)%40+3} verses read</div></div>
+          ${isAdm&&w!==-1?`<button class="rm-btn" data-act="cremove" data-c="${c.id}" data-w="${w}">Remove</button>`:''}</div>`;}).join('')}
+    </section>
+    <button class="btn btn-dark btn-block" data-act="cinvite" data-c="${c.id}">${I.share} Invite people</button>
+    <p class="keep-note">${isAdm?'You created this circle, so you can remove members and recordings.':'The admin (who created the circle) can remove members and recordings.'} Member counts are not shown to anyone.</p>`;
+  }
+  return hero + seg + body;
+}
+function inviteHTML(c){
+  const priv=c.vis==='Private';
+  return `<div class="sheet-head"><div><span class="kicker">Invite to ${esc(c.name)} · ${c.vis}</span><h2 style="font-size:24px;margin-top:4px">${priv?'Share the link and code':'Share the link'}</h2></div>${closeBtn}</div>
+    ${priv?`<div class="code-box" aria-label="Invite code ${c.code}">${c.code.split('').map(ch=>`<span>${ch}</span>`).join('')}</div>`:''}
+    <div class="field" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">biblenprayer.app/c/${c.code.toLowerCase()}</span><button class="btn btn-dark btn-sm" data-act="cshare" data-how="Link copied">Copy</button></div>
+    <div class="share-row">
+      <button data-act="cshare" data-how="Opened Messenger"><i style="background:#0A7CFF">M</i>Messenger</button>
+      <button data-act="cshare" data-how="Opened Viber"><i style="background:#7360F2">V</i>Viber</button>
+      <button data-act="cshare" data-how="Opened SMS"><i style="background:#4E8A5C">✉</i>SMS</button>
+      <button data-act="cshare" data-how="Opened share menu"><i style="background:var(--espresso)">${I.share}</i>More</button>
+    </div>
+    <p class="muted small">${priv?'Private: people need the link and this code to join. It never shows up in Find.':'Public: anyone with the link can join, and it is listed in Find a public circle.'}</p>`;
+}
+const createHTML = () => `<div class="sheet-head"><div><span class="kicker">New circle</span><h2 style="font-size:24px;margin-top:4px">Create a circle</h2></div>${closeBtn}</div>
+    <input class="field" id="cname" maxlength="40" placeholder="Name: your church, group or friends">
+    <div class="stack" style="gap:8px"><b>Language</b><div class="chips" id="clang">${RLANGS.map((k,i)=>`<button class="chip ${i===0?'on':''}" data-clang="${k}">${k}</button>`).join('')}</div></div>
+    <input class="field" id="cplace" maxlength="40" placeholder="City and country, e.g. Baguio, Philippines">
+    <div class="stack" style="gap:8px"><b>Who can join?</b><div class="seg" id="cvis"><button class="on" data-cvis="Public">Public</button><button data-cvis="Private">Private</button></div>
+      <span class="muted small" id="cvisnote">Listed in Find. Anyone can join with the link.</span></div>
+    <div class="free-note">${sz(I.check,16)}<span><b>Free, unlimited members.</b> You become the admin and can remove members. Your circle gets its own Bible, prayers and updates.</span></div>
+    <button class="btn btn-dark btn-block" id="cmake" disabled>Create and invite</button>`;
+const joinHTML = () => `<div class=\"sheet-head\"><div><span class=\"kicker\">Join a private circle</span><h2 style=\"font-size:24px;margin-top:4px\">Enter the invite code</h2></div>${closeBtn}</div>
+    <input class=\"field code-in\" id=\"ccode\" maxlength=\"6\" placeholder=\"ABC123\" autocomplete=\"off\" aria-label=\"Invite code\">
+    <p class=\"muted small\">Private circles need the link and a 6-letter code from the admin. Try any 6 letters in this prototype.</p>
+    <button class=\"btn btn-dark btn-block\" id=\"cgo\" disabled>Join</button>`;
+function cVerseHTML(c,i){
+  const v=c.verses[i];
+  const head=`<div class="sheet-head"><div><span class="kicker">${esc(c.name)} · Genesis 1:${i+1}</span></div>${closeBtn}</div><p class="verse-big">${esc(GEN1[i])}</p>`;
+  if(v){ const p=person(v.who); return head+`<div class="voice"><button class="icon-btn play" data-act="cplayv" data-c="${c.id}" data-v="${i}" aria-label="Play">${I.play}</button><div style="flex:1"><div class="nm">${esc(p.name)}</div><div class="sub">${esc(c.name)} · 0:${String(v.secs).padStart(2,'0')}</div></div>${waveMini(i+2,14)}</div>
+    <p class="muted small">Only members of ${esc(c.name)} can hear this recording.</p>`; }
+  return head+`<div class="free-note">${sz(I.check,16)}<span><b>No limit in a circle.</b> You can read this one even if you already read other verses in Genesis.</span></div>
+    ${recorderHTML(30,'Read the verse aloud')}<button class="btn btn-dark btn-block" id="send" disabled>Upload to ${esc(c.name)}</button>`;
+}
+function openCVerse(cid,i){
+  const c=circ(cid);
+  openSheet(cVerseHTML(c,i), sheet=>{
+    const send=sheet.querySelector('#send'); if(!send) return; let secs=0;
+    mountRecorder(sheet,30,'Read the verse aloud',s=>{secs=s; send.disabled=s===null;}, GEN1[i]);
+    send.addEventListener('click',e=>{ e.stopPropagation(); c.verses[i]={who:-1,secs:Math.max(3,Math.round(secs))}; c.voiced++; rec.cancel();
+      const nv=cNext(c);
+      sheet.innerHTML=`<div class="grab"></div>`+successHTML('Uploaded',`Genesis 1:${i+1} is now in your circle’s Bible.${nv>=0?` Genesis 1:${nv+1} is still open: read it too if you like.`:''}`);
+      render(); });
+  });
+}
+function openCPray(cid,rid){
+  const c=circ(cid), r=c.reqs.find(x=>x.id===rid), p=person(r.who);
+  openSheet(`<div class="sheet-head"><div class="stack" style="gap:4px"><span class="kicker">${esc(c.name)} · ${esc(p.name)}</span><h2 style="font-size:24px">${esc(r.title)}</h2></div>${closeBtn}</div>
+    ${r.type==='text'?`<div class="req-text big"><span class="tag">${sz(I.edit,12)} Written request</span>${esc(r.said)}</div>`:`<div class="voice"><button class="icon-btn play" data-act="cplayreq" data-c="${c.id}" data-r="${r.id}" aria-label="Play request">${I.play}</button><div style="flex:1"><div class="nm">Their request</div><div class="sub">Voice · 0:18</div></div></div>`}
+    <div class="stack"><h2>Pray for ${esc(p.name.split(' ')[0])}</h2>${recorderHTML(60,'Speak your prayer')}<button class="btn btn-dark btn-block" id="send" disabled>Send my prayer</button></div>
+    <p class="muted small">In a circle there is no 20-second limit for others to keep to, and no cap on prayers.</p>`, sheet=>{
+    const send=sheet.querySelector('#send');
+    mountRecorder(sheet,60,'Speak your prayer',s=>{send.disabled=s===null;}, 'Lord, be with my brother and sister today. Amen.');
+    send.addEventListener('click',e=>{ e.stopPropagation(); r.prayedMe=true; rec.cancel();
+      sheet.innerHTML=`<div class="grab"></div>`+successHTML('Prayer sent',`${p.name} will hear your voice. Only ${c.name} members can see this request.`); render(); });
+  });
+}
+function openCAsk(cid){
+  const c=circ(cid);
+  openSheet(`<div class="sheet-head"><div><span class="kicker">${esc(c.name)}</span><h2 style="font-size:24px;margin-top:4px">Ask your circle to pray</h2></div>${closeBtn}</div>
+    <input class="field" id="rtitle" maxlength="60" placeholder="Short title">
+    <textarea class="field" id="rtext" rows="4" maxlength="400" placeholder="Write your request, or leave it short and record it instead."></textarea>
+    <div class="free-note">${sz(I.check,16)}<span><b>Members only, no limits.</b> It doesn’t count toward your 3 public requests.</span></div>
+    <button class="btn btn-dark btn-block" id="post" disabled>Post to ${esc(c.name)}</button>`, sheet=>{
+    const post=sheet.querySelector('#post'), ti=sheet.querySelector('#rtitle'), tx=sheet.querySelector('#rtext');
+    ti.addEventListener('input',()=>post.disabled=!ti.value.trim());
+    post.addEventListener('click',e=>{ e.stopPropagation();
+      c.reqs.unshift({id:'cr'+Date.now(), type:'text', title:ti.value.trim(), who:-1, said:tx.value.trim()||ti.value.trim(), count:0, ppl:[], prayedMe:true});
+      S.circleTab='pray'; sheet.innerHTML=`<div class="grab"></div>`+successHTML('Posted',`Everyone in ${c.name} can now pray for you.`); render(); });
+  });
+}
+function openCreate(){
+  openSheet(createHTML(), sheet=>{
+    const nm=sheet.querySelector('#cname'), go=sheet.querySelector('#cmake'), pl=sheet.querySelector('#cplace'); let lang='English', vis='Public';
+    nm.addEventListener('input',()=>go.disabled=!nm.value.trim());
+    sheet.querySelectorAll('[data-clang]').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); lang=b.dataset.clang; sheet.querySelectorAll('[data-clang]').forEach(x=>x.classList.toggle('on',x===b)); }));
+    sheet.querySelectorAll('[data-cvis]').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); vis=b.dataset.cvis; sheet.querySelectorAll('[data-cvis]').forEach(x=>x.classList.toggle('on',x===b));
+      sheet.querySelector('#cvisnote').textContent = vis==='Public'?'Listed in Find. Anyone can join with the link.':'Not listed. People need the link and a 6-letter code.'; }));
+    go.addEventListener('click',e=>{ e.stopPropagation();
+      const code=(nm.value.replace(/[^a-z]/gi,'').toUpperCase()+'XQZK').slice(0,3)+String(100+Math.floor(Math.random()*900));
+      const [city,country]=(pl.value||'Davao, Philippines').split(',').map(x=>x.trim());
+      const c={id:'c'+Date.now(), name:nm.value.trim(), vis, lang, place:city||'Davao', country:country||'Philippines', sc:'lake', code, role:'Admin', admin:-1, mem:[], voiced:0, finished:0, weekPrayers:0, verses:GEN1.map(()=>null), reqs:[], newCount:0, feed:[[-1,'created the circle','now']]};
+      S.circles.unshift(c); S.circleOpen=c.id; S.circleTab='updates'; S.circleView='list'; render();
+      openSheet(inviteHTML(c)); });
+  });
+}
+function joinPublic(pid){
+  const p=S.pubCircles.find(x=>x.id===pid);
+  const c={id:'c'+Date.now(), pubId:p.id, name:p.name, vis:'Public', lang:p.lang, place:p.place, country:p.country, sc:p.sc, code:p.name.replace(/[^A-Z]/g,'').slice(0,3)+'101', role:'Member', admin:p.admin, mem:[p.admin,0,4,7], voiced:Math.round(31102*0.42), finished:p.finished, weekPrayers:120,
+    verses:GEN1.map((_,i)=> i%4===3?null:{who:[p.admin,0,4,7][i%4], secs:6+i%5}), reqs:[{id:'cr'+Date.now(), type:'voice', title:'Revival in our city', who:p.admin, said:'Pray with us for revival in our city this year.', count:31, ppl:[0,4,7], prayedMe:false}], newCount:1,
+    feed:[[p.admin,'welcomed new members','1h'],[null,`Our Bible was finished for the ${ord(p.finished)} time`,'2w']]};
+  S.circles.unshift(c); return c;
+}
+function openJoin(){
+  openSheet(joinHTML(), sheet=>{
+    const inp=sheet.querySelector('#ccode'), go=sheet.querySelector('#cgo');
+    inp.addEventListener('input',()=>{ inp.value=inp.value.toUpperCase().replace(/[^A-Z0-9]/g,''); go.disabled=inp.value.length<6; });
+    go.addEventListener('click',e=>{ e.stopPropagation();
+      const c={id:'c'+Date.now(), name:'Friday Night Friends', vis:'Private', lang:'English', place:'Cebu', country:'Philippines', sc:'dusk', code:inp.value, role:'Member', admin:3, mem:[3,6,1,4,7], voiced:6830, finished:2, weekPrayers:22,
+        verses:GEN1.map((_,i)=> i%3===2?null:{who:[3,6,1,4,7][i%5], secs:6+i%5}), reqs:[{id:'cr'+Date.now(), type:'voice', title:'Finals week for our students', who:3, said:'Finals are next week. Pray our students study well and rest well.', count:11, ppl:[6,1,4], prayedMe:false}], newCount:1,
+        feed:[[3,'asked for prayer: “Finals week for our students”','4h'],[6,'read Genesis 1:4','1d']]};
+      S.circles.unshift(c);
+      sheet.innerHTML=`<div class="grab"></div>`+successHTML(`Welcome to ${c.name}`,`You joined the private circle with code ${c.code}. You can now read its Bible and pray with its members.`);
+      S.circleOpen=c.id; S.circleTab='updates'; render(); });
+  });
+}
+const VIEW = {today:vToday, bible:vBible, pray:vPray, circles:vCircles, points:vPoints, admin:vAdmin};
+const welcomeHTML = () => `<div class="welcome">${scene('lake',21)}
+    <div><h1>Read the Word together</h1><p class="tag">One verse, one voice. Prayer you can hear.</p></div>
+    <div class="auth">
+      <button class="btn btn-dark btn-block" data-act="enter">Create new account</button>
+      <button class="btn btn-plain btn-block" data-act="enter">I already have an account</button>
+      <div class="or">Sign up with</div>
+      <div class="socials"><button data-act="enter" aria-label="Continue with Apple">${I.apple}</button><button data-act="enter" aria-label="Continue with Google">${I.google}</button><button data-act="enter" aria-label="Continue with Facebook">${I.fb}</button></div>
+    </div></div>`;
+
+/* ---------- sheet contents ---------- */
+const closeBtn = `<button class="close" data-act="close" aria-label="Close">${I.x}</button>`;
+function recorderHTML(max, label){
+  return `<div class="rec"><canvas id="wave" aria-hidden="true"></canvas><div class="timer tnum" id="rtime">0:00</div>
+    <button class="mic" id="micbtn" aria-label="${esc(label)}">
+      <svg class="mic-ring" viewBox="0 0 102 102"><circle cx="51" cy="51" r="48" fill="none" stroke="#E6E1DC" stroke-width="3"/><circle id="ringfg" cx="51" cy="51" r="48" fill="none" stroke="#3D312C" stroke-width="3" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6"/></svg>
+      ${I.mic}</button>
+    <div class="note" id="rnote">${esc(label)} · up to ${max} seconds</div>
+    <div class="row" id="ractions" hidden><button class="btn btn-white btn-sm" id="rplay">${I.play} Listen back</button><button class="btn btn-white btn-sm" id="rredo">Record again</button></div></div>`;
+}
+function successHTML(title, body){
+  return `<div class="stack" style="align-items:center;text-align:center;padding:10px 0 6px"><div class="done-mark">${I.check}</div><h2 style="font-size:24px">${esc(title)}</h2><p class="muted" style="max-width:300px">${esc(body)}</p>
+  <button class="btn btn-dark btn-block" data-act="close">Done</button></div>`;
+}
+function verseHTML(i){
+  const v=S.verses[i];
+  const head=`<div class="sheet-head"><div><span class="kicker">Genesis 1:${i+1} · ${esc(S.lang)} · NIV</span></div>${closeBtn}</div>
+    <p class="verse-big">${esc(GEN1[i])}</p>`;
+  if(v){
+    const p=person(v.who), rep=S.reported[i];
+    if(S.reportPick!==null && S.reportPick!==undefined && !rep) return head+reportHTML(i);
+    return head+`<div class="voice" data-key="take-${i}"><button class="icon-btn play" data-act="playverse" data-v="${i}" aria-label="Play Genesis 1:${i+1} read by ${esc(p.name)}">${I.play}</button>
+        <div style="min-width:0;flex:1"><div class="nm">${esc(p.name)}</div><div class="sub">${esc(p.church)} · 0:${String(v.secs).padStart(2,'0')}</div></div>${waveMini(i+5,14)}</div>
+      <p class="muted small">One voice per verse, first come, first served. Every accent and every age is welcome, so there is no voting on voices.</p>
+      ${v.who===-1?'<span class="top-pill ok" style="align-self:flex-start">This is your verse</span>'
+        : rep?'<span class="muted small">You reported this recording. An admin will review it.</span>'
+        : `<button class="flag-btn" data-act="report" data-v="${i}">${I.flag} Report this recording</button>`}`;
+  }
+  if(S.myGen!==null) return head+`<div class="panel" style="text-align:center;gap:4px"><b>You already read Genesis 1:${S.myGen+1}.</b><span class="muted">One verse per book, so this one is for someone else. Exodus is your next book.</span></div>`;
+  return head+`<div class="panel" style="gap:4px"><b>This verse is yours to read.</b><span class="muted small">Record it, listen back, then upload. You can read one verse in each book.</span></div>
+    ${recorderHTML(30,'Read the verse aloud')}
+    <button class="btn btn-dark btn-block" id="send" disabled>Upload my verse</button>`;
+}
+function reportHTML(i){
+  return `<div class="stack" style="gap:10px"><h2>What is wrong with this recording?</h2>
+    <div class="reasons">${REASONS.map((r,k)=>`<button class="${S.reportPick===k?'on':''}" data-rpick="${k}" data-v="${i}">${esc(r)}${S.reportPick===k?sz(I.check,18):''}</button>`).join('')}</div>
+    <p class="muted small">Accents, age and pronunciation are never a reason to report. An admin listens and decides.</p>
+    <button class="btn btn-dark btn-block" data-act="sendreport" data-v="${i}" ${S.reportPick<0?'disabled':''}>Send report</button></div>`;
+}
+function requestHTML(id){
+  const r=S.requests.find(x=>x.id===id), done=S.prayed[id], full=r.count>=CAP, n=Math.min(CAP,prayCount(r));
+  const voices = r.prayers.slice(0,4);
+  return `<div class="sheet-head"><div class="stack" style="gap:4px"><span class="kicker">Day ${r.day||1} · ${r.hoursLeft} hours left · ${esc(r.who)}, ${esc(r.place)}</span><h2 style="font-size:24px">${esc(r.title)}</h2></div>${closeBtn}</div>
+    ${reqBody(r,true)}
+    <div class="between"><h2>Today’s prayers</h2><span class="cap tnum ${full?'full':''}">${n} / ${CAP}</span></div>
+    ${(r.day||1)>1?`<p class="muted small" style="margin-top:-10px">${r.total.toLocaleString()} prayers over ${r.day} days.</p>`:''}
+    ${full?`<div class="full-note">${sz(I.pray,18)}<span><b>Today is full.</b> ${CAP} people have prayed, so recording is closed until the next day. You can still listen.</span></div>`:''}
+    <div class="stack" style="gap:8px">${voices.map((p,k)=>`<div class="voice" data-key="rp-${r.id}-${k}"><button class="icon-btn play" data-act="playrp" data-r="${r.id}" data-k="${k}" aria-label="Play prayer from ${esc(PEOPLE[p].name)}">${I.play}</button>
+      <div style="flex:none;width:110px"><div class="nm">${esc(PEOPLE[p].name)}</div><div class="sub">${esc(PEOPLE[p].place)} · 0:${String(15+k*2).padStart(2,'0')}</div></div>${waveMini(k+r.title.length,14)}</div>`).join('')}
+      ${n>voices.length?`<p class="muted small" style="text-align:center">+ ${n-voices.length} more today</p>`:''}</div>
+    ${full?'':done?successHTML('You prayed today','You can pray for this request once a day. If they continue it tomorrow, you can pray again, and each day counts toward your share of a love gift.'):
+    `<div class="stack"><h2>Pray for them</h2>${recorderHTML(20,'Speak a short prayer')}<button class="btn btn-dark btn-block" id="send" disabled>Send my prayer</button>
+      <p class="muted small" style="text-align:center">One prayer per request each day.</p></div>`}`;
+}
+const newReqHTML = () => `<div class="sheet-head"><div><span class="kicker">Ask for prayer</span><h2 style="font-size:24px;margin-top:4px">What can we pray for?</h2></div>${closeBtn}</div>
+    <input class="field" id="rtitle" maxlength="60" placeholder="Short title, e.g. Healing for my mother">
+    <div class="stack" style="gap:8px"><b>Category</b><div class="chips" id="rcat">${CATS.map((c,i)=>`<button class="chip sm ${i===0?'on':''}" data-rcat="${c}">${c}</button>`).join('')}</div></div>
+    <div class="stack" style="gap:8px"><b>How do you want to share it?</b>
+      <div class="seg" id="rmode" role="group" aria-label="Request type"><button class="on" data-mode="voice" aria-pressed="true">${sz(I.mic,15)} Voice</button><button data-mode="text" aria-pressed="false">${sz(I.edit,15)} Text</button></div></div>
+    <div id="rvoice">${recorderHTML(60,'Tell us in your own voice')}</div>
+    <div id="rtextw" hidden><textarea class="field" id="rtext" rows="5" maxlength="400" placeholder="Write what you would like people to pray for. Strangers will answer with their voice."></textarea><p class="muted small" style="text-align:right;margin-top:4px"><span id="rcount">0</span> / 400</p></div>
+    <div class="toggle"><div><b>Post anonymously</b><div class="muted small">Only your city is shown</div></div><button class="sw on" id="anon" aria-label="Post anonymously" aria-pressed="true"></button></div>
+    <p class="muted small">Day 1 is live for 24 hours with up to ${CAP} voice prayers. Then you can continue to Day 2, mark it answered, or cancel.</p>
+    <button class="btn btn-dark btn-block" id="post" disabled>Post request</button>`;
+function filterHTML(){
+  const f=S.wf, row=(k,label,opts)=>`<div class="stack" style="gap:8px"><b>${label}</b><div class="chips" style="flex-wrap:wrap">${['All',...opts].map(o=>`<button class="chip sm ${f[k]===o?'on':''}" data-ff="${k}" data-v="${o}">${o==='All'?'Any':o}</button>`).join('')}</div></div>`;
+  return `<div class="sheet-head"><div><span class="kicker">Prayer wall</span><h2 style="font-size:24px;margin-top:4px">Filters</h2></div>${closeBtn}</div>
+    ${row('cat','Category',CATS)}${row('country','Country',COUNTRIES)}${row('lang','Language',RLANGS)}
+    <div class="row"><button class="btn btn-white" style="flex:1" data-act="wclear">Clear</button><button class="btn btn-dark" style="flex:1" data-act="close">Show ${wallItems().length} request${wallItems().length===1?'':'s'}</button></div>`;
+}
+const CANCEL_REASONS=['No longer needed','Posted by mistake','I’d rather keep it private','Other'];
+function cancelHTML(m, pick){
+  return `<div class="sheet-head"><div><span class="kicker">Cancel · Day ${m.day}</span><h2 style="font-size:24px;margin-top:4px">Stop “${esc(m.title)}”?</h2></div>${closeBtn}</div>
+    <p class="muted">It leaves the wall and moves to History as cancelled. The ${m.people.toLocaleString()} people who prayed stay on the list. A reason is optional.</p>
+    <div class="reasons">${CANCEL_REASONS.map((r,k)=>`<button class="${pick===k?'on':''}" data-cpick="${k}" data-m="${m.id}">${esc(r)}${pick===k?sz(I.check,18):''}</button>`).join('')}</div>
+    <div class="row"><button class="btn btn-white" style="flex:1" data-act="close">Keep it</button><button class="btn btn-dark" style="flex:1" data-act="mcancelok" data-m="${m.id}" data-k="${pick??-1}">Cancel request</button></div>`;
+}
+function giftTarget(hid){ return S.history.find(h=>h.id===hid); }
+function giftHTML(hid, amt){
+  const t=giftTarget(hid), fee=amt*FEE, pool=amt-fee, per=pool/t.shares;
+  return `<div id="gbody" class="stack" style="gap:16px"><div class="sheet-head"><div><span class="kicker">Love gift · ${esc(t.title)}</span><h2 style="font-size:24px;margin-top:4px">Thank the ${t.people.toLocaleString()} people who prayed</h2></div>${closeBtn}</div>
+    <div class="amounts">${[100,300,500,1000].map(a=>`<button class="${a===amt?'on':''}" data-amt="${a}" ${a>S.points?'disabled':''}>${a}</button>`).join('')}</div>
+    <div class="panel" style="gap:0;padding:6px 16px"><div class="sum-row"><span class="muted">You give</span><b class="tnum">${amt} points</b></div>
+      <div class="sum-row"><span class="muted">App fee (${Math.round(FEE*100)}%)</span><b class="tnum">${fmtPts(fee)}</b></div>
+      <div class="sum-row"><span class="muted">Shared by ${t.shares.toLocaleString()} prayers</span><b class="tnum">${fmtPts(pool)}</b></div>
+      <div class="sum-row"><span class="muted">Per day prayed</span><b class="tnum">${fmtPts(per)} pts</b></div></div>
+    <div class="stack" style="gap:6px"><b>More days, bigger share</b>
+      <table class="gtab"><tbody>${t.top.map(([p,d])=>`<tr><td>${esc(PEOPLE[p].name)}</td><td class="muted">${d} day${d>1?'s':''}</td><td class="tnum">${fmtPts(per*d)} pts</td></tr>`).join('')}</tbody></table>
+      ${t.people>t.top.length?`<span class="muted small">+ ${(t.people-t.top.length).toLocaleString()} more people</span>`:''}</div>
+    <p class="keep-note">Each day someone prayed counts as one share, so a person who prayed all ${t.days} days gets ${t.days}× the share of someone who prayed once. Fractions of a point are kept.</p>
+    <button class="btn btn-dark btn-block" id="give">${I.gift} Send ${amt} points</button></div>`;
+}
+
+/* ---------- render ---------- */
+function render(){
+  $('#nav').innerHTML = navHTML();
+  $('#screen').innerHTML = VIEW[S.tab]();
+  $('#welcome').innerHTML = S.welcome ? welcomeHTML() : '';
+  renderNP(); markPlaying();
+}
+function renderNP(){
+  const p = S.playing;
+  $('#np').innerHTML = p ? `<div class="np"><span class="eq"><i></i><i></i><i></i></span><div class="t"><b>${esc(p.label)}</b><span>${esc(p.sub)}${p.n>1?` · ${p.idx+1} of ${p.n}`:''}</span></div>
+    <button class="icon-btn" data-act="stop" aria-label="Stop">${I.pause}</button></div>` : '';
+}
+function markPlaying(){
+  document.querySelectorAll('#app [data-key]').forEach(el=>{
+    const on = !!(S.playing && S.playing.key===el.dataset.key);
+    el.classList.toggle('playing', on);
+    const w=el.querySelector('.wave-mini'); if(w) w.classList.toggle('on', on);
+  });
+  if(S.playing && S.playing.key){ const el=document.querySelector(`#app [data-key="${S.playing.key}"]`); if(el) el.scrollIntoView({block:'nearest',behavior:'smooth'}); }
+}
+
+/* ---------- sheets in the live phone ---------- */
+function openSheet(html, onMount){
+  $('#layer').innerHTML = `<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div></div>`;
+  onMount && onMount($('#layer .sheet'));
+}
+function closeSheet(){ rec.cancel(); S.reportPick=null; $('#layer').innerHTML=''; }
+
+const rec = {
+  stream:null, mr:null, chunks:[], blob:null, raf:0, t0:0, sim:false, ctx:null, an:null, max:30, onStop:null,
+  async start(canvas, max, onTick, onStop){
+    this.cancel(); this.max=max; this.onStop=onStop; this.blob=null; this.chunks=[]; this.sim=false;
+    try{
+      if(!navigator.mediaDevices || !window.MediaRecorder) throw 0;
+      this.stream = await navigator.mediaDevices.getUserMedia({audio:true});
+      this.mr = new MediaRecorder(this.stream);
+      this.mr.ondataavailable = e=>{ if(e.data.size) this.chunks.push(e.data); };
+      this.mr.onstop = ()=>{ this.blob = new Blob(this.chunks,{type:this.mr.mimeType||'audio/webm'}); };
+      this.mr.start();
+      const AC = window.AudioContext||window.webkitAudioContext;
+      this.ctx = new AC(); const src=this.ctx.createMediaStreamSource(this.stream);
+      this.an = this.ctx.createAnalyser(); this.an.fftSize=256; src.connect(this.an);
+    }catch(e){ this.sim=true; }
+    this.t0=performance.now();
+    const c=canvas.getContext('2d'); const dpr=window.devicePixelRatio||1;
+    canvas.width=canvas.clientWidth*dpr; canvas.height=canvas.clientHeight*dpr;
+    const bars=48, hist=new Array(bars).fill(0.05), buf=new Uint8Array(128);
+    const draw=()=>{
+      const el=(performance.now()-this.t0)/1000; let lvl;
+      if(this.an){ this.an.getByteTimeDomainData(buf); let m=0; for(const v of buf) m=Math.max(m,Math.abs(v-128)); lvl=Math.min(1,m/50); }
+      else lvl=.25+.6*Math.abs(Math.sin(el*5.3)*Math.sin(el*1.7+1));
+      hist.push(Math.max(.05,lvl)); hist.shift();
+      c.clearRect(0,0,canvas.width,canvas.height);
+      const w=canvas.width/bars;
+      hist.forEach((h,i)=>{ const bh=h*canvas.height*.9; c.fillStyle='#3D312C'; c.globalAlpha=.15+.85*(i/bars);
+        c.beginPath(); c.roundRect ? c.roundRect(i*w+w*.2,(canvas.height-bh)/2,w*.6,bh,w*.3) : c.rect(i*w+w*.2,(canvas.height-bh)/2,w*.6,bh); c.fill(); });
+      c.globalAlpha=1; onTick(el);
+      if(el>=this.max){ this.stop(); return; }
+      this.raf=requestAnimationFrame(draw);
+    };
+    this.raf=requestAnimationFrame(draw);
+    return !this.sim;
+  },
+  stop(){ cancelAnimationFrame(this.raf); const secs=Math.min(this.max,(performance.now()-this.t0)/1000);
+    if(this.mr && this.mr.state!=='inactive') this.mr.stop(); this.cleanup();
+    const cb=this.onStop; this.onStop=null; cb && setTimeout(()=>cb(secs),60); },
+  cleanup(){ if(this.stream){ this.stream.getTracks().forEach(t=>t.stop()); this.stream=null; } if(this.ctx){ this.ctx.close().catch(()=>{}); this.ctx=null; this.an=null; } },
+  cancel(){ cancelAnimationFrame(this.raf); this.onStop=null; if(this.mr && this.mr.state!=='inactive'){ try{this.mr.stop();}catch(e){} } this.cleanup(); },
+  playBack(){ stopAudio(); if(this.blob){ recAudio=new Audio(URL.createObjectURL(this.blob)); recAudio.play().catch(()=>{}); return true; } return false; }
+};
+function mountRecorder(sheet, max, label, onReady, playText){
+  const mic=sheet.querySelector('#micbtn'), tm=sheet.querySelector('#rtime'), note=sheet.querySelector('#rnote'),
+        acts=sheet.querySelector('#ractions'), ring=sheet.querySelector('#ringfg'), cv=sheet.querySelector('#wave');
+  let state='idle';
+  const fmt=s=>`0:${String(Math.floor(s)).padStart(2,'0')}`;
+  const swap=(a,b)=>{ mic.innerHTML=mic.innerHTML.replace(a,b); };
+  const setIdle=()=>{ state='idle'; mic.classList.remove('live'); swap(I.stop,I.mic); ring.style.strokeDashoffset=301.6; tm.textContent='0:00'; acts.hidden=true; note.textContent=`${label} · up to ${max} seconds`; onReady(null); };
+  mic.addEventListener('click', async e=>{
+    e.stopPropagation();
+    if(state==='rec'){ rec.stop(); return; }
+    stopAudio();
+    state='rec'; mic.classList.add('live'); swap(I.mic,I.stop); acts.hidden=true; onReady(null);
+    note.textContent='Recording… tap to stop';
+    const real = await rec.start(cv, max, el=>{ tm.textContent=fmt(el); ring.style.strokeDashoffset=(301.6*(1-Math.min(1,el/max))).toFixed(1); }, s=>{
+      state='done'; mic.classList.remove('live'); swap(I.stop,I.mic); tm.textContent=fmt(s); acts.hidden=false;
+      note.textContent = rec.sim ? 'Simulated take (no microphone here). Listen back, then upload.' : 'Listen back, then upload.';
+      onReady(s);
+    });
+    if(!real) note.textContent='Simulated recording (no microphone here). Tap to stop.';
+  });
+  sheet.querySelector('#rplay').addEventListener('click',e=>{ e.stopPropagation();
+    if(rec.playBack()) return;
+    if(playText) playQueue([{text:playText, voice:0, label:'Your recording', sub:'Simulated playback'}]); else toast('Simulated take: nothing to play back'); });
+  sheet.querySelector('#rredo').addEventListener('click',e=>{ e.stopPropagation(); setIdle(); });
+}
+function openVerse(i){
+  if(S.verses[i]===null && S.myGen===null){ const nv=nextOpen(); if(nv>=0) i=nv; }
+  openSheet(verseHTML(i), sheet=>{
+    const send=sheet.querySelector('#send'); if(!send) return; let secs=null;
+    mountRecorder(sheet,30,'Read the verse aloud',s=>{secs=s; send.disabled=s===null;}, GEN1[i]);
+    send.addEventListener('click',e=>{ e.stopPropagation();
+      S.verses[i]={who:-1, secs:Math.max(3,Math.round(secs))}; S.myGen=i; rec.cancel();
+      sheet.innerHTML = `<div class="grab"></div>`+successHTML('Uploaded', `You are the voice of Genesis 1:${i+1}. You can read one verse in each of the other 65 books.`);
+      render();
+    });
+  });
+}
+function openReport(i){ S.reportPick=-1; openSheet(verseHTML(i)); }
+function openRequest(id){
+  openSheet(requestHTML(id), sheet=>{
+    const send=sheet.querySelector('#send'); if(!send) return;
+    mountRecorder(sheet,20,'Speak a short prayer',s=>{send.disabled=s===null;}, 'Lord, please be with them today. Amen.');
+    send.addEventListener('click',e=>{ e.stopPropagation(); S.prayed[id]=true; rec.cancel();
+      sheet.innerHTML=`<div class="grab"></div>`+successHTML('Prayer sent','Your voice is in their inbox for today. Come back tomorrow if they continue: every day you pray adds to your share of a love gift.');
+      render(); });
+  });
+}
+function openNewRequest(){
+  if(S.myReqs.length>=MAXOPEN){ openSheet(`<div class="sheet-head"><div><span class="kicker">Ask for prayer</span><h2 style="font-size:24px;margin-top:4px">You have ${MAXOPEN} requests</h2></div>${closeBtn}</div>
+    <p class="muted">To keep the wall fair, each person can have up to ${MAXOPEN} requests at once. Mark one answered or cancel it to post a new one.</p>
+    <div class="stack" style="gap:6px">${S.myReqs.map(m=>`<div class="between voice" style="padding:12px 14px"><b>${esc(m.title)}</b><span class="dayp">Day ${m.day}</span></div>`).join('')}</div>
+    <button class="btn btn-dark btn-block" data-act="close">OK</button>`); return; }
+  openSheet(newReqHTML(), sheet=>{
+    const post=sheet.querySelector('#post'), ti=sheet.querySelector('#rtitle'), an=sheet.querySelector('#anon'), tx=sheet.querySelector('#rtext'); let ok=false, mode='voice', cat=CATS[0];
+    const upd=()=>post.disabled=!(ti.value.trim() && (mode==='voice'?ok:tx.value.trim().length>0));
+    ti.addEventListener('input',upd);
+    tx.addEventListener('input',()=>{ sheet.querySelector('#rcount').textContent=tx.value.length; upd(); });
+    sheet.querySelectorAll('[data-rcat]').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); cat=b.dataset.rcat; sheet.querySelectorAll('[data-rcat]').forEach(x=>x.classList.toggle('on',x===b)); }));
+    sheet.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); mode=b.dataset.mode;
+      sheet.querySelectorAll('[data-mode]').forEach(x=>{ const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); });
+      if(mode==='text') rec.cancel();
+      sheet.querySelector('#rvoice').hidden = mode!=='voice'; sheet.querySelector('#rtextw').hidden = mode!=='text'; upd(); }));
+    an.addEventListener('click',e=>{e.stopPropagation(); an.classList.toggle('on'); an.setAttribute('aria-pressed',an.classList.contains('on'));});
+    mountRecorder(sheet,60,'Tell us in your own voice',s=>{ok=s!==null; upd();});
+    post.addEventListener('click',e=>{ e.stopPropagation(); rec.cancel();
+      const id='n'+Date.now();
+      S.requests.unshift({id, type:mode, title:ti.value.trim(), who:an.classList.contains('on')?'Anonymous':'Joel', place:'Davao, Philippines', country:'Philippines', lang:'English', cat, day:1, total:0, hoursLeft:24, count:0, said:mode==='text'?tx.value.trim():ti.value.trim(), prayers:[], age:0});
+      S.myReqs.push({id:'m'+Date.now(), wall:id, type:mode, title:ti.value.trim(), anon:an.classList.contains('on'), said:tx.value.trim(), day:1, total:0, people:0, count:0, newCount:0, hoursLeft:24, status:'open', ppl:[], sc:'lake', since:'Today'});
+      S.prayTab='wall';
+      sheet.innerHTML=`<div class="grab"></div>`+successHTML('Request posted','Day 1 is live for 24 hours with up to 100 voice prayers. You will hear each one under “For me”.');
+      render(); });
+  });
+}
+function mineToHistory(m, status, reason){
+  S.myReqs=S.myReqs.filter(x=>x!==m);
+  const shares=Math.max(m.total, m.people, 1);
+  S.history.unshift({id:'h'+Date.now(), title:m.title, status, reason, days:m.day, people:Math.max(m.people,1), shares, top:(m.ppl.length?m.ppl:[0]).slice(0,4).map((p,i)=>[p, Math.max(1, m.day-i*Math.ceil(m.day/4))]), ppl:m.ppl.slice(0,4), since:m.since, last:'Today', gifted:false});
+  if(S.mineOpen===m.id) S.mineOpen=null;
+  return S.history[0];
+}
+function openGift(hid){
+  let amt=300; const t=giftTarget(hid);
+  openSheet(giftHTML(hid,amt), sheet=>{
+    sheet.addEventListener('click',e=>{
+      const b=e.target.closest('[data-amt]'); if(b){ e.stopPropagation(); amt=+b.dataset.amt; sheet.querySelector('#gbody').outerHTML=giftHTML(hid,amt); return; }
+      if(e.target.closest('#give')){ e.stopPropagation();
+        const pool=amt*(1-FEE), per=pool/t.shares;
+        S.points-=amt; t.gifted=true;
+        S.activity.unshift({t:'Love gift sent', s:`${t.people.toLocaleString()} people · ${Math.round(FEE*100)}% app fee`, a:-amt});
+        sheet.innerHTML=`<div class="grab"></div>`+successHTML('Thank you sent',`${fmtPts(pool)} points were shared among ${t.people.toLocaleString()} people, ${fmtPts(per)} for each day they prayed for “${t.title}”. Each gets a note that it was answered.`);
+        render(); }
+    });
+  });
+}
+
+/* ---------- demo states: used by the buttons, the screen stills and the meeting cards ---------- */
+const OFF = {welcome:false};
+const PFRESH = () => ({myReqs:freshState().myReqs, history:freshState().history, requests:freshState().requests, wf:freshState().wf, mineOpen:null});
+const CFRESH = () => ({circles:seedCircles(), circleOpen:null, circleView:'list', cf:{q:'',lang:'All',country:'All'}});
+const DEMOS = {
+  welcome:{t:'Welcome', d:'Sign up over a lake at dawn', set(){ Object.assign(S,freshState()); }},
+  home:   {t:'Home', d:'Journey, level by books, language race', set(){ Object.assign(S,OFF,{tab:'today'}); }},
+  books:  {t:'Bible books', d:'NIV, round 201, finished 200 times', set(){ Object.assign(S,OFF,{tab:'bible',bibleView:'books'}); }},
+  chapter:{t:'Genesis 1', d:'One voice per verse, text size control', set(){ Object.assign(S,OFF,{tab:'bible',bibleView:'chapter'}); }},
+  record: {t:'Read the next verse', d:'Record, listen back, then upload', set(){ Object.assign(S,OFF,{tab:'bible',bibleView:'chapter',myGen:null}); S.verses[11]=null; }, sheet:{html:()=>verseHTML(11), open:()=>openVerse(11)}},
+  report: {t:'Report a recording', d:'Not the verse, cursing, sexual, politics', set(){ Object.assign(S,OFF,{tab:'bible',bibleView:'chapter',reportPick:0}); }, sheet:{html:()=>verseHTML(6), open:()=>{ S.reportPick=0; openSheet(verseHTML(6)); }}},
+  admin:  {t:'Admin report queue', d:'Report counter; admin removes or keeps', set(){ Object.assign(S,OFF,{tab:'admin'}); }},
+  wall:   {t:'Prayer wall', d:'Day N, search, saved, not prayed today', set(){ Object.assign(S,OFF,{tab:'pray',prayTab:'wall'},PFRESH()); }},
+  filters:{t:'Filters', d:'Category, country, language', set(){ Object.assign(S,OFF,{tab:'pray',prayTab:'wall'},PFRESH()); S.wf.cat='Exams'; }, sheet:{html:filterHTML, open:()=>openSheet(filterHTML())}},
+  pray:   {t:'Pray for someone', d:'Once a day per request', set(){ Object.assign(S,OFF,{tab:'pray',prayTab:'wall'},PFRESH()); }, sheet:{html:()=>requestHTML('r4'), open:()=>openRequest('r4')}},
+  full:   {t:'A full day', d:'100 prayers today: listen only', set(){ Object.assign(S,OFF,{tab:'pray',prayTab:'wall'},PFRESH()); }, sheet:{html:()=>requestHTML('r3'), open:()=>openRequest('r3')}},
+  ask:    {t:'Ask for prayer', d:'Category, voice or text, anonymous', set(){ Object.assign(S,OFF,{tab:'pray',prayTab:'wall'},PFRESH()); S.myReqs=S.myReqs.slice(0,2); }, sheet:{html:newReqHTML, open:openNewRequest}},
+  mine:   {t:'Your requests', d:'Day N; an ended day asks what next', set(){ Object.assign(S,OFF,{tab:'pray',prayTab:'mine'},PFRESH()); }},
+  decide: {t:'Day ended', d:'Continue, God answered or cancel', set(){ Object.assign(S,OFF,{tab:'pray',prayTab:'mine'},PFRESH(),{mineOpen:'m2'}); }},
+  cancel: {t:'Cancel a request', d:'Optional reason, moves to History', set(){ Object.assign(S,OFF,{tab:'pray',prayTab:'mine'},PFRESH(),{mineOpen:'m2'}); }, sheet:{html:()=>cancelHTML(myReq('m2'),0), open:()=>openSheet(cancelHTML(myReq('m2'),0))}},
+  history:{t:'Prayer history', d:'Answered or cancelled, days and people', set(){ Object.assign(S,OFF,{tab:'pray',prayTab:'history'},PFRESH()); }},
+  gift:   {t:'Love gift', d:'More days, bigger share · 10% fee', set(){ Object.assign(S,OFF,{tab:'pray',prayTab:'history'},PFRESH()); }, sheet:{html:()=>giftHTML('h1',300), open:()=>openGift('h1')}},
+  circles:{t:'Circles', d:'Public or private; Bibles finished', set(){ Object.assign(S,OFF,{tab:'circles'},CFRESH()); }},
+  cfind:  {t:'Find a circle', d:'Public list, language, country, race', set(){ Object.assign(S,OFF,{tab:'circles'},CFRESH(),{circleView:'find'}); }},
+  cupdates:{t:'Circle dashboard', d:'Stats and latest updates', set(){ Object.assign(S,OFF,{tab:'circles'},CFRESH(),{circleOpen:'c1',circleTab:'updates'}); }},
+  cbible: {t:'A circle’s Bible', d:'Own Bible, no verse limits', set(){ Object.assign(S,OFF,{tab:'circles'},CFRESH(),{circleOpen:'c1',circleTab:'bible'}); }},
+  cpray:  {t:'Circle prayers', d:'Members-only requests, no caps', set(){ Object.assign(S,OFF,{tab:'circles'},CFRESH(),{circleOpen:'c1',circleTab:'pray'}); }},
+  cmembers:{t:'Members', d:'Admin can remove members', set(){ Object.assign(S,OFF,{tab:'circles'},CFRESH(),{circleOpen:'c2',circleTab:'members'}); }},
+  cinvite:{t:'Invite', d:'Private: link and code', set(){ Object.assign(S,OFF,{tab:'circles'},CFRESH(),{circleOpen:'c2',circleTab:'members'}); }, sheet:{html:()=>inviteHTML(circ('c2')), open:()=>openSheet(inviteHTML(circ('c2')))}},
+  ccreate:{t:'Create a circle', d:'Name, language, place, public or private', set(){ Object.assign(S,OFF,{tab:'circles'},CFRESH()); }, sheet:{html:createHTML, open:openCreate}},
+  points: {t:'Points', d:'Buy packs, download books, activity', set(){ Object.assign(S,OFF,{tab:'points'}); }},
+};
+function demo(k){
+  const D=DEMOS[k]; if(!D) return;
+  closeSheet(); stopAudio(); D.set(); render(); $('#screen').scrollTop=0;
+  if(D.sheet) D.sheet.open();
+  document.querySelectorAll('.try-b').forEach(b=>b.classList.toggle('on', b.dataset.demo===k));
+}
+function stillHTML(k){
+  const backup = JSON.parse(JSON.stringify(S));
+  const D=DEMOS[k]; D.set();
+  const sheet = D.sheet ? `<div class="scrim"><div class="sheet"><div class="grab"></div>${D.sheet.html()}</div></div>` : '';
+  const html = `<div class="app"><main class="screen">${VIEW[S.tab]()}</main><nav class="nav"><div class="nav-in">${navHTML()}</div><div class="home-ind"></div></nav>${sheet}${S.welcome?welcomeHTML():''}${$('#sbar').outerHTML}</div>`;
+  for(const key of Object.keys(S)) delete S[key];
+  Object.assign(S, backup);
+  return html.replace(/\sid="(?!s\d)[^"]*"/g,'');
+}
+
+/* ---------- page chrome ---------- */
+$('#logo').innerHTML = sz(I.book,15);
+$('#changes').innerHTML = [
+  [I.book,'One verse per book, first come.','Each verse has exactly one voice. You can read one verse in each of the 66 books. Kids, grandparents and every accent are welcome, so nobody votes on voices.'],
+  [I.flag,'Report, and an admin decides.','Listeners report recordings that are not the Bible. The admin sees a report counter and removes or keeps each one.'],
+  [I.pray,'A prayer lives one day at a time.','Each request is live for 24 hours with up to 100 voice prayers. Then the owner continues to the next Day, marks it God answered, or cancels.'],
+  [I.again,'Pray once a day, every day.','You can pray for the same request once each day it continues. Search, filters and ★ Saved help you find the ones you follow.'],
+  [I.gift,'Love gift: more days, bigger share.','Each day you prayed is one share. The app keeps 10% as an offering fee.'],
+  [I.circles,'Circles, public or private.','Any group makes a circle with a name, language and place. Public ones are listed and open; private ones need a link and code. Circles race by Bibles finished, not by size.'],
+].map(([ic,b,t])=>`<li><span>${ic}</span><span><b>${b}</b> ${t}</span></li>`).join('');
+const TRY1=[['welcome','Start over'],['home','Home'],['books','Bible books'],['chapter','Genesis 1'],['record','Read the next verse'],['report','Report'],['admin','Admin queue']];
+const TRY2=[['wall','Prayer wall'],['filters','Filters'],['pray','Pray for someone'],['full','Full day'],['ask','Ask for prayer'],['mine','Your requests'],['decide','Day ended'],['cancel','Cancel'],['history','History'],['gift','Love gift'],['points','Points']];
+$('#try1').innerHTML = TRY1.map(([k,l])=>`<button class="try-b" data-demo="${k}">${l}</button>`).join('');
+$('#try2').innerHTML = TRY2.map(([k,l])=>`<button class="try-b" data-demo="${k}">${l}</button>`).join('');
+const TRY3=[['circles','Your circles'],['cfind','Find public'],['cupdates','Dashboard'],['cbible','Circle Bible'],['cpray','Circle prayers'],['cmembers','Members'],['cinvite','Invite'],['ccreate','Create a circle']];
+$('#try3').innerHTML = TRY3.map(([k,l])=>`<button class="try-b" data-demo="${k}">${l}</button>`).join('');
+$('#strip').innerHTML = Object.entries(DEMOS).map(([k,D])=>`<div class="shot" role="button" tabindex="0" aria-label="Open ${esc(D.t)} in the phone" data-demo="${k}" data-scroll="1"><div class="shot-f"><div class="phone" inert aria-hidden="true">${stillHTML(k)}</div></div><b>${esc(D.t)}</b><small>${esc(D.d)}</small></div>`).join('');
+const MEET = [
+  ['One verse, one voice','done','All <b>31,102 verses</b>, each read by one person. Played in order it becomes an audio Bible in thousands of voices.','chapter'],
+  ['One verse per book, first come, first served','done','<b>Meeting 2:</b> replaces “many takes, best wins”. Each person can read one verse in each of the 66 books. No voting on voices.','chapter'],
+  ['Next open verse, listen back, upload','done','Pick a book and get the next unrecorded verse. Record, play it back, then upload. On this page the microphone is simulated.','record'],
+  ['Report → admin removes','done','Cursing, sexual content, politics or the wrong text can be reported. The admin queue shows a report counter. No AI checking, because of token costs.','admin'],
+  ['Choose language, 66 books, download per book','done','Language chips, a round counter per language, and 10 points per book download.','books'],
+  ['One main translation per language','part','English shows the <b>NIV</b>. <b>Still to do:</b> a license from Biblica, and the most-used translation for each other language.','books'],
+  ['Prayer requests by voice or text','done','A short title and a category, then your voice or a written request. Prayers back are always voice only.','ask'],
+  ['24 hours, up to 100 prayers per day','done','<b>Meeting 4:</b> each Day of a request is live for 24 hours with up to 100 voice prayers. Then the voices are removed to save data.','full'],
+  ['Continue, God answered or cancel','done','<b>Meeting 4:</b> after 24 hours the owner chooses. Continue starts Day 2, Day 3… so everyone sees how many days it has been prayed for. Replaces “Pray again”.','decide'],
+  ['Pray once a day per request','done','<b>Meeting 4:</b> you can pray for the same request once each day it continues, for example every day for 10 days before a bar exam.','pray'],
+  ['Filter, search and favorites','done','<b>Whiteboard:</b> search, Newest / Ending soon, ★ Saved, Not prayed today, plus filters for category, country and language.','filters'],
+  ['Love gift: more days, bigger share','done','<b>Meeting 4:</b> a donation (offering) split by days prayed, with fractions of a point allowed. Replaces “split evenly”.','gift'],
+  ['10% app fee on love gifts','done','<b>Meeting 4:</b> the love gift is also a revenue source. 10% was chosen (the meeting said 10–20%).','gift'],
+  ['Your requests (up to 3)','done','Each card shows the Day, today’s count out of 100, the total, faces and a play button.','mine'],
+  ['Circles: any group, public or private','done','<b>Meeting 4:</b> a church, fellowship or group of friends. Public circles are listed and open via link; private ones need the link and a code.','cfind'],
+  ['Create: name, language, country/location','done','<b>Whiteboard:</b> the circle kind was dropped (“it’s just a name”). You become the admin.','ccreate'],
+  ['Unlimited members, no counts shown','done','<b>Meeting 4:</b> big and small groups are equal. Circles are compared by Bibles finished, round after round, like a movement.','circles'],
+  ['Admin can remove members','done','The creator of a circle can remove members and recordings.','cmembers'],
+  ['Circle dashboard / updates','part','<b>Whiteboard:</b> a dashboard with Bibles finished, round progress, prayers this week and a feed of updates. <b>To confirm:</b> what exactly belongs on it.','cupdates'],
+  ['A circle’s own Bible, no limits','done','Members read as many verses as they like; download per book costs points.','cbible'],
+  ['Circle prayers, members only','done','No 100-prayer cap and no request limit inside a circle.','cpray'],
+  ['Real recording and upload','part','Recording works when the file is opened in a normal browser. <b>Still to do:</b> upload and streaming on our existing backend.',null],
+  ['Dating, events, pilgrimages, marketplace','todo','Future ideas from the first meeting.',null],
+];
+const DECISIONS = [
+  ['Meeting 1','Dec 1 · voice meeting',[
+    '<b>BibleNPrayer</b> grows through church networks, not ads.',
+    '<b>One verse, one voice:</b> 31,102 verses read by different people.',
+    'Languages compete; download per book costs points.',
+    '<b>Voice prayer wall</b>: strangers answer with 20-second voice prayers.',
+    'Points: 1,000 for $10. Love gift to people who prayed.',
+    'Later ideas: dating, events, pilgrimages, marketplace.']],
+  ['After meeting 1','Dec 1 · our answers',[
+    'Clickable web prototype.',
+    'Many takes per verse, the most-liked wins. <span class="chg">changed in meeting 2</span>',
+    'Prayer requests: voice plus a short title.']],
+  ['Meeting 2','Dec 1 · voice meeting',[
+    '<b>One person, one verse per book</b>, first come, first served. No voting on voices.',
+    'Listen back before upload. <b>Report → admin decides</b> (with a report counter).',
+    'The Bible restarts when finished; each language counts finished Bibles.',
+    '<b>Up to 100 prayers</b> per request. Voices deleted after 24 hours, text kept.',
+    'English text: NIV. Text size control.',
+    'Pray again (once a day) and keep names for the love gift. <span class="chg">changed in meeting 4</span>',
+    'Love gift split evenly. <span class="chg">changed in meeting 4</span>']],
+  ['Follow-ups','Dec 1–2 · our answers',[
+    'Prayer requests by <b>voice or text</b>.',
+    'Hear who prayed right on the wall.',
+    '“For me” lists your requests, up to 3 at a time.']],
+  ['Meeting 3','Dec 2 · voice meeting',[
+    'A <b>church / group section</b> where groups read and pray together.',
+    'Named <b>Circles</b>. A person can be in several.',
+    'Each circle has its own Bible; <b>no limits</b> inside. Only the public side has limits.',
+    'Join by invite link or code. Downloads still cost points.']],
+  ['Meeting 4','Dec 2 · whiteboard + voice',[
+    'Each request lives <b>24 hours, up to 100 voice prayers</b>; then voices are removed.',
+    'After 24 hours: <b>continue, cancel or God answered</b>. Days are numbered.',
+    'People can <b>pray once a day</b> for the same request.',
+    'Love gift is a donation: <b>more days prayed, bigger share</b>; <b>10% app fee</b>.',
+    'Prayer list gets <b>filter, search and favorites</b>.',
+    'Circles: <b>public or private</b>, name + language + country. Unlimited members, counts hidden; compare by <b>Bibles finished</b>.',
+    'Circle <b>admin can remove members</b>. A circle dashboard / updates.']],
+  ['Still open','to decide',[
+    'What exactly the circle dashboard shows, and who can post updates.',
+    'Whether circle requests also follow the 24-hour day.',
+    'NIV license from Biblica, or a free translation.',
+    'Points and App Store / Google Play in-app purchase rules for donations.']],
+];
+$('#dlog').innerHTML = DECISIONS.map(([h,w,items])=>`<article class="dl-c"><span class="when">${w}</span><h3>${h}</h3><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul></article>`).join('');
+$('#mtgrid').innerHTML = MEET.map(([h,st,p,k],i)=>`<article class="mt-c"><div class="mt-c-h"><span class="mt-n">${String(i+1).padStart(2,'0')}</span><h3>${h}</h3><span class="st ${st}">${{done:'Built',part:'Partly',todo:'Not yet'}[st]}</span></div><p>${p}</p>
+  ${k?`<button class="mt-go" data-demo="${k}" data-scroll="1">See it in the prototype &rarr;</button>`:'<span class="mt-go off">Not in the prototype yet</span>'}</article>`).join('');
+
+/* ---------- events ---------- */
+document.addEventListener('click', e=>{
+  const el=e.target.closest('[data-demo],[data-tab],[data-act],[data-lang],[data-book],[data-pt],[data-req],[data-buy],[data-dl],[data-font],[data-rpick],[data-mine],[data-circle],[data-ctab],[data-wf],[data-ff],[data-cf],[data-cpick]');
+  if(!el) return;
+  if(el.classList.contains('scrim') && e.target!==el) return;
+  const d=el.dataset;
+  if(d.demo){ demo(d.demo); if(d.scroll) $('#fit').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'}); return; }
+  if(!el.closest('#app')) return;
+  if(d.tab){ closeSheet(); if(d.tab==='circles' && S.tab==='circles'){ S.circleOpen=null; S.circleView='list'; } S.tab=d.tab; render(); $('#screen').scrollTop=0; return; }
+  if(d.font){ S.font=+d.font; const st=$('#screen').scrollTop; render(); $('#screen').scrollTop=st; return; }
+  if(d.rpick){ e.stopPropagation(); S.reportPick=+d.rpick; $('#layer .sheet').innerHTML='<div class="grab"></div>'+verseHTML(+d.v); return; }
+  if(d.lang){ S.lang=d.lang; render(); if(d.lang!=='English') toast(`${d.lang}: its own Bible, rounds and counter`); return; }
+  if(d.book){ if(d.book==='Genesis'){ S.bibleView='chapter'; render(); $('#screen').scrollTop=0; } else toast('Prototype: open Genesis to try reading'); return; }
+  if(d.pt){ S.prayTab=d.pt; S.mineOpen=null; render(); return; }
+  if(d.mine){ S.mineOpen=d.mine; render(); $('#screen').scrollTop=0; return; }
+  if(d.wf){ if(d.wf==='sort') S.wf.sort=d.v; else S.wf[d.wf]=!S.wf[d.wf]; render(); return; }
+  if(d.ff){ e.stopPropagation(); S.wf[d.ff]=d.v; render(); $('#layer .sheet').innerHTML='<div class="grab"></div>'+filterHTML(); return; }
+  if(d.cf){ S.cf[d.cf]=d.v; render(); return; }
+  if(d.cpick){ e.stopPropagation(); $('#layer .sheet').innerHTML='<div class="grab"></div>'+cancelHTML(myReq(d.m), +d.cpick); return; }
+  if(d.circle){ S.circleOpen=d.circle; S.circleTab='updates'; render(); $('#screen').scrollTop=0; return; }
+  if(d.ctab){ S.circleTab=d.ctab; if(d.ctab==='pray'){ const c=circ(S.circleOpen); if(c) c.newCount=0; } render(); return; }
+  if(d.req){ openRequest(d.req); return; }
+  if(d.buy){ const p=+d.buy; S.points+=p; S.activity.unshift({t:`Bought ${p.toLocaleString()} points`, s:'Demo purchase, no charge', a:p}); render(); toast(`+${p.toLocaleString()} points (demo)`); return; }
+  if(d.dl){ if(S.points<10){ toast('Not enough points'); return; } S.points-=10; S.downloaded=S.downloaded||{}; S.downloaded[d.dl]=true; S.activity.unshift({t:`Downloaded ${d.dl}`, s:'Audio Bible book', a:-10}); render(); toast(`${d.dl} saved for offline listening`); return; }
+  switch(d.act){
+    case 'enter': S.welcome=false; render(); break;
+    case 'close': if(e.target===el || el.tagName==='BUTTON') closeSheet(); break;
+    case 'next': { S.tab='bible'; S.bibleView='chapter'; render();
+        if(S.myGen!==null){ toast('One verse per book: Exodus is next (prototype shows Genesis only)'); break; }
+        const nv=nextOpen(); if(nv>=0) openVerse(nv); break; }
+    case 'verse': openVerse(+d.v); break;
+    case 'report': e.stopPropagation(); S.reportPick=-1; $('#layer .sheet').innerHTML='<div class="grab"></div>'+verseHTML(+d.v); break;
+    case 'sendreport': { e.stopPropagation(); const i=+d.v, reason=REASONS[S.reportPick];
+        S.reported[i]=true; S.reportPick=null;
+        let q=S.queue.find(x=>x.v===i && !x.status);
+        if(!q){ q={id:'q'+Date.now(), ref:`Genesis 1:${i+1}`, v:i, who:S.verses[i].who, reports:0, reasons:{}, status:null}; S.queue.push(q); }
+        q.reports++; q.reasons[reason]=(q.reasons[reason]||0)+1;
+        $('#layer .sheet').innerHTML='<div class="grab"></div>'+successHTML('Report sent',`Thank you. Genesis 1:${i+1} now has ${q.reports} report${q.reports>1?'s':''}. An admin will listen and decide.`);
+        render(); break; }
+    case 'books': S.bibleView='books'; render(); break;
+    case 'mine': S.tab='pray'; S.prayTab='mine'; S.mineOpen=null; render(); $('#screen').scrollTop=0; break;
+    case 'cback': S.circleOpen=null; S.circleView='list'; render(); $('#screen').scrollTop=0; break;
+    case 'ccreate': openCreate(); break;
+    case 'cjoin': openJoin(); break;
+    case 'cinvite': openSheet(inviteHTML(circ(d.c))); break;
+    case 'cshare': e.stopPropagation(); toast(`${d.how} (demo)`); break;
+    case 'cverse': openCVerse(d.c,+d.v); break;
+    case 'cpray': openCPray(d.c,d.r); break;
+    case 'cask': openCAsk(d.c); break;
+    case 'cdl': { const c=circ(d.c); if(S.points<10){ toast('Not enough points'); break; } S.points-=10; c.dl=true; S.activity.unshift({t:`Downloaded Genesis`, s:`${c.name} Bible`, a:-10}); render(); toast(`Genesis from ${c.name} saved for offline listening`); break; }
+    case 'cplay': { const c=circ(d.c); playQueue(GEN1.map((t,i)=>{const v=c.verses[i]; return v?{text:t, voice:Math.max(0,v.who), label:`Genesis 1:${i+1}`, sub:`${c.name} · ${person(v.who).name}`, key:`c-${c.id}-${i}`}:null;}).filter(Boolean)); break; }
+    case 'cplayv': { e.stopPropagation(); const c=circ(d.c), v=c.verses[+d.v]; if(v.who===-1 && rec.blob){ rec.playBack(); break; } playQueue([{text:GEN1[+d.v], voice:Math.max(0,v.who), label:`Genesis 1:${+d.v+1}`, sub:`${c.name} · ${person(v.who).name}`}]); break; }
+    case 'cplayreq': { e.stopPropagation(); const c=circ(d.c), r=c.reqs.find(x=>x.id===d.r); playQueue([{text:r.said, voice:Math.max(0,r.who), label:r.title, sub:`${person(r.who).name} · ${c.name}`, key:`creq-${r.id}`}]); break; }
+    case 'cplayrp': { e.stopPropagation(); const c=circ(d.c), r=c.reqs.find(x=>x.id===d.r), k=+d.k, q=r.ppl[k]; playQueue([{text:PRAYERS_TEXT[(k+q)%PRAYERS_TEXT.length], voice:q, label:`Prayer from ${PEOPLE[q].name}`, sub:r.title, key:`crp-${r.id}-${k}`}]); break; }
+    case 'fav': { e.stopPropagation(); S.favs[d.r]=!S.favs[d.r]; render(); toast(S.favs[d.r]?'Saved. Find it under ★ Saved.':'Removed from saved'); break; }
+    case 'wfilters': openSheet(filterHTML()); break;
+    case 'wclear': Object.assign(S.wf,{q:'',cat:'All',country:'All',lang:'All',notToday:false,favOnly:false}); closeSheet(); render(); break;
+    case 'mcontinue': { const m=myReq(d.m); m.day++; m.hoursLeft=24; m.count=0; m.newCount=0; m.status='open';
+        const w=S.requests.find(r=>r.id===m.wall); if(w){ w.day=m.day; w.hoursLeft=24; w.count=0; w.prayers=[]; }
+        else S.requests.unshift({id:'w'+m.id+m.day, type:m.type, title:m.title, who:m.anon?'Anonymous':'Joel', place:'Davao, Philippines', country:'Philippines', lang:'English', cat:'Family', day:m.day, total:m.total, hoursLeft:24, count:0, said:m.said||m.title, prayers:[], age:0});
+        render(); toast(`Day ${m.day} is live for 24 hours`); break; }
+    case 'manswered': { const m=myReq(d.m); const h=mineToHistory(m,'answered'); S.prayTab='history'; render(); $('#screen').scrollTop=0; toast('Praise God! You can now send a love gift.'); break; }
+    case 'mcancel': openSheet(cancelHTML(myReq(d.m), null)); break;
+    case 'mcancelok': { const m=myReq(d.m), k=+d.k; mineToHistory(m,'cancelled', k>=0?CANCEL_REASONS[k]:''); closeSheet(); S.prayTab='history'; render(); toast('Request cancelled and moved to History'); break; }
+    case 'cfind': S.circleView='find'; render(); $('#screen').scrollTop=0; break;
+    case 'cfind-back': S.circleView='list'; render(); break;
+    case 'cpjoin': { const c=joinPublic(d.p); S.circleView='list'; S.circleOpen=c.id; S.circleTab='updates'; render(); $('#screen').scrollTop=0; toast(`You joined ${c.name}`); break; }
+    case 'cremove': { const c=circ(d.c), w=+d.w; c.mem=c.mem.filter(x=>x!==w); render(); toast(`${person(w).name} was removed from ${c.name}`); break; }
+    case 'cpost': { const c=circ(d.c); c.feed.unshift([-1,'posted: “Prayer meeting this Friday, 7pm”','now']); render(); toast('Update posted to the circle (demo)'); break; }
+    case 'mine-back': S.mineOpen=null; render(); $('#screen').scrollTop=0; break;
+    case 'playmine': { e.stopPropagation(); const m=myReq(d.m); const onlyNew=m.newCount>0; const q=minePrayers(m,onlyNew); m.newCount=0; render(); playQueue(q); break; }
+    case 'playnew': { const q=S.myReqs.flatMap(m=>minePrayers(m,true)); S.myReqs.forEach(m=>m.newCount=0); render(); playQueue(q); break; }
+    case 'newreq': openNewRequest(); break;
+    case 'gift': openGift(d.h||'mine'); break;
+    case 'adm-remove': { const q=S.queue.find(x=>x.id===d.q); q.status='removed'; S.removedWeek++; if(q.v!==null){ S.verses[q.v]=null; if(S.myGen===q.v) S.myGen=null; } render(); toast(`${q.ref} removed. The verse is open again.`); break; }
+    case 'adm-keep': { const q=S.queue.find(x=>x.id===d.q); q.status='kept'; render(); toast(`${q.ref} kept`); break; }
+    case 'playadm': { const q=S.queue.find(x=>x.id===d.q); playQueue([{text: q.v!==null?GEN1[q.v]:'This is a stand-in for the reported recording.', voice:Math.max(0,q.who), label:`Reported: ${q.ref}`, sub:`Read by ${person(q.who).name}`, key:`adm-${q.id}`}]); break; }
+    case 'stop': stopAudio(); break;
+    case 'votd': playQueue([{text:VOTD, voice:1, label:'Psalm 23:1', sub:'Read by Kim Ji-hoon · Seoul'}]); break;
+    case 'playch': playQueue(GEN1.map((t,i)=>{const v=S.verses[i];
+        return v?{text:t, voice:Math.max(0,v.who), label:`Genesis 1:${i+1}`, sub:`Read by ${person(v.who).name} · ${person(v.who).place}`, key:`g1-${i}`}:null;}).filter(Boolean)); break;
+    case 'playverse': { e.stopPropagation(); const i=+d.v, v=S.verses[i];
+        if(v.who===-1 && rec.blob){ rec.playBack(); break; }
+        playQueue([{text:GEN1[i], voice:Math.max(0,v.who), label:`Genesis 1:${i+1}`, sub:`Read by ${person(v.who).name}`, key:`take-${i}`}]); break; }
+    case 'playreq': { e.stopPropagation(); const r=S.requests.find(x=>x.id===d.r);
+        playQueue([{text:r.said, voice:5, label:r.title, sub:`${r.who} · ${r.place}`, key:`req-${r.id}`}]); break; }
+    case 'playrp': { e.stopPropagation(); const r=S.requests.find(x=>x.id===d.r), k=+d.k, p=r.prayers[k];
+        playQueue([{text:PRAYERS_TEXT[(k+p)%PRAYERS_TEXT.length], voice:p, label:`Prayer from ${PEOPLE[p].name}`, sub:r.title, key:`rp-${r.id}-${k}`}]); break; }
+    case 'playprayer': { const m=myReq(d.m), i=+d.i, q=minePrayers(m,false)[i]; if(i<m.newCount) m.newCount=Math.max(0,m.newCount-1); playQueue([q]); break; }
+    case 'playall': { const m=myReq(d.m); m.newCount=0; render(); playQueue(minePrayers(m,false)); break; }
+  }
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='wsearch'){ S.wf.q=e.target.value; const l=$('#wall-list'); if(l) l.innerHTML=wallList(); markPlaying(); }
+  if(e.target.id==='csearch'){ S.cf.q=e.target.value; const pos=e.target.selectionStart; render(); const n=$('#csearch'); if(n){ n.focus(); n.setSelectionRange(pos,pos); } }
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && $('#layer').innerHTML) closeSheet();
+  const shot=e.target.closest && e.target.closest('.shot');
+  if(shot && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); shot.click(); }
+});
+
+/* ---------- fit the phone to the window ---------- */
+const fit=$('#fit'), phone=$('#phone');
+function fitPhone(){ const avail=Math.min(innerWidth-32, fit.parentElement.clientWidth); const sc=Math.max(.55,Math.min(1,(innerHeight-40)/868,avail/414));
+  phone.style.transform=`scale(${sc})`; fit.style.width=414*sc+'px'; fit.style.height=868*sc+'px'; }
+addEventListener('resize',fitPhone); fitPhone();
+render();
+</script>
+
+</body></html>
