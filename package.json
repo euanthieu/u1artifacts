@@ -1,0 +1,17 @@
+{
+  "name": "u1artifacts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "add": "node scripts/art.mjs add",
+    "sync": "node scripts/art.mjs sync",
+    "list": "node scripts/art.mjs list",
+    "rotate": "node scripts/art.mjs rotate",
+    "remove": "node scripts/art.mjs remove",
+    "visibility": "node scripts/art.mjs visibility"
+  },
+  "dependencies": {
+    "@vercel/functions": "^3.1.0"
+  }
+}
