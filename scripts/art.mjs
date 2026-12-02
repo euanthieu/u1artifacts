@@ -2,12 +2,12 @@
 // Manage artifacts.
 //
 //   npm run sync                                   import every .html in inbox/ (private)
-//   npm run add -- file.html [--title "T"] [--desc "D"] [--slug s] [--public]
+//   npm run add -- file.html [--title "T"] [--desc "D"] [--slug s] [--public] [--assets dir]
 //   npm run list                                   show all artifacts + share links
 //   npm run rotate -- <slug>                       new code (old links stop working)
 //   npm run visibility -- <slug> public|private
 //   npm run remove -- <slug>
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync, readdirSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, cpSync, rmSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, basename, extname, dirname } from 'node:path';
 import { randomInt } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -36,7 +36,7 @@ function titleFromHtml(html) {
 
 function shareLink(m, slug) {
   const a = m.artifacts[slug];
-  const base = `${m.siteUrl.replace(/\/$/, '')}/a/${slug}`;
+  const base = `${m.siteUrl.replace(/\/$/, '')}/a/${slug}/`;
   return a.visibility === 'public' ? base : `${base}?code=${a.code}`;
 }
 
@@ -62,6 +62,11 @@ function addOne(m, file, opts = {}) {
 
   mkdirSync(join(ART_DIR, slug), { recursive: true });
   copyFileSync(file, join(ART_DIR, slug, 'index.html'));
+  // Multi-file artifacts: copy images/scripts next to index.html, keeping their paths.
+  if (opts.assets) {
+    if (!existsSync(opts.assets) || !statSync(opts.assets).isDirectory()) throw new Error(`--assets is not a folder: ${opts.assets}`);
+    cpSync(opts.assets, join(ART_DIR, slug), { recursive: true, filter: (src) => basename(src) !== 'index.html' });
+  }
 
   // Re-adding the same slug updates the file but keeps its code, so links you
   // already sent keep working.

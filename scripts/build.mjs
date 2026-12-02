@@ -21,10 +21,10 @@ export function buildGallery(m = JSON.parse(readFileSync(join(ROOT, 'artifacts.j
   }
 
   const cards = entries.map(([slug, a]) => {
-    const link = a.visibility === 'public' ? `${base}/a/${slug}` : `${base}/a/${slug}?code=${a.code}`;
+    const link = a.visibility === 'public' ? `${base}/a/${slug}/` : `${base}/a/${slug}/?code=${a.code}`;
     return `<article class="card">
-  <a class="open" href="/a/${esc(slug)}" target="_blank" rel="noopener">
-    <div class="thumb"><iframe src="/a/${esc(slug)}" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin" title=""></iframe></div>
+  <a class="open" href="/a/${esc(slug)}/" target="_blank" rel="noopener">
+    <div class="thumb"><iframe src="/a/${esc(slug)}/"loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin" title=""></iframe></div>
   </a>
   <div class="body">
     <div class="row"><h2>${esc(a.title)}</h2><span class="tag ${a.visibility}">${a.visibility}</span></div>

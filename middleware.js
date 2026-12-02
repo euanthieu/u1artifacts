@@ -89,7 +89,7 @@ ${error ? '<div class="err">Wrong password.</div>' : ''}
 }
 
 function codePage(slug, title, error) {
-  return page(title, `<form method="get" action="/a/${esc(slug)}">
+  return page(title, `<form method="get" action="/a/${esc(slug)}/">
 <h1>${esc(title)}</h1><p>This artifact is private. Enter the access code you were given.</p>
 ${error ? '<div class="err">That code is not valid.</div>' : ''}
 <input name="code" placeholder="Access code" autofocus required autocomplete="off">
@@ -132,6 +132,9 @@ export default async function middleware(request) {
   if (!entry) return page('Not found', '<form><h1>Not found</h1><p>No artifact at this address.</p></form>', 404);
   const slug = m[1];
 
+  // /a/<slug> -> /a/<slug>/ so the page's relative asset paths (photos/x.jpg) resolve.
+  if (!m[2]) return redirect(`/a/${slug}/${url.search}`);
+
   if (entry.visibility === 'public') return next();
   if (await hasGalleryAccess(request)) return next();
 
@@ -143,7 +146,7 @@ export default async function middleware(request) {
     if (await safeEqual(code.trim(), entry.code)) {
       url.searchParams.delete('code');
       // Drop the code from the address bar so it isn't left in history/screenshots.
-      return redirect(url.pathname + url.search, cookie(artCookie, expectedToken, `/a/${slug}`));
+      return redirect(url.pathname + url.search, cookie(artCookie, expectedToken, `/a/${slug}/`));
     }
     return codePage(slug, entry.title, true);
   }
