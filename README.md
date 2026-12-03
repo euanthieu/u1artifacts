@@ -55,3 +55,11 @@ Run `git push` after any of them.
 - `middleware.js` (Vercel Routing Middleware) runs before every request to `/` and `/a/*` and checks the password or code.
 - `scripts/build.mjs` generates the gallery (`public/index.html`) at deploy time.
 - **Keep this GitHub repo private.** The access codes are stored in it.
+
+## Upload from the gallery page
+
+The gallery has an **Add an artifact** box: drop an `.html` file (or a folder for pages with images, up to about 4 MB), set title, code and visibility, and press **Publish**. The page commits it to GitHub through `api/upload.js` and Vercel redeploys within a minute.
+
+Claude artifact links can't be downloaded by the site (they need your Claude login), so pasting one gives you a `/publish-artifact` command to run in Claude Code instead.
+
+One-time setup: create a GitHub **fine-grained personal access token** limited to this repository with **Contents: Read and write**, and add it in Vercel as the `GITHUB_TOKEN` environment variable, then redeploy.
