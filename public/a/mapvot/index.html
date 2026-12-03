@@ -111,7 +111,7 @@ p{margin:0}
   background:#0b0f14 center/cover no-repeat;box-shadow:0 14px 30px -10px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.14);animation:popin .35s cubic-bezier(.2,.9,.3,1.15)}
 .ccard[hidden]{display:none}
 /* once a country is chosen, other countries' cards step back until you point at one */
-.s-list .ccard{opacity:.35;filter:saturate(.6);transition:opacity .3s,filter .3s}
+/* news cards stay fully visible on every view */
 .s-list .pin:hover .ccard,.s-list .pin:focus-visible .ccard{opacity:1;filter:none}
 .ccard::after{content:"";position:absolute;left:var(--stem,16px);bottom:-13px;width:2px;height:13px;background:linear-gradient(var(--c),transparent)}
 .ccard.full{width:200px;height:113px;flex-direction:column;justify-content:space-between;padding:9px 10px 10px;overflow:visible}
@@ -797,7 +797,7 @@ p{margin:0}
 .mk.lk.mini>.cth,.mk.lk.mini>.pc-i{display:block!important;margin:0;width:100%;height:100%;border-radius:0}
 .mk.lk.mini .ctt,.mk.lk.mini .cpl{display:none}
 .mk.lk.mini .cth .plat{left:4px;top:4px;width:14px;height:14px}
-.pin.far{opacity:.6}.pin.far .ccard{filter:saturate(.7)}
+.pin.far .pin-dot{opacity:.75}
 .sfl button{gap:3px}.sfl button[aria-pressed="true"]{background:color-mix(in srgb,var(--v) 14%,#fff);color:var(--v)}.sfl button[aria-pressed="false"]{opacity:.5;text-decoration:line-through}
 .lksv{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .lksv path{fill:none;stroke-linecap:round;stroke-dasharray:2 3}
@@ -1036,6 +1036,13 @@ body.fsm .fsx{display:grid;place-items:center;position:fixed;z-index:10001;right
 [hidden]{display:none!important}
 /* ===== v4: calm palette. Cards carry news, not colour ===== */
 .gw canvas{transition:filter .7s ease}
+/* v4: compact claim cards (details when opened), link count as a corner badge */
+.cpn{position:absolute;left:26px;top:6px;height:16px;padding:0 6px;border-radius:8px;background:rgba(0,0,0,.55);color:#fff;font-style:normal;font-size:8.5px;font-weight:800;letter-spacing:.02em;display:flex;align-items:center}
+.mk.lk:not(.root):not(.open) .tn-f .tn-c:last-child{display:none}
+.mk.lk:not(.root):not(.open) .tn-t{-webkit-line-clamp:2}
+.mk.lk:not(.root):not(.open) .tn-f .tn-c:not(:last-child){position:absolute;top:-8px;right:-8px;height:20px;min-width:20px;padding:0 6px;border-radius:10px;background:#1D3557;color:#fff;font-size:9.5px;font-weight:800;display:flex;align-items:center;gap:2px;box-shadow:0 0 0 2px #fff}
+.backv{bottom:auto!important}
+.mk.lk.blr{filter:blur(3px);opacity:.45!important;transition:filter .3s,opacity .3s}.mk.lk.blr:hover{filter:none;opacity:1!important}
 .screen.dimg .gw canvas{filter:brightness(.8)}
 /* v4: country flags */
 .cc-tag.fl{background:#fff center/cover no-repeat;color:transparent;box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px rgba(29,53,87,.18)}
@@ -1519,7 +1526,7 @@ function repOf(n){if(n.rep==null){const r=seeded(n.id+"rep")();n.rep=n.id==="man
 function repV(c){if(c.rep==null){const r=seeded((c.cap||"v")+c.dur+c.cc+(c.node||""))();c.rep=r<.06?3+Math.floor(r*60):r<.22?1:0}return c.rep}
 const repLine=n=>{const r=repOf(n);return r?`<div class="rline${r>=REPS?" sunk":""}">${ic("flag",11,2.2)}<span>${r} report${r>1?"s":""}${r>=REPS?" · moved below other claims, not deleted":" · stays up until "+REPS}</span></div>`:""};
 try{const _sp=sidePage;sidePage=function(n,side){const P=_sp(n,side);if(!P||!P.all||!P.all.some(x=>repOf(x)>=REPS))return P;
-  const all=P.all.filter(x=>repOf(x)<REPS).concat(P.all.filter(x=>repOf(x)>=REPS)),p=P.p||0;return {...P,all,items:all.slice(p*3,p*3+3)}}}catch(e){}
+  const all=P.all.filter(x=>repOf(x)<REPS).concat(P.all.filter(x=>repOf(x)>=REPS)),p=P.p||0;return {...P,all,items:all.slice(p*2,p*2+2)}}}catch(e){}
 // 15: an AI (Grok) posts the headline, which starts its 12-hour cycle
 const aiLeft=st=>T0+(12*60-st.mins)*60000-Date.now();
 const aiBlock=st=>{const left=aiLeft(st),pct=Math.max(0,Math.min(100,left/(12*3600000)*100));
@@ -1546,8 +1553,8 @@ function rTree(s){const st=byId[s.story],root=treeOf(st);
   const p=s.pan||{x:12,y:0,z:1};
   return `<div class="tree" aria-label="Mind map of links on this headline"><div class="tw" style="transform:translate(${p.x}px,${p.y}px) scale(${p.z})"><svg aria-hidden="true">${paths}</svg>${nodes}</div></div>`}
 // each side shows 3 links at a time, most-voted first (your own new links lead); the chip pages through the rest
-function sidePage(f,side){const all=f.kids.filter(k=>k.side===side).sort((a,b)=>(b.mine?1:0)-(a.mine?1:0)||nW(b)-nW(a)),key=f.id,n=Math.max(1,Math.ceil(Math.max(f.kids.filter(k=>k.side==="for").length,f.kids.filter(k=>k.side==="against").length)/3)),p=Math.min(S.pg[key]||0,n-1);
-  return {all,items:all.slice(p*3,p*3+3),p,n,key}}
+function sidePage(f,side){const all=f.kids.filter(k=>k.side===side).sort((a,b)=>(b.mine?1:0)-(a.mine?1:0)||nW(b)-nW(a)),key=f.id,n=Math.max(1,Math.ceil(Math.max(f.kids.filter(k=>k.side==="for").length,f.kids.filter(k=>k.side==="against").length)/2)),p=Math.min(S.pg[key]||0,n-1);
+  return {all,items:all.slice(p*2,p*2+2),p,n,key}}
 let POPF=null;
 function rPop(s){const st=byId[s.story],root=treeOf(st),f=(s.nsel&&findNode(root,s.nsel))||root,still=POPF===f.id+"|"+JSON.stringify(s.pg);POPF=f.id+"|"+JSON.stringify(s.pg);
   const card=(n,side,i)=>{const kn=n.kids.length,vn=voicesOf(n).length,top=nTop(n);
@@ -2188,19 +2195,41 @@ const BLANK=new THREE.DataTexture(new Uint8Array([20,40,60,255]),1,1);BLANK.need
 const uni={dayW:{value:BLANK},dayE:{value:BLANK},hi:{value:0},dayT:{value:null},nightT:{value:null},sun:{value:new THREE.Vector3(-.5,.35,.8).normalize()},lit:{value:0}};
 const loader=new THREE.TextureLoader();
 // two-tone globe: navy sea, pale blue land, drawn from the land outline so the cards are what stands out
-const mapC=document.createElement("canvas");mapC.width=4096;mapC.height=2048;
-{const g=mapC.getContext("2d"),HG=window.HGEO||{land:"",c:{}};g.fillStyle="#1D3557";g.fillRect(0,0,4096,2048);g.save();g.scale(4096/1440,2048/720);
-  g.fillStyle="#A3CDD2";if(HG.land)g.fill(new Path2D(HG.land));g.strokeStyle="rgba(29,53,87,.28)";g.lineWidth=.3;g.lineJoin="round";Object.values(HG.c).forEach(d=>g.stroke(new Path2D(d)));g.restore()}
-uni.mapT={value:new THREE.CanvasTexture(mapC)};uni.mapT.value.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-setTimeout(()=>{mainEl.querySelector(".gload")?.remove();snapAll()},700);
+const BLACK=new THREE.DataTexture(new Uint8Array([0,0,0,255]),1,1);BLACK.needsUpdate=true;
+uni.mapT={value:BLACK};loader.load("earth-land.jpg",t=>{t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());uni.mapT.value=t}); // land mask made from the satellite image
+uni.tt={value:0};
+// sharper 8192x4096 daytime imagery, in two 4096 halves so every phone can hold it; it swaps in once the first globe is up
+function loadHi(){let n=0;const an=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+  const done=()=>{if(++n<2)return;uni.hi.value=1;const old=uni.dayT.value;uni.dayT.value=BLANK;if(old)old.dispose()};
+  loader.load("earth-day-w.jpg",t=>{t.anisotropy=an;uni.dayW.value=t;done()});loader.load("earth-day-e.jpg",t=>{t.anisotropy=an;uni.dayE.value=t;done()})}
+let texN=0;const texReady=()=>{if(++texN===2){setTimeout(snapAll,700);setTimeout(loadHi,1600)}};
+loader.load("earth-day.jpg",t=>{t.anisotropy=4;uni.dayT.value=t;texReady();mainEl.querySelector(".gload")?.remove()},undefined,()=>{const g=mainEl.querySelector(".gload");if(g)g.innerHTML=ic("alert",18,2)+"Couldn't load the globe imagery. Pins still work."});
+loader.load("earth-night.jpg",t=>{uni.nightT.value=t;texReady()});
 globe.add(new THREE.Mesh(new THREE.SphereGeometry(1,96,96),new THREE.ShaderMaterial({uniforms:uni,
  vertexShader:`varying vec2 vUv;varying vec3 vN;void main(){vUv=uv;vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
- fragmentShader:`uniform sampler2D mapT;varying vec2 vUv;varying vec3 vN;
- void main(){vec3 n=normalize(vN);vec3 c=texture2D(mapT,vUv).rgb;float facing=max(dot(n,vec3(0.,0.,1.)),0.);
-  c*=.8+.24*facing;c+=vec3(.66,.85,.86)*pow(1.-facing,3.)*.22;gl_FragColor=vec4(c,1.);}`})));
+ fragmentShader:`uniform sampler2D dayT;uniform sampler2D dayW;uniform sampler2D dayE;uniform float hi;uniform sampler2D nightT;uniform vec3 sun;uniform float lit;uniform sampler2D mapT;uniform float tt;varying vec2 vUv;varying vec3 vN;
+ void main(){vec3 n=normalize(vN);float l=dot(n,sun);float dm=smoothstep(-.2,.3,l);
+  vec3 hiC=mix(texture2D(dayW,vec2(vUv.x*2.,vUv.y)).rgb,texture2D(dayE,vec2(vUv.x*2.-1.,vUv.y)).rgb,step(.5,vUv.x));
+  vec3 day=mix(texture2D(dayT,vUv).rgb,hiC,hi);day=pow(day,vec3(.9))*1.12;
+  vec3 nl=texture2D(nightT,vUv).rgb;float lum=dot(nl,vec3(.3,.5,.2));
+  vec3 night=vec3(1.0,.72,.38)*pow(lum,1.35)*2.2+day*.05+vec3(0.,.012,.03);
+  vec3 col=mix(night,day*(.35+.8*max(l,0.)),dm);
+  // story view: bright, evenly lit daylight globe with soft shading toward the rim
+  float facing=max(dot(n,vec3(0.,0.,1.)),0.);vec3 sunny=pow(day,vec3(.85))*1.22*(.8+.28*facing);
+  col=mix(col,sunny,lit);dm=mix(dm,1.,lit);
+  float fr=pow(1.-facing,3.);col+=vec3(.3,.75,.95)*fr*.65*(.3+dm);
+  // two-tone with texture: satellite brightness becomes relief on the land and depth in the sea, plus a faint grid
+  float mk=texture2D(mapT,vUv).r;float lm=smoothstep(.38,.62,mk),cst=1.-smoothstep(.0,.22,abs(mk-.5));
+  float dl=dot(day,vec3(.3,.59,.11));
+  vec3 land=mix(vec3(.43,.63,.68),vec3(.88,.95,.94),smoothstep(.08,.62,dl));
+  vec3 sea=mix(vec3(.08,.16,.28),vec3(.19,.33,.47),smoothstep(.03,.28,dl));
+  float gl=max(abs(cos(3.14159*vUv.x*24.)),abs(cos(3.14159*vUv.y*12.)));sea+=vec3(.66,.85,.86)*smoothstep(.992,1.,gl)*.12;
+  vec3 two=mix(sea,land,lm)+vec3(.95,.98,.96)*cst*.22;
+  two*=.8+.24*facing;two+=vec3(.66,.85,.86)*pow(1.-facing,3.)*.22;col=mix(col,two,tt);
+  gl_FragColor=vec4(col,1.);}`})));
 scene.add(new THREE.Mesh(new THREE.SphereGeometry(1.12,64,64),new THREE.ShaderMaterial({side:THREE.BackSide,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,
  vertexShader:`varying vec3 vN;void main(){vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
- fragmentShader:`varying vec3 vN;void main(){float d=clamp(-dot(vN,vec3(0.,0.,1.))/.46,0.,1.);gl_FragColor=vec4(.66,.85,.86,1.)*pow(d,2.4)*.8;}`})));
+ uniforms:{tt:uni.tt},fragmentShader:`uniform float tt;varying vec3 vN;void main(){float d=clamp(-dot(vN,vec3(0.,0.,1.))/.46,0.,1.);gl_FragColor=mix(vec4(.3,.72,1.,1.)*1.1,vec4(.66,.85,.86,1.)*.8,tt)*pow(d,2.4);}`})));
 function ll(lat,lng,r){const phi=(90-lat)*Math.PI/180,th=(lng+180)*Math.PI/180;return new THREE.Vector3(-r*Math.sin(phi)*Math.cos(th),r*Math.cos(phi),r*Math.sin(phi)*Math.sin(th))}
 
 /* pins: one per country with issues today, grouped into bubbles when they crowd on screen */
@@ -2232,7 +2261,7 @@ function shiftNow(){const v=view();if(v==="welcome")return SHIFT.welcome;
 let shCur=SHIFT.welcome;
 function applyShift(){camera.setViewOffset(W,H,0,-shCur*H,W,H)}
 let v0=toView(COUNTRIES.PH[1],COUNTRIES.PH[2]);
-let ZREST=.95,UZ=false;let yaw=v0.yaw,pitch=v0.pitch,zoom=.95,tZoom=.95,vy=0,vp=0,fly=null,dragging=false,lastInt=0;
+let ZREST=.95,UZ=false,FOLDQ=0;let yaw=v0.yaw,pitch=v0.pitch,zoom=.95,tZoom=.95,vy=0,vp=0,fly=null,dragging=false,lastInt=0;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function flyTo(v,z){const two=Math.PI*2;let ty=v.yaw;ty+=two*Math.round((yaw-ty)/two);fly={yaw:ty,pitch:Math.max(-1.25,Math.min(1.25,v.pitch))};if(z){tZoom=z;UZ=false}vy=vp=0}
 /* ===== lens marks: sources, voices, writing and history placed on the globe, with arcs to the story ===== */
@@ -2272,7 +2301,7 @@ function txtCard(p){return `<span class="oc-h"><span class="cc-tag sm fl" style=
    Positions are worked out in "reference pixels" at ZREF zoom around the headline's city and turned into
    latitude/longitude, so every card is a place on the globe. Against links sit to the west, Support to the east.
    Each deeper level is SUB times smaller; tapping a link zooms in by 1/SUB so its own links read at full size. */
-const SUB=.5,ZREF=3.2,ZMAX=8,ROWG=112,CW=120,ROOTU=1;
+const SUB=.75,ZREF=3.2,ZMAX=8,ROWG=112,CW=120,ROOTU=1;
 // screen pixels per degree at the middle of the visible globe (the point nearest the camera)
 const pxDeg=z=>{const d=camZ(z);return (H/2)/(tanH*(d-1))*Math.PI/180};
 let GEO=null,GMK=[];
@@ -2280,21 +2309,21 @@ function geoBuild(){const st=byId[S.story];if(!st){GEO=null;return null}const ro
   const f=(S.nsel&&findNode(root,S.nsel))||root,path=new Set();for(let q=f;q;q=q.parent)path.add(q.id);
   const items=[];const add=o=>{o.lat=st.lat-o.y/Pd;o.lng=st.lng+o.x/(Pd*cl);o.p=ll(o.lat,o.lng,1.012);items.push(o);return o};
   const rootIt=add({k:"card",n:root,x:0,y:-90,u:ROOTU,depth:0});
-  const ring=par=>{const n=par.n,u=par.depth===0?1:par.u*SUB,ph=(n.root?200:150)*par.u,pw=CW*par.u,ch=150*u;
-    const slots=[[CW*u/2+14*u,-(ph/2+ch/2+12*u)],[pw/2+CW*u/2+12*u,0],[CW*u/2+14*u,ph/2+ch/2+12*u]];
-    let pages=1,bottom=par.y+ph/2;
+  // claims sit on a ring around their parent: Against on the left half, Support on the right, two per side
+  const ring=par=>{const n=par.n,u=par.depth===0?1:par.u*SUB,ph=(n.root?200:100)*par.u,pw=(n.root?128:CW)*par.u,ch=150*u,cw=CW*u,
+      A=32*Math.PI/180,rx=(pw/2+cw/2+8*u)/Math.cos(A),ry=Math.max((ch+16*u)/(2*Math.sin(A)),ph/2*.55+ch/2);
+    let pages=1;
     for(const side of ["against","for"]){const P=sidePage(n,side),sg=side==="against"?-1:1;pages=Math.max(pages,P.n);
-      if(n.id===f.id)add({k:"label",n,side,count:P.all.length,x:par.x+sg*slots[1][0],y:par.y+slots[0][1]-ch/2-22*u,u,parent:par});
-      if(!P.items.length&&n.id===f.id){const [sx,sy]=slots[1];add({k:"empty",n,side,x:par.x+sg*sx,y:par.y+sy,u,parent:par,more:P.all.length>0})}
-      P.items.forEach((c,i)=>{const [sx,sy]=slots[i],it=add({k:"card",n:c,side,x:par.x+sg*sx,y:par.y+sy,u,parent:par,depth:par.depth+1,i});bottom=Math.max(bottom,par.y+sy+ch/2);if(path.has(c.id))ring(it)})}
-    if(n.id===f.id&&pages>1)add({k:"pager",n,x:par.x,y:bottom+24*u,u,parent:par,pages,pg:Math.min(S.pg[n.id]||0,pages-1)});
+      const one=P.items.length===1,ang=i=>one?0:(i?A:-A);
+      if(n.id===f.id)add({k:"label",n,side,count:P.all.length,x:par.x+sg*rx*Math.cos(A),y:par.y-ry*Math.sin(A)-ch/2-22*u,u,parent:par});
+      P.items.forEach((c,i)=>{const t=ang(i),it=add({k:"card",n:c,side,x:par.x+sg*rx*Math.cos(t),y:par.y+ry*Math.sin(t),u,parent:par,depth:par.depth+1,i});if(path.has(c.id))ring(it)})}
+    if(n.id===f.id&&pages>1)add({k:"pager",n,x:par.x,y:par.y+ry*Math.sin(A)+ch/2+28*u,u,parent:par,pages,pg:Math.min(S.pg[n.id]||0,pages-1)});
     };
   ring(rootIt);
   // the rest of the web, as dots: every link's own links fan out beside it, left for Against, right for Support
   const sprout=(par,lvl)=>{const n=par.n,r=CW*par.u*.66;
     const place=(L,base)=>L.forEach((c,q)=>{const a=(base+(q-(L.length-1)/2)*26)*Math.PI/180,it=add({k:"card",n:c,side:c.side,x:par.x+Math.cos(a)*r,y:par.y+Math.sin(a)*r,u:par.u*SUB,parent:par,depth:par.depth+1,force:true});if(lvl<3&&c.kids.length)sprout(it,lvl+1)});
     place(n.kids.filter(k=>k.side==="against"),180);place(n.kids.filter(k=>k.side==="for"),0)};
-  items.filter(i=>i.k==="card"&&!i.n.root&&!path.has(i.n.id)&&i.n.kids.length).forEach(i=>sprout(i,1));
   const selIt=S.lsel&&items.find(i=>i.k==="card"&&i.n.id===S.lsel);
   return GEO={items,f,root,rootIt,st,focusIt:items.find(i=>i.k==="card"&&i.n.id===f.id)||rootIt}}
 // zoom where cards one level below this one read at full size (the camera distance is not linear in zoom)
@@ -2340,7 +2369,7 @@ function lkHtml(n,st){
     return `<span class="pc-i ${st.photo?"":"ph"}" style="${st.photo?`background-image:url('${photoOf(st)}')`:`--c:${sentRGB(st.sent)}`}"></span><span class="mono">Headline · ${esc(st.city)}</span><b class="tn-t">${esc(st.title)}</b>${ebar(E)}<small><i class="dot" style="background:${EMO[top]}"></i>Feeling ${top.toLowerCase()} ${Math.round(E[top]/t*100)}%</small><span class="live"><i></i><b class="lv-v">+${LIVE.voices}</b> voices · <b class="lv-t">+${LIVE.votes}</b> votes · 10 min</span>`}
   if(S.lsel===n.id&&S.trend==null)return ocHtml(n,st);
   const kn=n.kids.length,E=emoT(n),et=eTot(E);
-  return `<span class="cth" style="${thumbBg(n)}">${platIcon(n.k,16)}${isVid(n)?`<i class="cpl">${ic("play",10,2.6)}</i>`:""}<b class="ctt">${esc(thumbText(n))}</b></span><span class="tn-h"><span class="cc2" title="${esc(COUNTRIES[n.from]?.[0]||"")}">${n.from||st.cc}</span><span class="oc-o">${esc(n.outlet)}</span>${n.eye?'<span class="eyet">Eyewitness</span>':""}<span class="sd ${n.side}">${n.side==="for"?"Support":"Against"}</span></span><b class="tn-t">${esc(n.t)}</b>${vbar(n)}<span class="tn-f">${nChipS(n)}${kn?`<span class="tn-c">${ic("branch",10,2.2)}${kn}</span>`:""}<span class="tn-c">${ic("mic",10,2.2)}${et}</span></span>`}
+  return `<span class="cth" style="${thumbBg(n)}">${platIcon(n.k,16)}<i class="cpn">${KINDS[n.k]||"News"}</i>${isVid(n)?`<i class="cpl">${ic("play",10,2.6)}</i>`:""}<b class="ctt">${esc(thumbText(n))}</b></span><span class="tn-h"><span class="cc2" title="${esc(COUNTRIES[n.from]?.[0]||"")}">${n.from||st.cc}</span><span class="oc-o">${esc(n.outlet)}</span>${n.eye?'<span class="eyet">Eyewitness</span>':""}<span class="sd ${n.side}">${n.side==="for"?"Support":"Against"}</span></span><b class="tn-t">${esc(n.t)}</b>${vbar(n)}<span class="tn-f">${nChipS(n)}${kn?`<span class="tn-c">${ic("branch",10,2.2)}${kn}</span>`:""}<span class="tn-c">${ic("mic",10,2.2)}${et}</span></span>`}
 // so the other cards stay put instead of being rebuilt and popping in again
 let MKPOOL={},TCR=[],lastFocus="",LASTHOST=null,HOME=null;
 const fkey=()=>S.story+"|"+S.nsel+"|"+S.lsel+"|"+(S.trend!=null?S.trend:"");
@@ -2359,16 +2388,16 @@ function buildMarks(){
     if(data){el.setAttribute("role","button");el.tabIndex=0;for(const q in data)el.dataset[q]=data[q]}else{el.removeAttribute("role");el.removeAttribute("tabindex");for(const q in el.dataset)delete el.dataset[q]}if(label)el.setAttribute("aria-label",label);
     if(fresh||el._html!==html){el.innerHTML=html;el._html=html;el._sw=0}keep[key]=el;return el};
   if(view()==="open"&&S.tab==="evidence"){setArcs([],null,"");const g=geoBuild();if(!g){finish();return}marksEl.classList.add("lkon");
-    const hot=new Set(trendList(g.st).slice(0,4).map(n=>n.id));
+    const hot=new Set(trendList(g.st).slice(0,4).map(n=>n.id)),selP=S.lsel&&S.trend==null?(g.items.find(i=>i.k==="card"&&i.n.id===S.lsel)||{}).parent:null;
     const fam=it=>{const n=it.n,f=g.f;if(S.lsel&&it.k==="card")return n.id===S.lsel||n===f;return n===f||n.parent===f||(it.k!=="card")};
     g.items.forEach(it=>{const n=it.n;let el;
       if(it.k==="card"){const top=nTop(n),col=n.root?sentRGB(g.st.sent):nCol(n),et=n.root?null:eTop(emoT(n)),ds=Math.round(9+Math.min(11,Math.log10(nW(n)+1)*3.4));
-        el=mk(`lk${n.root?" root":""} ${it.side||""}${top==="lie"&&!n.root?" lie":""}${n===g.f||n.id===S.lsel?" fcs":""}${fam(it)?"":" off"}${it.force?" force":""}${hot.has(n.id)?" hot":""}${!n.root&&n.id!==S.lsel&&S.soff[nTop(n)]?" efade":""}${(n.id===S.lsel||(n.root&&S.hopen))&&S.trend==null?(n.id===S.lsel&&S.lmin?" open pill":" open"):""}`,lkHtml(n,g.st),(n.id===S.lsel&&S.lmin&&S.trend==null)?{act:"lmax"}:(n.id===S.lsel||(n.root&&S.hopen))&&S.trend==null?null:{node:n.id},col,{"--ds":ds+"px","--e":et?EMO[et]:col},n.root?`Headline: ${g.st.title}`:`${KINDS[n.k]}, ${n.outlet}, ${it.side==="for"?"supports":"against"}: ${n.t}. Open`,"lk"+n.id)}
+        el=mk(`lk${n.root?" root":""} ${it.side||""}${top==="lie"&&!n.root?" lie":""}${n===g.f||n.id===S.lsel?" fcs":""}${fam(it)?"":" off"}${it.force?" force":""}${hot.has(n.id)?" hot":""}${S.lsel&&S.trend==null&&n.id!==S.lsel&&!(it.parent&&it.parent.n&&it.parent.n.id===S.lsel)?" blr":""}${!n.root&&n.id!==S.lsel&&S.soff[nTop(n)]?" efade":""}${(n.id===S.lsel||(n.root&&S.hopen))&&S.trend==null?(n.id===S.lsel&&S.lmin?" open pill":" open"):""}`,lkHtml(n,g.st),(n.id===S.lsel&&S.lmin&&S.trend==null)?{act:"lmax"}:(n.id===S.lsel||(n.root&&S.hopen))&&S.trend==null?null:{node:n.id},col,{"--ds":ds+"px","--e":et?EMO[et]:col},n.root?`Headline: ${g.st.title}`:`${KINDS[n.k]}, ${n.outlet}, ${it.side==="for"?"supports":"against"}: ${n.t}. Open`,"lk"+n.id)}
       else if(it.k==="votes")el=mk("lvt",STATS.map(([k,l,c])=>`<button style="--v:${c}" data-vote="${n.id}:${k}" aria-pressed="${S.my[n.id]===k}"><b>${n.v[k]}</b>${l}</button>`).join(""),null,"#fff",null,null,"lvt"+n.id);
       else if(it.k==="label")el=mk(`lk chip lab ${it.side}`,it.side==="for"?`Support · ${it.count} ${ic("chev",12,2.6)}`:`${ic("back",12,2.6)} Against · ${it.count}`,null,"#fff",null,null,"ll"+n.id+it.side);
       else if(it.k==="pager"){const dots=it.pages<=6?Array.from({length:it.pages},(_,q)=>`<i class="${q===it.pg?"on":""}"></i>`).join(""):"";
         el=mk("lpg",`<button data-pgo="${n.id}|-1" aria-label="Previous batch">&lsaquo;</button>${dots}<b>${it.pg+1}/${it.pages}</b><button data-pgo="${n.id}|+1" aria-label="Next batch">&rsaquo;</button>`,null,"#fff",null,null,"lp"+n.id)}
-      else if(it.k==="more")el=mk(`lk chip ${it.side}`,`+${it.P.p<it.P.n-1?it.P.all.length-(it.P.p+1)*3+" more":"back to top"} &middot; ${it.P.p+1}/${it.P.n}`,{pg:it.key},"#fff",null,`More ${it.side==="for"?"support":"against"} links`,"lm"+it.key);
+      else if(it.k==="more")el=mk(`lk chip ${it.side}`,`+${it.P.p<it.P.n-1?it.P.all.length-(it.P.p+1)*2+" more":"back to top"} &middot; ${it.P.p+1}/${it.P.n}`,{pg:it.key},"#fff",null,`More ${it.side==="for"?"support":"against"} links`,"lm"+it.key);
       else if(it.k==="empty")el=mk(`lk empty ${it.side}`,`${ic("plus",15,2.2)}${it.more?`No more ${it.side==="for"?"support":"against"} claims here. Add one`:`Add a claim that ${it.side==="for"?"supports":"is against"} this`}`,{aside:it.side},"#536772",null,null,"le"+n.id+it.side);
       else{const v=voicesOf(n).length;el=mk("lk chip vox",`${ic("mic",12,2.2)}${v} voice${v>1?"s":""}`,{vnode:n.id},"#0E1B26",null,`${v} voices on this link`,"lv"+n.id)}
       GMK.push({el,it})});
@@ -2417,8 +2446,10 @@ function updateMarks(now){
   for(const m of MK){const q=proj(m.p);const vis=q.facing>.08&&q.y+sh>bandTop+4&&q.y+sh<bandBottom-4&&q.x>-10&&q.x<W+10;m.el.hidden=!vis;if(vis){m.el.style.transform=`translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px)`;m.el.style.zIndex=Math.round(q.facing*100)}}
   if(GMK.length){const kz=pxDeg(zoom)/pxDeg(ZREF),P={},R=[];let lines="";TCR=[];LASTHOST=null;
     for(const m of GMK){const it=m.it;if(it.k==="vb"){m.el.hidden=true;continue}
-      const isOpen=m.el.classList.contains("open"),pill=isOpen&&m.el.classList.contains("pill"),q=proj(it.p),zr=(camZ(ZREF)-1)/(camZ(zoom)-1),k=it.k==="heat"?Math.min(1.3,it.u*kz):isOpen?Math.max(.8,Math.min(1.2,zr)):Math.min(3,zr);
-      const pinned=isOpen&&!pill&&S.lpin&&S.pinXY,vis=pinned||(q.facing>.06&&q.x>-260&&q.x<W+260&&q.y>-260&&q.y<H+260);
+      const isOpen=m.el.classList.contains("open"),pill=isOpen&&m.el.classList.contains("pill"),q=proj(it.p),zr=(camZ(ZREF)-1)/(camZ(zoom)-1),zo=(camZ(ZREST)-1)/(camZ(zoom)-1),k=it.k==="heat"?Math.min(1.3,it.u*kz):isOpen?Math.min(3,zo*Math.max(.85,Math.min(1,it.u||1))):Math.min(3,zr*(it.u||1));
+      const pinned=isOpen&&!pill&&S.lpin&&S.pinXY,vis=pinned||(q.facing>.06&&q.x>-420&&q.x<W+420&&q.y>-420&&q.y<H+420);
+      if(isOpen&&!pill&&!pinned&&zo<.5&&!FOLDQ&&S.lsel===it.n.id){FOLDQ=1;setTimeout(()=>{FOLDQ=0;S.lfold=S.lsel;S.lsel=null;lastFocus=fkey();render(true)},0)}
+      if(!isOpen&&it.k==="card"&&S.lfold===it.n.id&&!S.lsel&&zo>=.62&&!FOLDQ){FOLDQ=1;setTimeout(()=>{FOLDQ=0;if(S.lsel||S.lfold!==it.n.id)return;S.lsel=S.lfold;S.lfold=null;lastFocus=fkey();render(true)},0)}
       const key=it.n.id+(it.k==="card"?"":it.k);m.el.hidden=!vis;if(!vis){P[key]={vis:false};continue}
       const lkc=it.k==="card";if(!isOpen&&!lkc&&it.k!=="heat"&&k<.5){m.el.hidden=true;P[key]={vis:false};continue}const dot=!isOpen&&(it.force||(lkc?k<.5:it.k==="heat"?k<.6:false)),mini=false;
       if(m.el._dot!==dot){m.el.classList.toggle("dot",dot);m.el._dot=dot}if(m.el._mini!==mini){m.el.classList.toggle("mini",mini);m.el._mini=mini}
@@ -2426,7 +2457,7 @@ function updateMarks(now){
       if(isOpen){w=(m.el.offsetWidth||264)*k;h=(m.el.offsetHeight||420)*k}else{if(m.el._sm!==mode||!m.el._sw){m.el._sm=mode;m.el._sw=m.el.offsetWidth||40;m.el._sh=m.el.offsetHeight||40}const f=dot?1:k;w=m.el._sw*f;h=m.el._sh*f}
       let x=q.x,y=q.y,fixed=false;
       if(pinned){x=S.pinXY.x;y=S.pinXY.y;fixed=true}
-      else if(isOpen){fixed=true;if(!pill){x=Math.max(w/2+8,Math.min(W-w/2-8,x));y=Math.max(bandTop+h/2+6,Math.min(bandBottom-h/2-6,y))}}
+      else if(isOpen){fixed=true}
       if(isOpen&&!pill&&!it.n.root)LASTHOST={x,y,w,h};
       R.push({m,it,key,gx:q.x,gy:q.y,x,y,w,h,k,dot,mini,isOpen,lkc,fixed,mass:it.n.root&&!isOpen?5:1})}
     // nothing overlaps: an open (or pinned) card holds its place and everything else slides just clear of it
@@ -2435,6 +2466,16 @@ function updateMarks(now){
       const ox=(A.w+C.w)/2+6-Math.abs(A.x-C.x),oy=(A.h+C.h)/2+6-Math.abs(A.y-C.y);if(ox<=0||oy<=0)continue;
       const ma=A.fixed?0:1/A.mass,mc=C.fixed?0:1/C.mass,t=ma+mc;
       if(ox<oy){const sg=A.x<C.x||(A.x===C.x&&a<b)?-1:1;A.x+=sg*ox*ma/t;C.x-=sg*ox*mc/t}else{const sg=A.y<C.y?-1:1;A.y+=sg*oy*ma/t;C.y-=sg*oy*mc/t}}
+    // the open claim and its own claims get a clear space: everything else slides outward from it
+    const OP=R.find(r=>r.isOpen&&!r.it.n.root&&!r.m.el.classList.contains("pill"));
+    if(OP){const foc=R.filter(r=>r===OP||(r.it.parent&&r.it.parent.n===OP.it.n&&!r.dot));let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+      foc.forEach(r=>{x0=Math.min(x0,r.x-r.w/2);x1=Math.max(x1,r.x+r.w/2);y0=Math.min(y0,r.y-r.h/2);y1=Math.max(y1,r.y+r.h/2)});
+      const cx=(x0+x1)/2,cy=(y0+y1)/2,pd=14;
+      for(const r of R){if(foc.includes(r)||r.fixed||r.dot)continue;
+        if(Math.min(r.x+r.w/2,x1+pd)<=Math.max(r.x-r.w/2,x0-pd)||Math.min(r.y+r.h/2,y1+pd)<=Math.max(r.y-r.h/2,y0-pd))continue;
+        let dx=r.x-cx,dy=r.y-cy;const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;if(!dx&&!dy)dx=1;
+        const tx=Math.abs(dx)>.01?((dx>0?x1+pd+r.w/2-r.x:x0-pd-r.w/2-r.x)/dx):1e9,ty=Math.abs(dy)>.01?((dy>0?y1+pd+r.h/2-r.y:y0-pd-r.h/2-r.y)/dy):1e9,t=Math.max(0,Math.min(tx,ty));
+        r.x+=dx*t;r.y+=dy*t}}
     for(const r of R){const {m,it}=r;let X,Y;
       if(r.fixed||r.dot){X=r.x;Y=r.y;m.el._ox=0;m.el._oy=0}else{const tx=r.x-r.gx,ty=r.y-r.gy;m.el._ox=m.el._ox==null?tx:m.el._ox+(tx-m.el._ox)*.2;m.el._oy=m.el._oy==null?ty:m.el._oy+(ty-m.el._oy)*.2;X=r.gx+m.el._ox;Y=r.gy+m.el._oy}
       r.X=X;r.Y=Y;P[r.key]={x:X,y:Y,k:r.k,vis:true};
@@ -2474,7 +2515,7 @@ window.G={
   flyLL(lat,lng,z){flyTo(toView(lat,lng),z)},
   welcome(){const c=COUNTRIES[S.home];flyTo(toView(c[1],c[2]),ZOOM.welcome)},
   zoomCluster(i){const c=CL[i];if(!c||!c.members.length)return;let la=0,ln=0;c.members.forEach(m=>{la+=m.lat;ln+=m.lng});la/=c.members.length;ln/=c.members.length;
-    flyTo(toView(la-(S.zout?0:offNow()*.35),ln),Math.min(ZMAX,Math.max(zoom*2.2,3.2)))},
+    flyTo(toView(la-(S.zout?0:offNow()*.35),ln),Math.min(ZMAX,Math.max(zoom*1.5,ZC)))},
   anchor(){const o=PIN[S.cc];if(!o)return null;globe.updateMatrixWorld();v3.copy(o.p).applyMatrix4(globe.matrixWorld);const facing=v3.clone().normalize().dot(camera.position.clone().sub(v3).normalize());const sp=v3.clone().project(camera);return {x:(sp.x+1)/2*W,y:(1-sp.y)/2*H,vis:facing>.1}},
   sync(){if(view()==="open"&&S.tab==="evidence"&&!S.clist&&!S.lpin&&lastFocus!==fkey())G.focus(byId[S.story]);Object.values(PIN).forEach(o=>o.el.classList.toggle("sel",!S.welcome&&!S.world&&o.cc===S.cc));buildMarks()}
 };
@@ -2482,7 +2523,7 @@ window.G={
 for(const k of ["focus","flyCountry","flyLL","welcome"]){const f=G[k];G[k]=function(...a){const r=f.apply(this,a);if(fly)HOME={yaw:fly.yaw,pitch:fly.pitch,z:tZoom};return r}}
 const backB=document.createElement("button");backB.className="backv glass";backB.hidden=true;mainEl.appendChild(backB);let backMode="";
 backB.addEventListener("click",()=>{if(backMode==="view"&&HOME){flyTo({yaw:HOME.yaw,pitch:HOME.pitch},HOME.z)}else if(backMode==="story"&&PREV){const p=PREV;PREV=null;openStory(p,"open")}});
-function updateBack(){let mode="";
+function updateBack(){let mode="";backB.style.top=(bandTop+6)+"px";
   if(HOME&&!fly&&!S.welcome&&S.trend==null){const dy=Math.atan2(Math.sin(yaw-HOME.yaw),Math.cos(yaw-HOME.yaw));if(Math.abs(dy)+Math.abs(pitch-HOME.pitch)+Math.abs(Math.log(zoom/HOME.z))>.14)mode="view"}
   if(!mode&&PREV&&view()==="open"&&S.trend==null&&byId[PREV])mode="story";
   if(mode!==backMode){backMode=mode;backB.hidden=!mode;backB.innerHTML=mode==="view"?`${ic("back",14,2.4)}Back to view`:mode==="story"?`${ic("back",14,2.4)}Back to ${esc(byId[PREV].city)}`:""}}
@@ -2493,7 +2534,10 @@ const onDown=(e,card)=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{
   if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);zoom0=tZoom}};
 cv.addEventListener("pointerdown",e=>onDown(e));
 // a press on a map card can still drag or pinch the globe; a short tap opens the card
-marksEl.addEventListener("pointerdown",e=>{if(e.target.closest(".open"))return;if(e.target.closest(".lpg"))return;const c=e.target.closest(".lk");if(c){e.preventDefault();onDown(e,c)}});
+const panFrom=e=>{if(e.button>0)return;const host=e.target.closest(".mk,.pin,.cl");if(!host||e.target.closest(".open,.lpg"))return;
+  const ib=e.target.closest("button,a,input,select,textarea,label");if(ib&&ib!==host&&host.contains(ib))return;
+  const t=e.target.closest("[data-story],[data-topic],[data-country],[data-cl],[data-node],[data-vnode],[data-aside],[data-act],[data-msrc],[data-mvox],[data-mtxt]")||host;e.preventDefault();onDown(e,t)};
+marksEl.addEventListener("pointerdown",panFrom);pinsEl.addEventListener("pointerdown",panFrom);
 cv.addEventListener("pointermove",e=>{if(!ptrs.has(e.pointerId))return;const p=ptrs.get(e.pointerId);const sc=cv.getBoundingClientRect().width/W;
   const dx=(e.clientX-p.x)/sc,dy=(e.clientY-p.y)/sc;p.x=e.clientX;p.y=e.clientY;lastInt=performance.now();
   if(ptrs.size===2){if(e.pointerType==="touch")return;const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch0)tZoom=Math.max(.8,Math.min(ZMAX,zoom0*d/pinch0));UZ=true;return}
@@ -2514,13 +2558,16 @@ const up=e=>{
     const now=performance.now(),cx=e.clientX,cy=e.clientY;
     if(lastTap&&now-lastTap.t<320&&Math.hypot(cx-lastTap.x,cy-lastTap.y)<30){clearTimeout(tapT);lastTap=null;zoomAt(cx,cy)}
     else{lastTap={x:cx,y:cy,t:now};clearTimeout(tapT);tapT=setTimeout(()=>tapCountry(cx,cy),300)}}
-  ptrs.delete(e.pointerId);if(!ptrs.size)dragging=false;pinch0=0};
+  ptrs.delete(e.pointerId);if(!ptrs.size){dragging=false;vy=vp=0}pinch0=0};
 cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
 const onWheel=e=>{e.preventDefault();fly=null;lastInt=performance.now();tZoom=Math.max(.8,Math.min(ZMAX,tZoom*Math.exp(-e.deltaY*.0015)));UZ=true};
 cv.addEventListener("wheel",onWheel,{passive:false});
 {let tp0=0,tz0=1;const scr=cv.closest(".screen"),td=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
-  scr.addEventListener("touchstart",e=>{if(e.touches.length===2){tp0=td(e.touches);tz0=tZoom;fly=null;lastInt=performance.now()}},{passive:true});
-  scr.addEventListener("touchmove",e=>{if(e.touches.length!==2||!tp0)return;e.preventDefault();tZoom=Math.max(.8,Math.min(ZMAX,tz0*td(e.touches)/tp0));UZ=true;lastInt=performance.now()},{passive:false});
+  let pll=null,pz=1;const mid=t=>[(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2];
+  scr.addEventListener("touchstart",e=>{if(e.touches.length===2){tp0=td(e.touches);tz0=tZoom;pz=tZoom;fly=null;vy=vp=0;const m=mid(e.touches);pll=hitLL(m[0],m[1]);lastInt=performance.now()}},{passive:true});
+  scr.addEventListener("touchmove",e=>{if(e.touches.length!==2||!tp0)return;e.preventDefault();const nz=Math.max(.8,Math.min(ZMAX,tz0*td(e.touches)/tp0));
+    if(pll&&nz>pz){const v=toView(pll.lat,pll.lng),two=Math.PI*2,ty=v.yaw+two*Math.round((yaw-v.yaw)/two),f=Math.min(.5,(1-pz/nz)*.9);yaw+=(ty-yaw)*f;pitch=Math.max(-1.25,Math.min(1.25,pitch+(v.pitch-pitch)*f))}
+    pz=nz;tZoom=nz;UZ=true;lastInt=performance.now()},{passive:false});
   scr.addEventListener("touchend",e=>{if(e.touches.length<2)tp0=0});
   window.G=window.G||{};G.resize=(w,h)=>{W=w;H=h;renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();if(typeof applyShift==="function")applyShift()}}
 marksEl.addEventListener("wheel",e=>{if(e.target.closest(".lk"))onWheel(e)},{passive:false});
@@ -2587,7 +2634,7 @@ function tick(now){
   if(!UZ)ZREST=tZoom;zoom+=(tZoom-zoom)*.07;
   globe.rotation.set(pitch,yaw,0);camera.position.set(0,0,camZ(zoom));camera.lookAt(0,0,0);
   {const t=shiftNow();shCur=reduce?t:shCur+(t-shCur)*.09;applyShift()}
-  uni.lit.value+=(litWant()-uni.lit.value)*.06;
+  uni.lit.value+=(litWant()-uni.lit.value)*.06;uni.tt.value+=((view()!=="welcome"&&(S.story||!S.world)?1:0)-uni.tt.value)*.08;
   renderer.render(scene,camera);if(now%3<1)measureCard();updatePins(now);updateMarks(now);updateBack();if(view()==="open"&&S.tab==="evidence"&&!S.clist)layoutPop();
 }
 /* render every strip state once, synchronously, then put the phone back as it was */
@@ -2619,7 +2666,7 @@ function snapAll(){
       mainEl.className=`screen s-${view()} ${S.zout?"zout":""} ${view()!=="welcome"&&(S.story||!S.world)?"dimg":""}`;uiEl.innerHTML=renderUI(S);fitTree();lastFocus=fkey();G.sync();measureCard();
       const [la,ln,z]=camF();const v=toView(la,ln);yaw=v.yaw;pitch=v.pitch;zoom=z;
       globe.rotation.set(pitch,yaw,0);camera.position.set(0,0,camZ(zoom));camera.lookAt(0,0,0);shCur=shiftNow();applyShift();
-      const t=performance.now()+9000;updatePins(t);updateMarks(t);const lit0=uni.lit.value;uni.lit.value=litWant();renderer.render(scene,camera);uni.lit.value=lit0;
+      const t=performance.now()+9000;updatePins(t);updateMarks(t);const lit0=uni.lit.value,tt0=uni.tt.value;uni.lit.value=litWant();uni.tt.value=view()!=="welcome"&&(S.story||!S.world)?1:0;renderer.render(scene,camera);uni.lit.value=lit0;uni.tt.value=tt0;
       out.push({cls:mainEl.className,img:shrink(renderer.domElement),pins:pinsEl.innerHTML,marks:marksEl.innerHTML,mcls:marksEl.className,ui:uiEl.innerHTML})}
   }finally{
     snapping=false;CLIPS.manila=clips;for(const q in S)delete S[q];Object.assign(S,JSON.parse(keep));
