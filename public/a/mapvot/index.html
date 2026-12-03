@@ -1,6 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>MapVot v4 Prototype</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -1024,6 +1025,7 @@ p{margin:0}
 .fsgo small{font-weight:600;font-size:11.5px;opacity:.6}
 .fsgo:hover{background:#fff}
 .fsx{display:none}
+html,body{touch-action:pan-x pan-y}
 body.fsm{overflow:hidden}
 body.fsm .phone-fit{position:fixed;inset:0;justify-self:stretch!important;align-self:stretch!important;z-index:9999;width:auto!important;height:auto!important;background:#0B1626}
 body.fsm .phone{padding:0;border-radius:0;background:none;box-shadow:none;width:390px;height:844px}
@@ -2151,10 +2153,12 @@ function fillStrip(out){[...stripEl.children].forEach((b,i)=>{const o=out[i];if(
   b.querySelector(".shot-f").innerHTML=`<span class="phone" inert aria-hidden="true"><span class="${o.cls}" style="display:block"><span class="gw" style="display:block"><img class="snap" src="${o.img}" alt=""><span class="pins" style="display:block">${clean(o.pins)}</span><span class="${o.mcls}" style="display:block">${clean(o.marks)}</span></span><span class="ui" style="display:block">${clean(o.ui)}</span>${SB}</span></span>`})}
 /* fit phone */
 const fit=document.getElementById("fit");
-function fitPhone(){if(document.body.classList.contains("fsm")){const vw=innerWidth,vh=innerHeight,k=Math.min(vw/390,vh/844);phone.style.transform=`translate(${((vw-390*k)/2).toFixed(1)}px,${((vh-844*k)/2).toFixed(1)}px) scale(${k.toFixed(4)})`;fit.style.width="";fit.style.height="";return}const avail=Math.min(innerWidth-32,fit.parentElement.clientWidth);const sc=Math.max(.55,Math.min(1,(innerHeight-40)/868,avail/414));
+function fitPhone(){const scr=phone.querySelector(".screen");if(document.body.classList.contains("fsm")){const vw=innerWidth,vh=innerHeight;if(vw/vh<.75){const k=vw/390,h=Math.round(vh/k);phone.style.transform=`scale(${k.toFixed(4)})`;phone.style.height=scr.style.height=h+"px";if(window.G&&G.resize)G.resize(390,h);return}const k=Math.min(vw/390,vh/844);if(scr.style.height){phone.style.height=scr.style.height="";if(window.G&&G.resize)G.resize(390,844)}phone.style.transform=`translate(${((vw-390*k)/2).toFixed(1)}px,${((vh-844*k)/2).toFixed(1)}px) scale(${k.toFixed(4)})`;fit.style.width="";fit.style.height="";return}if(scr.style.height){phone.style.height=scr.style.height="";if(window.G&&G.resize)G.resize(390,844)}const avail=Math.min(innerWidth-32,fit.parentElement.clientWidth);const sc=Math.max(.55,Math.min(1,(innerHeight-40)/868,avail/414));
   phone.style.transform=`scale(${sc})`;fit.style.width=414*sc+"px";fit.style.height=868*sc+"px"}
 addEventListener("resize",fitPhone);
-{const fsOn=on=>{document.body.classList.toggle("fsm",on);fitPhone();if(window.G&&G.resize)G.resize();window.dispatchEvent(new Event("resize"))};
+["gesturestart","gesturechange"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+{const fsOn=on=>{document.body.classList.toggle("fsm",on);fitPhone();window.dispatchEvent(new Event("resize"))};
   document.getElementById("fsgo").addEventListener("click",()=>{fsOn(true);try{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen({navigationUI:"hide"});if(r&&r.catch)r.catch(()=>{})}catch(e){}});
   document.getElementById("fsx").addEventListener("click",()=>{fsOn(false);try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}});
   document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&document.body.classList.contains("fsm"))fsOn(false)});
@@ -2163,7 +2167,7 @@ render();
 
 /* ================= globe ================= */
 if(!window.THREE)return;
-const W=390,H=844;
+let W=390,H=844;
 let renderer;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true})}catch(err){return}
 renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));renderer.setSize(W,H,false);renderer.setClearColor(0x000000,0);
@@ -2217,7 +2221,7 @@ let hoverCC=null;
 const CL=[];function clEl(i){if(!CL[i]){const b=document.createElement("button");b.className="cl";b.dataset.cl=i;b.innerHTML=`<span class="cl-b"></span>`;pinsEl.appendChild(b);CL[i]={el:b,members:[]}}return CL[i]}
 
 const toView=(lat,lng)=>({yaw:Math.PI/2-(lng+180)*Math.PI/180,pitch:lat*Math.PI/180});
-const ZOOM={welcome:.95,list:1.7,summary:1.7,open:1.6},ZOUT=.95;
+const ZOOM={welcome:.95,list:2.2,summary:2.2,open:1.6},ZOUT=.95,ZC=2.2; // ZC: the zoom where country and headline cards show at their normal size
 const OFF={welcome:0,list:0,summary:18,open:0};
 const SHIFT={welcome:-.14,list:.05,summary:.30,open:.05},SHIFT_OUT={list:.12,summary:.2,open:.12};
 const zNow=()=>S.zout&&!S.welcome?ZOUT:ZOOM[view()];
@@ -2416,10 +2420,10 @@ function updateMarks(now){
   for(const m of MK){const q=proj(m.p);const vis=q.facing>.08&&q.y+sh>bandTop+4&&q.y+sh<bandBottom-4&&q.x>-10&&q.x<W+10;m.el.hidden=!vis;if(vis){m.el.style.transform=`translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px)`;m.el.style.zIndex=Math.round(q.facing*100)}}
   if(GMK.length){const kz=pxDeg(zoom)/pxDeg(ZREF),P={},R=[];let lines="";TCR=[];LASTHOST=null;
     for(const m of GMK){const it=m.it;if(it.k==="vb"){m.el.hidden=true;continue}
-      const isOpen=m.el.classList.contains("open"),pill=isOpen&&m.el.classList.contains("pill"),q=proj(it.p),zr=(camZ(ZREST)-1)/(camZ(zoom)-1),k=it.k==="heat"?Math.min(1.3,it.u*kz):isOpen?Math.max(.8,Math.min(1.2,zr)):Math.min(2,zr);
+      const isOpen=m.el.classList.contains("open"),pill=isOpen&&m.el.classList.contains("pill"),q=proj(it.p),zr=(camZ(ZREF)-1)/(camZ(zoom)-1),k=it.k==="heat"?Math.min(1.3,it.u*kz):isOpen?Math.max(.8,Math.min(1.2,zr)):Math.min(3,zr);
       const pinned=isOpen&&!pill&&S.lpin&&S.pinXY,vis=pinned||(q.facing>.06&&q.x>-260&&q.x<W+260&&q.y>-260&&q.y<H+260);
       const key=it.n.id+(it.k==="card"?"":it.k);m.el.hidden=!vis;if(!vis){P[key]={vis:false};continue}
-      const lkc=it.k==="card";if(!isOpen&&!lkc&&it.k!=="heat"&&k<.5){m.el.hidden=true;P[key]={vis:false};continue}const dot=!isOpen&&(it.force||(lkc?k<.3:it.k==="heat"?k<.6:false)),mini=false;
+      const lkc=it.k==="card";if(!isOpen&&!lkc&&it.k!=="heat"&&k<.5){m.el.hidden=true;P[key]={vis:false};continue}const dot=!isOpen&&(it.force||(lkc?k<.5:it.k==="heat"?k<.6:false)),mini=false;
       if(m.el._dot!==dot){m.el.classList.toggle("dot",dot);m.el._dot=dot}if(m.el._mini!==mini){m.el.classList.toggle("mini",mini);m.el._mini=mini}
       const mode=isOpen?"o":dot?"d":mini?"m":"c";let w,h;
       if(isOpen){w=(m.el.offsetWidth||264)*k;h=(m.el.offsetHeight||420)*k}else{if(m.el._sm!==mode||!m.el._sw){m.el._sm=mode;m.el._sw=m.el.offsetWidth||40;m.el._sh=m.el.offsetHeight||40}const f=dot?1:k;w=m.el._sw*f;h=m.el._sh*f}
@@ -2449,7 +2453,7 @@ function updateMarks(now){
   lkSv.style.display="none";
   stemSv.style.display=ORB&&ORB.topics?"":"none";if(!(ORB&&ORB.topics))TCR=[];
   if(!ORB)return;
-  if(ORB.topics){const c=proj(ORB.p),pxz=z=>1/(camZ(z)-1),tz=Math.min(1.6,pxz(zoom)/pxz(ZREST)),show=tz>=.45&&c.facing>.1&&c.y>bandTop&&c.y<bandBottom,n=ORB.items.length;let lines="";TCR=[];
+  if(ORB.topics){const c=proj(ORB.p),pxz=z=>1/(camZ(z)-1),tz=Math.min(3,pxz(zoom)/pxz(ZC)),show=tz>=.45&&c.facing>.1&&c.y>bandTop&&c.y<bandBottom,n=ORB.items.length;let lines="";TCR=[];
     for(const o of ORB.items){o.el.hidden=!show;if(!show)continue;const w=(o.el.offsetWidth||172)*tz,h=(o.el.offsetHeight||112)*tz,gap=12*tz;
       const right=o.slot%2===1,low=o.slot>=2,mid=n===3&&o.slot===2;
       let x=mid?c.x-w/2:right?c.x+gap:c.x-gap-w,y=low?c.y+(mid?26:18)*tz:c.y-18*tz-h;
@@ -2493,9 +2497,9 @@ const onDown=(e,card)=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{
 cv.addEventListener("pointerdown",e=>onDown(e));
 // a press on a map card can still drag or pinch the globe; a short tap opens the card
 marksEl.addEventListener("pointerdown",e=>{if(e.target.closest(".open"))return;if(e.target.closest(".lpg"))return;const c=e.target.closest(".lk");if(c){e.preventDefault();onDown(e,c)}});
-cv.addEventListener("pointermove",e=>{if(!ptrs.has(e.pointerId))return;const p=ptrs.get(e.pointerId);const sc=phone.getBoundingClientRect().width/414;
+cv.addEventListener("pointermove",e=>{if(!ptrs.has(e.pointerId))return;const p=ptrs.get(e.pointerId);const sc=cv.getBoundingClientRect().width/W;
   const dx=(e.clientX-p.x)/sc,dy=(e.clientY-p.y)/sc;p.x=e.clientX;p.y=e.clientY;lastInt=performance.now();
-  if(ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch0)tZoom=Math.max(.8,Math.min(ZMAX,zoom0*d/pinch0));UZ=true;return}
+  if(ptrs.size===2){if(e.pointerType==="touch")return;const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch0)tZoom=Math.max(.8,Math.min(ZMAX,zoom0*d/pinch0));UZ=true;return}
   const k=.0052/zoom;vy=dx*k;vp=dy*k;yaw+=vy;pitch=Math.max(-1.25,Math.min(1.25,pitch+vp))});
 function hitLL(cx,cy){const r=cv.getBoundingClientRect();const nd=new THREE.Vector2((cx-r.left)/r.width*2-1,-((cy-r.top)/r.height*2-1));
   const rc=new THREE.Raycaster();rc.setFromCamera(nd,camera);const hit=rc.ray.intersectSphere(new THREE.Sphere(new THREE.Vector3(),1),new THREE.Vector3());
@@ -2517,6 +2521,11 @@ const up=e=>{
 cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
 const onWheel=e=>{e.preventDefault();fly=null;lastInt=performance.now();tZoom=Math.max(.8,Math.min(ZMAX,tZoom*Math.exp(-e.deltaY*.0015)));UZ=true};
 cv.addEventListener("wheel",onWheel,{passive:false});
+{let tp0=0,tz0=1;const scr=cv.closest(".screen"),td=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+  scr.addEventListener("touchstart",e=>{if(e.touches.length===2){tp0=td(e.touches);tz0=tZoom;fly=null;lastInt=performance.now()}},{passive:true});
+  scr.addEventListener("touchmove",e=>{if(e.touches.length!==2||!tp0)return;e.preventDefault();tZoom=Math.max(.8,Math.min(ZMAX,tz0*td(e.touches)/tp0));UZ=true;lastInt=performance.now()},{passive:false});
+  scr.addEventListener("touchend",e=>{if(e.touches.length<2)tp0=0});
+  window.G=window.G||{};G.resize=(w,h)=>{W=w;H=h;renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();if(typeof applyShift==="function")applyShift()}}
 marksEl.addEventListener("wheel",e=>{if(e.target.closest(".lk"))onWheel(e)},{passive:false});
 
 /* the band of screen the globe shows through: below the top card, or above the welcome card */
@@ -2559,7 +2568,7 @@ const CARD={full:[200,113],sm:[168,52]};let lastShKey="",shiftT=0,snapping=false
   const cardsOn=(view()==="list"||view()==="welcome"||(view()==="open"&&S.tab==="evidence"&&!S.maponly&&S.trend==null))&&!S.picker,placed=S.welcome?[]:[{x:W-72,y:H-150,w:72,h:150},...TCR]; // keep clear of the round buttons
   // while the camera flies, zooms or the globe slides, cards keep the size they have and no new ones appear,
   // so nothing flips between big, small and hidden mid-move; once still, cards already showing keep first claim on space
-  const pxz=z=>1/(camZ(z)-1),cz=Math.min(1.6,pxz(zoom)/pxz(ZREST));const shKey=view()+(S.zout?"z":"")+(S.welcome?"w":"");if(shKey!==lastShKey){lastShKey=shKey;shiftT=now}
+  const pxz=z=>1/(camZ(z)-1),cz=Math.min(3,pxz(zoom)/pxz(ZC));const shKey=view()+(S.zout?"z":"")+(S.welcome?"w":"");if(shKey!==lastShKey){lastShKey=shKey;shiftT=now}
   const moving=!snapping&&(!!fly||dragging||Math.abs(tZoom-zoom)>.01||now-shiftT<800);
   singles.sort((a,b)=>((b.o.mode?1:0)-(a.o.mode?1:0))||((b.o.heat||0)-(a.o.heat||0)));
   for(const it of singles){const o=it.o;let mode="",dx=0;
