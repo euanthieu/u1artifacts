@@ -1036,7 +1036,14 @@ body.fsm .fsx{display:grid;place-items:center;position:fixed;z-index:10001;right
 [hidden]{display:none!important}
 /* ===== v4: calm palette. Cards carry news, not colour ===== */
 .gw canvas{transition:filter .7s ease}
-.screen.dimg .gw canvas{filter:brightness(.62)}
+.screen.dimg .gw canvas{filter:brightness(.8)}
+/* v4: country flags */
+.cc-tag.fl{background:#fff center/cover no-repeat;color:transparent;box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px rgba(29,53,87,.18)}
+.pin-dot{--s:20px;background:var(--fl) center/cover no-repeat,#fff!important;box-shadow:0 0 0 2.5px #fff,0 4px 10px rgba(0,0,0,.4)!important}
+.pin-dot::after{border-color:rgba(241,250,238,.85)!important}
+.pin.sel .pin-dot,.pin.cc .pin-dot{--s:28px;box-shadow:0 0 0 3px #fff,0 0 0 5px #1D3557,0 6px 14px rgba(0,0,0,.45)!important}
+.cl-b{background:#F1FAEE!important;color:#1D3557!important;text-shadow:none!important;box-shadow:0 0 0 2.5px #fff,0 4px 10px rgba(0,0,0,.4)!important}
+.cl-b::after{border-color:rgba(241,250,238,.85)!important}
 .gw::after{content:"";position:absolute;inset:0;pointer-events:none;background:rgba(29,53,87,0);transition:background .7s ease}
 .screen.dimg .gw::after{background:rgba(19,38,64,.12)}
 /* headline cards: no coloured ring, plain label */
@@ -1719,13 +1726,13 @@ const view=()=>S.welcome?"welcome":S.story?(S.card==="open"?"open":"summary"):"l
 function rTop(s){
   const c=COUNTRIES[s.cc];
   const world=s.world&&!s.story;
-  const bar=`<div class="bar"><button class="cbtn glass" data-act="picker" aria-expanded="${s.picker}" aria-label="${world?"Pick a country":"Change country, now "+c[0]}">${world?`<span class="cc-tag">${ic("globe",15,2)}</span><span class="grow">All countries<small>${Object.keys(COUNTRIES).filter(k=>ofCountry(k).length).length} with issues today</small></span>`:`<span class="cc-tag">${s.cc}</span><span class="grow">${c[0]}<small>${s.err?"offline":ofCountry(s.cc).length?ofCountry(s.cc).length+" issues today":"no issues yet"}</small></span>`}${!world&&!s.story?`<span class="unsel" data-act="unsel" role="button" tabindex="0" aria-label="Unselect ${esc(c[0])}">${ic("x",14,2.4)}</span>`:""}${ic(s.picker?"up":"down",18)}</button>
+  const bar=`<div class="bar"><button class="cbtn glass" data-act="picker" aria-expanded="${s.picker}" aria-label="${world?"Pick a country":"Change country, now "+c[0]}">${world?`<span class="cc-tag">${ic("globe",15,2)}</span><span class="grow">All countries<small>${Object.keys(COUNTRIES).filter(k=>ofCountry(k).length).length} with issues today</small></span>`:`<span class="cc-tag fl" style="background-image:url(flags/${s.cc.toLowerCase()}.svg)" aria-hidden="true"></span><span class="grow">${c[0]}<small>${s.err?"offline":ofCountry(s.cc).length?ofCountry(s.cc).length+" issues today":"no issues yet"}</small></span>`}${!world&&!s.story?`<span class="unsel" data-act="unsel" role="button" tabindex="0" aria-label="Unselect ${esc(c[0])}">${ic("x",14,2.4)}</span>`:""}${ic(s.picker?"up":"down",18)}</button>
     <span class="cyc glass" title="Every issue's numbers reset when the 12-hour cycle ends">${ic("clock",15)}<span id="cyc">${hm(CYCLE_END-Date.now())}</span></span></div>`;
-  if(s.picker)return bar+`<div class="cpick glass" role="listbox" aria-label="Countries">${Object.entries(COUNTRIES).filter(([k])=>!EXTRA[k]).sort((a,b)=>ofCountry(b[0]).length-ofCountry(a[0]).length).map(([k,v])=>`<button data-cc="${k}" aria-pressed="${k===s.cc}"><span class="cc-tag">${k}</span>${v[0]}<small>${ofCountry(k).length||"none yet"}</small></button>`).join("")}</div>`;
+  if(s.picker)return bar+`<div class="cpick glass" role="listbox" aria-label="Countries">${Object.entries(COUNTRIES).filter(([k])=>!EXTRA[k]).sort((a,b)=>ofCountry(b[0]).length-ofCountry(a[0]).length).map(([k,v])=>`<button data-cc="${k}" aria-pressed="${k===s.cc}"><span class="cc-tag fl" style="background-image:url(flags/${k.toLowerCase()}.svg)" aria-hidden="true"></span>${v[0]}<small>${ofCountry(k).length||"none yet"}</small></button>`).join("")}</div>`;
   if(!s.story&&s.loading)return bar+`<section class="card glass" aria-label="Loading headlines" aria-busy="true"><div class="c-head"><span class="mono">Today in ${esc(c[0])}</span><span class="mono">Loading…</span></div>${[1,2,3].map(()=>`<div class="hl sk"><span class="hl-i"></span><span><i></i><i></i></span></div>`).join("")}<p class="list-foot">Fetching today's headlines…</p></section>`;
   if(!s.story&&s.err)return bar+`<section class="card glass state" role="alert"><span class="st-i bad">${ic("wifi",24)}</span><b>Couldn't load today's headlines</b><p>Check your connection. The globe still works, and nothing you posted was lost.</p><button class="go" data-act="retry">${ic("refresh",16,2.2)}Try again</button></section>`;
   if(!s.story&&!world&&!ofCountry(s.cc).length){const near=Object.keys(COUNTRIES).filter(k=>ofCountry(k).length).sort((a,b)=>Math.hypot(COUNTRIES[a][1]-c[1],COUNTRIES[a][2]-c[2])-Math.hypot(COUNTRIES[b][1]-c[1],COUNTRIES[b][2]-c[2])).slice(0,3);
-    return bar+`<section class="card glass state"><span class="st-i">${ic("pin",24)}</span><b>No issues in ${esc(c[0])} yet today</b><p>Headlines appear here once 3 or more outlets cover the same story. Nearby:</p><div class="near">${near.map(k=>`<button data-cc="${k}"><span class="cc-tag">${k}</span>${COUNTRIES[k][0]}</button>`).join("")}</div></section>`}
+    return bar+`<section class="card glass state"><span class="st-i">${ic("pin",24)}</span><b>No issues in ${esc(c[0])} yet today</b><p>Headlines appear here once 3 or more outlets cover the same story. Nearby:</p><div class="near">${near.map(k=>`<button data-cc="${k}"><span class="cc-tag fl" style="background-image:url(flags/${k.toLowerCase()}.svg)" aria-hidden="true"></span>${COUNTRIES[k][0]}</button>`).join("")}</div></section>`}
   if(world)return bar+`<div class="hint-p glass">${ic("globe",14,2.2)}Tap a country to see its headlines</div>`;
   if(!s.story){const n=ofCountry(s.cc).length;
     return bar+`<div class="hint-p glass">${ic("pin",14,2.2)}${n} headline${n>1?"s":""} around ${esc(c[0])} · tap one</div>`}
@@ -1823,7 +1830,7 @@ function rCar(s){const st=byId[s.story],L=carItems(st,s),src=s.tab==="evidence",
   if(s.clist)return `<section class="car glass" aria-label="All ${noun}">${src?rTopic(st,s):""}<div class="car-h"><b>All ${n} ${noun}</b><button class="car-x" data-act="clist" aria-pressed="true">Cards</button></div>
     <div class="ls" role="list">${L.map((x,i)=>src
       ?`<button class="ls-r ${i===ci?"on":""}" role="listitem" data-cpick="${i}" style="--k:${srcColor(x)}"><span class="kind">${KINDS[x.k]}</span><span class="ls-t"><b>${esc(x.t)}</b><small>${esc(x.outlet)} · ${esc(COUNTRIES[x.from||st.cc][0])} · <span class="${x.side}">${SIDE_SHORT(st)[x.side]}</span></small>${trustBar(x)}</span><span class="ls-v">${vchip(x)}</span></button>`
-      :`<button class="ls-r ${i===ci?"on":""}" role="listitem" data-cpick="${i}" style="--k:${EMO[x.emo]||"#8C969E"}"><span class="cc-tag sm">${x.cc}</span><span class="ls-t"><b>${x.cap?"“"+esc(x.cap)+"”":"Voice reaction"}</b><small>${x.you?"You":"Anonymous"} · <span style="color:${EMO[x.emo]||"inherit"}">${x.emo}</span> · 0:${String(x.dur).padStart(2,"0")}${x.state?" · "+x.state:""}</small></span></button>`).join("")}</div></section>`;
+      :`<button class="ls-r ${i===ci?"on":""}" role="listitem" data-cpick="${i}" style="--k:${EMO[x.emo]||"#8C969E"}"><span class="cc-tag sm fl" style="background-image:url(flags/${x.cc.toLowerCase()}.svg)" aria-hidden="true"></span><span class="ls-t"><b>${x.cap?"“"+esc(x.cap)+"”":"Voice reaction"}</b><small>${x.you?"You":"Anonymous"} · <span style="color:${EMO[x.emo]||"inherit"}">${x.emo}</span> · 0:${String(x.dur).padStart(2,"0")}${x.state?" · "+x.state:""}</small></span></button>`).join("")}</div></section>`;
   return `<section class="car glass" aria-label="${noun}" aria-roledescription="carousel">${src?rTopic(st,s):""}<div class="car-h"><b><span id="car-i">${ci+1}</span> / ${n}</b><span class="car-s">${noun} · swipe</span>
       <button class="car-n" data-cnav="-1" aria-label="Previous">&lsaquo;</button><button class="car-n" data-cnav="1" aria-label="Next">&rsaquo;</button><button class="car-x" data-act="clist" aria-pressed="false">List</button></div>
     <div class="car-t" id="car">${L.map((x,i)=>src
@@ -2180,37 +2187,27 @@ const globe=new THREE.Group();scene.add(globe);
 const BLANK=new THREE.DataTexture(new Uint8Array([20,40,60,255]),1,1);BLANK.needsUpdate=true;
 const uni={dayW:{value:BLANK},dayE:{value:BLANK},hi:{value:0},dayT:{value:null},nightT:{value:null},sun:{value:new THREE.Vector3(-.5,.35,.8).normalize()},lit:{value:0}};
 const loader=new THREE.TextureLoader();
-// sharper 8192x4096 daytime imagery, in two 4096 halves so every phone can hold it; it swaps in once the first globe is up
-function loadHi(){let n=0;const an=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-  const done=()=>{if(++n<2)return;uni.hi.value=1;const old=uni.dayT.value;uni.dayT.value=BLANK;if(old)old.dispose()};
-  loader.load("earth-day-w.jpg",t=>{t.anisotropy=an;uni.dayW.value=t;done()});loader.load("earth-day-e.jpg",t=>{t.anisotropy=an;uni.dayE.value=t;done()})}
-let texN=0;const texReady=()=>{if(++texN===2){setTimeout(snapAll,700);setTimeout(loadHi,1600)}};
-loader.load("earth-day.jpg",t=>{t.anisotropy=4;uni.dayT.value=t;texReady();mainEl.querySelector(".gload")?.remove()},undefined,()=>{const g=mainEl.querySelector(".gload");if(g)g.innerHTML=ic("alert",18,2)+"Couldn't load the globe imagery. Pins still work."});
-loader.load("earth-night.jpg",t=>{uni.nightT.value=t;texReady()});
+// two-tone globe: navy sea, pale blue land, drawn from the land outline so the cards are what stands out
+const mapC=document.createElement("canvas");mapC.width=4096;mapC.height=2048;
+{const g=mapC.getContext("2d"),HG=window.HGEO||{land:"",c:{}};g.fillStyle="#1D3557";g.fillRect(0,0,4096,2048);g.save();g.scale(4096/1440,2048/720);
+  g.fillStyle="#A3CDD2";if(HG.land)g.fill(new Path2D(HG.land));g.strokeStyle="rgba(29,53,87,.28)";g.lineWidth=.3;g.lineJoin="round";Object.values(HG.c).forEach(d=>g.stroke(new Path2D(d)));g.restore()}
+uni.mapT={value:new THREE.CanvasTexture(mapC)};uni.mapT.value.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+setTimeout(()=>{mainEl.querySelector(".gload")?.remove();snapAll()},700);
 globe.add(new THREE.Mesh(new THREE.SphereGeometry(1,96,96),new THREE.ShaderMaterial({uniforms:uni,
  vertexShader:`varying vec2 vUv;varying vec3 vN;void main(){vUv=uv;vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
- fragmentShader:`uniform sampler2D dayT;uniform sampler2D dayW;uniform sampler2D dayE;uniform float hi;uniform sampler2D nightT;uniform vec3 sun;uniform float lit;varying vec2 vUv;varying vec3 vN;
- void main(){vec3 n=normalize(vN);float l=dot(n,sun);float dm=smoothstep(-.2,.3,l);
-  vec3 hiC=mix(texture2D(dayW,vec2(vUv.x*2.,vUv.y)).rgb,texture2D(dayE,vec2(vUv.x*2.-1.,vUv.y)).rgb,step(.5,vUv.x));
-  vec3 day=mix(texture2D(dayT,vUv).rgb,hiC,hi);day=pow(day,vec3(.9))*1.12;
-  vec3 nl=texture2D(nightT,vUv).rgb;float lum=dot(nl,vec3(.3,.5,.2));
-  vec3 night=vec3(1.0,.72,.38)*pow(lum,1.35)*2.2+day*.05+vec3(0.,.012,.03);
-  vec3 col=mix(night,day*(.35+.8*max(l,0.)),dm);
-  // story view: bright, evenly lit daylight globe with soft shading toward the rim
-  float facing=max(dot(n,vec3(0.,0.,1.)),0.);vec3 sunny=pow(day,vec3(.85))*1.22*(.8+.28*facing);
-  col=mix(col,sunny,lit);dm=mix(dm,1.,lit);
-  float fr=pow(1.-facing,3.);col+=vec3(.3,.75,.95)*fr*.65*(.3+dm);
-  gl_FragColor=vec4(col,1.);}`})));
+ fragmentShader:`uniform sampler2D mapT;varying vec2 vUv;varying vec3 vN;
+ void main(){vec3 n=normalize(vN);vec3 c=texture2D(mapT,vUv).rgb;float facing=max(dot(n,vec3(0.,0.,1.)),0.);
+  c*=.8+.24*facing;c+=vec3(.66,.85,.86)*pow(1.-facing,3.)*.22;gl_FragColor=vec4(c,1.);}`})));
 scene.add(new THREE.Mesh(new THREE.SphereGeometry(1.12,64,64),new THREE.ShaderMaterial({side:THREE.BackSide,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,
  vertexShader:`varying vec3 vN;void main(){vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
- fragmentShader:`varying vec3 vN;void main(){float d=clamp(-dot(vN,vec3(0.,0.,1.))/.46,0.,1.);gl_FragColor=vec4(.3,.72,1.,1.)*pow(d,2.4)*1.1;}`})));
+ fragmentShader:`varying vec3 vN;void main(){float d=clamp(-dot(vN,vec3(0.,0.,1.))/.46,0.,1.);gl_FragColor=vec4(.66,.85,.86,1.)*pow(d,2.4)*.8;}`})));
 function ll(lat,lng,r){const phi=(90-lat)*Math.PI/180,th=(lng+180)*Math.PI/180;return new THREE.Vector3(-r*Math.sin(phi)*Math.cos(th),r*Math.cos(phi),r*Math.sin(phi)*Math.sin(th))}
 
 /* pins: one per country with issues today, grouped into bubbles when they crowd on screen */
 const PIN={};
 const cHeat=cc=>ofCountry(cc).reduce((a,s)=>a+heatOf(s),0);
 Object.keys(COUNTRIES).forEach(cc=>{const L=ofCountry(cc);if(!L.length)return;const lead=L[0],c=COUNTRIES[cc];
-  const b=document.createElement("button");b.className="pin";b.dataset.country=cc;b.style.setProperty("--c",sentRGB(lead.sent));
+  const b=document.createElement("button");b.className="pin";b.dataset.country=cc;b.style.setProperty("--c",sentRGB(lead.sent));b.style.setProperty("--fl",`url(flags/${cc.toLowerCase()}.svg)`);
   b.setAttribute("aria-label",`${c[0]}: ${L.length} issues today. Show them`);
   b.innerHTML=`<span class="pin-dot"></span><span class="pin-n">${L.length}</span>`;
   const card=document.createElement("span");card.className="ccard";card.hidden=true;b.appendChild(card);
@@ -2265,12 +2262,12 @@ function srcCard(x,st,sel){const sd=SIDE_SHORT(st);const t=x.v.trust+x.v.biased+
     <b class="oc-t">${esc(x.t)}</b>${trustBar(x)}<span class="oc-m">${vchip(x)} ${x.by} attached</span>
     ${sel?`<span class="oc-v">${VOTES.map(([k,,c])=>`<button class="vote" style="--v:${c}" data-vote="${x.id}:${k}" aria-pressed="${S.my[x.id]===k}"><b>${x.v[k]}</b>${FANL[k]}</button>`).join("")}</span>`:""}`}
 function voxCard(v,i,st){const on=S.playing===st.id+i,stt=v.state||"";
-  const head=`<span class="oc-h"><span class="cc-tag sm">${v.cc}</span><span class="oc-o">${v.you?"You":"Anonymous"} · <b style="color:${EMO[v.emo]||"inherit"}">${v.emo}</b></span><span class="oc-d">${stt==="uploading"?`<span id="up-${st.id+i}">${v.prog||0}%</span>`:stt==="failed"?'<b class="bad">Failed</b>':stt==="expired"?"Expired":"0:"+String(v.dur).padStart(2,"0")}</span></span>`;
+  const head=`<span class="oc-h"><span class="cc-tag sm fl" style="background-image:url(flags/${v.cc.toLowerCase()}.svg)" aria-hidden="true"></span><span class="oc-o">${v.you?"You":"Anonymous"} · <b style="color:${EMO[v.emo]||"inherit"}">${v.emo}</b></span><span class="oc-d">${stt==="uploading"?`<span id="up-${st.id+i}">${v.prog||0}%</span>`:stt==="failed"?'<b class="bad">Failed</b>':stt==="expired"?"Expired":"0:"+String(v.dur).padStart(2,"0")}</span></span>`;
   if(stt==="failed")return head+`<span class="oc-m">No connection. Saved on this phone.</span><span class="oc-v two"><button class="go sm" data-retry="${i}">${ic("refresh",13,2.2)}Retry</button><button class="ghost sm" data-drop="${i}">Delete</button></span>`;
   if(stt==="expired")return head+`<span class="oc-m">Deleted after 30 minutes. Its vote still counts.</span>`;
   if(stt==="uploading")return head+`<span class="pbar up"><i style="width:${v.prog||0}%"></i></span>`;
   return head+`<b class="oc-t">${v.cap?"“"+esc(v.cap)+"”":"Voice reaction"}</b><span class="oc-p"><span class="pb sm">${ic(on?"pause":"play",12)}</span><span class="pbar"><i></i></span></span>`}
-function txtCard(p){return `<span class="oc-h"><span class="cc-tag sm">${p.cc}</span><span class="oc-o">${p.you?"You":"Anonymous"} · ${p.m<1?"just now":p.m+" min ago"}</span></span><b class="oc-t">${esc(p.t)}</b>`}
+function txtCard(p){return `<span class="oc-h"><span class="cc-tag sm fl" style="background-image:url(flags/${p.cc.toLowerCase()}.svg)" aria-hidden="true"></span><span class="oc-o">${p.you?"You":"Anonymous"} · ${p.m<1?"just now":p.m+" min ago"}</span></span><b class="oc-t">${esc(p.t)}</b>`}
 /* ===== links on the map =====
    Positions are worked out in "reference pixels" at ZREF zoom around the headline's city and turned into
    latitude/longitude, so every card is a place on the globe. Against links sit to the west, Support to the east.
@@ -2509,7 +2506,7 @@ function tapCountry(cx,cy){if(S.welcome)return;if(view()==="open"){if(S.lsel){S.
   Object.entries(COUNTRIES).forEach(([k,c])=>{if(!ofCountry(k).length)return;const d=Math.min(angDist(h.lat,h.lng,c[1],c[2]),...ofCountry(k).map(s=>angDist(h.lat,h.lng,s.lat,s.lng)));if(d<bd){bd=d;best=k}});
   if(!(best&&bd<14)){if(view()==="list"&&!S.world){S.world=true;S.zout=true;render();G.flyCountry(S.cc)}return}
   if(best&&bd<14){if(best!==S.cc||S.story||S.world)pickCountry(best);toast(`${COUNTRIES[best][0]}: ${ofCountry(best).length} issues today`,"pin")}}
-function zoomAt(cx,cy){const h=hitLL(cx,cy);if(!h)return;const out=tZoom>3.6;flyTo(toView(h.lat-(out?offNow():0),h.lng),out?zNow():Math.min(ZMAX,Math.max(tZoom*2,3)));lastInt=performance.now()}
+function zoomAt(cx,cy){if(!S.welcome&&(S.story||!S.world)){const b=document.createElement("button");b.hidden=true;b.dataset.act=S.story?(S.lsel?"":"tolist"):"unsel";if(S.story&&S.lsel){S.lsel=null;S.ntab="vote";render(true);return}mainEl.appendChild(b);b.click();b.remove();lastInt=performance.now();return}const h=hitLL(cx,cy);if(!h)return;const out=tZoom>3.6;flyTo(toView(h.lat-(out?offNow():0),h.lng),out?zNow():Math.min(ZMAX,Math.max(tZoom*2,3)));lastInt=performance.now()}
 const up=e=>{
   if(tap0&&tap0.card&&!tap0.multi&&ptrs.size===1&&performance.now()-tap0.t<450&&Math.hypot(e.clientX-tap0.x,e.clientY-tap0.y)<8){const c=tap0.card;tap0=null;ptrs.delete(e.pointerId);if(!ptrs.size)dragging=false;pinch0=0;c.click();return}
   if(tap0&&tap0.card){tap0=null}
