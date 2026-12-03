@@ -116,7 +116,9 @@ switch (cmd) {
   case 'rotate': {
     const s = args._[0];
     if (!m.artifacts[s]) throw new Error(`Unknown slug: ${s}`);
-    m.artifacts[s].code = newCode();
+    // npm run rotate -- <slug> --code mycode   sets your own code; without --code, a random one.
+    if (args.code !== undefined && !/^[A-Za-z0-9_-]{3,64}$/.test(args.code)) throw new Error('--code must be 3-64 letters, digits, - or _');
+    m.artifacts[s].code = args.code ?? newCode();
     console.log(`New code for ${s}. Old links no longer work.\n  ${shareLink(m, s)}`);
     break;
   }

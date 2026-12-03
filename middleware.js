@@ -143,7 +143,8 @@ export default async function middleware(request) {
 
   const code = url.searchParams.get('code');
   if (code !== null) {
-    if (await safeEqual(code.trim(), entry.code)) {
+    // Case-insensitive, so "FORHU" and "forhu" both work.
+    if (await safeEqual(code.trim().toLowerCase(), entry.code.toLowerCase())) {
       url.searchParams.delete('code');
       // Drop the code from the address bar so it isn't left in history/screenshots.
       return redirect(url.pathname + url.search, cookie(artCookie, expectedToken, `/a/${slug}/`));
