@@ -1020,6 +1020,17 @@ p{margin:0}
 .hinfo .hi-t i.on{background:var(--acc)}
 @media (prefers-reduced-motion:reduce){.live i,.mk.lk.hot::before,.sto,.sto-bars i.on b{animation:none}.mk.lk{animation:none}.pc,.pm,.pv,.lph{animation:none;transition:none}.mk.tc{animation:none}.tw.glide{transition:none}.tn.new,.tp.new,.pin-dot::after,.cl-b::after,.m-vox::after,.fv,.dk,.ccard,.sk .hl-i,.sk i,.spin,.card,.welcome,.pop-c,.toast,.src.flash,.rec.on .big{animation:none}.gw{transition:none}}
 
+.fsgo{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:var(--fg);color:var(--ink);font-weight:800;font-size:14px;width:max-content}
+.fsgo small{font-weight:600;font-size:11.5px;opacity:.6}
+.fsgo:hover{background:#fff}
+.fsx{display:none}
+body.fsm{overflow:hidden}
+body.fsm .phone-fit{position:fixed;inset:0;justify-self:stretch!important;align-self:stretch!important;z-index:9999;width:auto!important;height:auto!important;background:#0B1626}
+body.fsm .phone{padding:0;border-radius:0;background:none;box-shadow:none;width:390px;height:844px}
+body.fsm .phone::after{display:none}
+body.fsm .screen{border-radius:0}
+body.fsm .sb{visibility:hidden}
+body.fsm .fsx{display:grid;place-items:center;position:fixed;z-index:10001;right:max(12px,env(safe-area-inset-right,0px));top:max(8px,env(safe-area-inset-top,0px));width:30px;height:30px;border-radius:50%;background:rgba(29,53,87,.78);color:#F1FAEE;box-shadow:0 6px 16px rgba(0,0,0,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 [hidden]{display:none!important}
 /* ===== v4: calm palette. Cards carry news, not colour ===== */
 .gw canvas{transition:filter .7s ease}
@@ -1096,9 +1107,11 @@ p{margin:0}
           <button class="try-b" data-demo="error">Error</button>
         </div>
       </div>
+      <button class="fsgo" id="fsgo" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg>Test on phone <small>full screen</small></button>
       <p class="hint">Drag to spin, scroll or pinch to zoom, double-tap a spot to fly in. Tap a country to see its issues. Earlier version: <a href="https://claude.ai/artifact/367oeSb2YJeu7gsgsz5Pme" target="_blank" rel="noopener">MapVot v1</a>.</p>
     </section>
     <div class="phone-fit" id="fit">
+      <button class="fsx" id="fsx" type="button" aria-label="Exit full screen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <div class="phone" id="phone">
         <div class="screen s-welcome" id="main">
           <div class="gw" id="gw"><div class="pins" id="pins"></div></div>
@@ -2138,9 +2151,14 @@ function fillStrip(out){[...stripEl.children].forEach((b,i)=>{const o=out[i];if(
   b.querySelector(".shot-f").innerHTML=`<span class="phone" inert aria-hidden="true"><span class="${o.cls}" style="display:block"><span class="gw" style="display:block"><img class="snap" src="${o.img}" alt=""><span class="pins" style="display:block">${clean(o.pins)}</span><span class="${o.mcls}" style="display:block">${clean(o.marks)}</span></span><span class="ui" style="display:block">${clean(o.ui)}</span>${SB}</span></span>`})}
 /* fit phone */
 const fit=document.getElementById("fit");
-function fitPhone(){const avail=Math.min(innerWidth-32,fit.parentElement.clientWidth);const sc=Math.max(.55,Math.min(1,(innerHeight-40)/868,avail/414));
+function fitPhone(){if(document.body.classList.contains("fsm")){const vw=innerWidth,vh=innerHeight,k=Math.min(vw/390,vh/844);phone.style.transform=`translate(${((vw-390*k)/2).toFixed(1)}px,${((vh-844*k)/2).toFixed(1)}px) scale(${k.toFixed(4)})`;fit.style.width="";fit.style.height="";return}const avail=Math.min(innerWidth-32,fit.parentElement.clientWidth);const sc=Math.max(.55,Math.min(1,(innerHeight-40)/868,avail/414));
   phone.style.transform=`scale(${sc})`;fit.style.width=414*sc+"px";fit.style.height=868*sc+"px"}
-addEventListener("resize",fitPhone);fitPhone();
+addEventListener("resize",fitPhone);
+{const fsOn=on=>{document.body.classList.toggle("fsm",on);fitPhone();if(window.G&&G.resize)G.resize();window.dispatchEvent(new Event("resize"))};
+  document.getElementById("fsgo").addEventListener("click",()=>{fsOn(true);try{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen({navigationUI:"hide"});if(r&&r.catch)r.catch(()=>{})}catch(e){}});
+  document.getElementById("fsx").addEventListener("click",()=>{fsOn(false);try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}});
+  document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&document.body.classList.contains("fsm"))fsOn(false)});
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("fsm"))fsOn(false)})};fitPhone();
 render();
 
 /* ================= globe ================= */
