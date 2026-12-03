@@ -7,6 +7,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="MapVot">
 <link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1D3557">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -2186,7 +2188,7 @@ document.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault
   document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&document.body.classList.contains("fsm"))fsOn(false)});
   addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("fsm"))fsOn(false)});
   // opened from the home screen: go straight to the full-screen app, nothing to exit to
-  if(navigator.standalone||matchMedia("(display-mode: standalone)").matches){document.body.classList.add("app");fsOn(true)}};fitPhone();
+  if(navigator.standalone||matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches){document.body.classList.add("app");fsOn(true)}};fitPhone();
 render();
 
 /* ================= globe ================= */
