@@ -2,6 +2,11 @@
 <title>MapVot v4 Prototype</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MapVot">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -1027,6 +1032,7 @@ p{margin:0}
 .fsx{display:none}
 html,body{touch-action:pan-x pan-y}
 body.fsm{overflow:hidden}
+body.app .fsx{display:none!important}
 body.fsm .phone-fit{position:fixed;inset:0;justify-self:stretch!important;align-self:stretch!important;z-index:9999;width:auto!important;height:auto!important;background:#0B1626}
 body.fsm .phone{padding:0;border-radius:0;background:none;box-shadow:none;width:390px;height:844px}
 body.fsm .phone::after{display:none}
@@ -1042,6 +1048,8 @@ body.fsm .fsx{display:grid;place-items:center;position:fixed;z-index:10001;right
 .mk.lk:not(.root):not(.open) .tn-t{-webkit-line-clamp:2}
 .mk.lk:not(.root):not(.open) .tn-f .tn-c:not(:last-child){position:absolute;top:-8px;right:-8px;height:20px;min-width:20px;padding:0 6px;border-radius:10px;background:#1D3557;color:#fff;font-size:9.5px;font-weight:800;display:flex;align-items:center;gap:2px;box-shadow:0 0 0 2px #fff}
 .backv{bottom:auto!important}
+.upb{position:absolute;left:14px;z-index:46;width:52px;height:52px;border-radius:50%;background:#1D3557;color:#F1FAEE;display:grid;place-items:center;box-shadow:0 0 0 3px rgba(241,250,238,.9),0 10px 24px -6px rgba(0,0,0,.55);animation:cardin .25s}
+.upb:active{transform:scale(.94)}.upb[hidden]{display:none}
 .mk.lk.blr{filter:blur(3px);opacity:.45!important;transition:filter .3s,opacity .3s}.mk.lk.blr:hover{filter:none;opacity:1!important}
 .screen.dimg .gw canvas{filter:brightness(.8)}
 /* v4: country flags */
@@ -1643,7 +1651,7 @@ function rMonth(st,s){const cc=st.cc,L=monthOf(cc),joined=L.reduce((a,x)=>a+x.n,
 // the flat map is drawn once in world pixels (1 degree = HPPD px); pan and zoom only move one layer
 const HPPD=4;let HV=null;
 function hpFrame(st,ccs){const lats=ccs.map(c=>COUNTRIES[c][1]),lngs=ccs.map(c=>COUNTRIES[c][2]);if(!lats.length){lats.push(st.lat);lngs.push(st.lng)}
-  const la0=Math.min(...lats)-12,la1=Math.max(...lats)+12,lo0=Math.min(...lngs)-18,lo1=Math.max(...lngs)+18,vw=390,vh=600;
+  const la0=Math.min(...lats)-12,la1=Math.max(...lats)+12,lo0=Math.min(...lngs)-18,lo1=Math.max(...lngs)+18,vw=mainEl.offsetWidth||390,vh=600;
   const z=Math.max(844/720,Math.min(vw/((lo1-lo0)*HPPD),vh/((la1-la0)*HPPD))),cx=(st.lng+180)*HPPD,cy=(90-st.lat)*HPPD;return {z,x:vw/2-cx*z,y:380-cy*z}}
 function hpApply(glide){const w=mainEl.querySelector(".hpw");if(!w||!HV)return;HV.z=Math.max(844/720,HV.z);HV.y=Math.min(0,Math.max(844-720*HV.z,HV.y));if(HV.x>0)HV.x-=1440*HV.z;if(HV.x<390-2880*HV.z)HV.x+=1440*HV.z;w.classList.toggle("glide",!!glide);w.style.transform=`translate(${HV.x.toFixed(1)}px,${HV.y.toFixed(1)}px) scale(${HV.z.toFixed(4)})`;w.style.setProperty("--iz",(1/HV.z).toFixed(4))}
 function hpZoomTo(z,px,py,glide){z=Math.max(844/720,Math.min(8,z));const wx=(px-HV.x)/HV.z,wy=(py-HV.y)/HV.z;HV.z=z;HV.x=px-wx*z;HV.y=py-wy*z;hpApply(glide)}
@@ -1923,7 +1931,7 @@ function fitTree(reset){const tr=uiEl.querySelector(".tree");if(!tr)return;const
   p.x+=fitIn(r.x,r.x+r.w,10,380,p.x,p.z);p.y+=fitIn(r.y,r.y+r.h,b.top,b.bot,p.y,p.z);applyPan(true)}
 function zoomTree(z,lx,ly){const p=S.pan;if(!p)return;z=Math.max(.5,Math.min(1.5,z));const wx=(lx-p.x)/p.z,wy=(ly-p.y)/p.z;p.z=z;p.x=lx-wx*z;p.y=ly-wy*z;applyPan(false)}
 {const TP=new Map();let td=null,tMoved=0;
-  const loc=e=>{const m=mainEl.getBoundingClientRect(),k=m.width/390;return {x:(e.clientX-m.left)/k,y:(e.clientY-m.top)/k}};
+  const loc=e=>{const m=mainEl.getBoundingClientRect(),k=m.width/(mainEl.offsetWidth||390);return {x:(e.clientX-m.left)/k,y:(e.clientY-m.top)/k}};
   mainEl.addEventListener("pointerdown",e=>{const tr=e.target.closest(".tree");if(!tr||tr.classList.contains("listmode")||!S.pan)return;TP.set(e.pointerId,loc(e));
     if(TP.size===1)td={s:loc(e),px:S.pan.x,py:S.pan.y,on:false,tr};
     else if(TP.size===2){const [a,b]=[...TP.values()];td={pinch:Math.hypot(a.x-b.x,a.y-b.y),z:S.pan.z,on:true,tr}}});
@@ -1961,7 +1969,7 @@ function scrollState(el){const more=el.scrollTop+el.clientHeight<el.scrollHeight
   const h=el.parentElement&&el.parentElement.querySelector(".sc-hint");if(h)h.hidden=!more}
 function markScrolls(){requestAnimationFrame(()=>mainEl.querySelectorAll(".ovl,.ot").forEach(scrollState))}
 mainEl.addEventListener("scroll",e=>{const el=e.target;if(!el.classList||!el.matches||!el.matches(".ovl,.ot"))return;el.classList.add("scrolling");scrollState(el);clearTimeout(el._st);el._st=setTimeout(()=>el.classList.remove("scrolling"),900)},true);
-{const TP=new Map();let g0=null,moved=0;const loc=e=>{const m=mainEl.getBoundingClientRect(),k=m.width/390;return {x:(e.clientX-m.left)/k,y:(e.clientY-m.top)/k}};
+{const TP=new Map();let g0=null,moved=0;const loc=e=>{const m=mainEl.getBoundingClientRect(),k=m.width/(mainEl.offsetWidth||390);return {x:(e.clientX-m.left)/k,y:(e.clientY-m.top)/k}};
   mainEl.addEventListener("pointerdown",e=>{const v=e.target.closest(".hpv");if(!v||!HV)return;TP.set(e.pointerId,loc(e));
     if(TP.size===1)g0={p:loc(e),x:HV.x,y:HV.y};else if(TP.size===2){const [a,b]=[...TP.values()];g0={d:Math.hypot(a.x-b.x,a.y-b.y),z:HV.z}}});
   addEventListener("pointermove",e=>{if(!g0||!TP.has(e.pointerId))return;TP.set(e.pointerId,loc(e));
@@ -2005,7 +2013,7 @@ mainEl.addEventListener("click",e=>{
     const go=()=>{S.nsel=to;S.lsel=null;S.ntab="vote";render(true)};
     const pop=uiEl.querySelector(".lpop"),ctr=pop&&pop.querySelector(".ctr");
     // the tapped link glides into the centre while everything else fades, then its own links pop out
-    if(pop&&ctr&&b.classList.contains("pc")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const k=mainEl.getBoundingClientRect().width/390,r1=b.getBoundingClientRect(),r2=ctr.getBoundingClientRect();
+    if(pop&&ctr&&b.classList.contains("pc")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const k=mainEl.getBoundingClientRect().width/(mainEl.offsetWidth||390),r1=b.getBoundingClientRect(),r2=ctr.getBoundingClientRect();
       b.classList.add("sel");pop.classList.add("fading");b.style.animation="none";
       b.style.transform=`translate(${((r2.left+r2.width/2-r1.left-r1.width/2)/k).toFixed(1)}px,${((r2.top+r2.height/2-r1.top-r1.height/2)/k).toFixed(1)}px) scale(1.12)`;setTimeout(go,320)}
     else go();return}
@@ -2167,7 +2175,7 @@ function fillStrip(out){[...stripEl.children].forEach((b,i)=>{const o=out[i];if(
   b.querySelector(".shot-f").innerHTML=`<span class="phone" inert aria-hidden="true"><span class="${o.cls}" style="display:block"><span class="gw" style="display:block"><img class="snap" src="${o.img}" alt=""><span class="pins" style="display:block">${clean(o.pins)}</span><span class="${o.mcls}" style="display:block">${clean(o.marks)}</span></span><span class="ui" style="display:block">${clean(o.ui)}</span>${SB}</span></span>`})}
 /* fit phone */
 const fit=document.getElementById("fit");
-function fitPhone(){const scr=phone.querySelector(".screen");if(document.body.classList.contains("fsm")){const vw=innerWidth,vh=innerHeight;if(vw/vh<.75){const k=vw/390,h=Math.round(vh/k);phone.style.transform=`scale(${k.toFixed(4)})`;phone.style.height=scr.style.height=h+"px";if(window.G&&G.resize)G.resize(390,h);return}const k=Math.min(vw/390,vh/844);if(scr.style.height){phone.style.height=scr.style.height="";if(window.G&&G.resize)G.resize(390,844)}phone.style.transform=`translate(${((vw-390*k)/2).toFixed(1)}px,${((vh-844*k)/2).toFixed(1)}px) scale(${k.toFixed(4)})`;fit.style.width="";fit.style.height="";return}if(scr.style.height){phone.style.height=scr.style.height="";if(window.G&&G.resize)G.resize(390,844)}const avail=Math.min(innerWidth-32,fit.parentElement.clientWidth);const sc=Math.max(.55,Math.min(1,(innerHeight-40)/868,avail/414));
+function fitPhone(){const scr=phone.querySelector(".screen");if(document.body.classList.contains("fsm")){const vw=innerWidth,vh=innerHeight;if(vw/vh<.75){const k=Math.min(vw/390,vh/780),w=Math.round(vw/k),h=Math.round(vh/k);phone.style.transform=`scale(${k.toFixed(4)})`;phone.style.width=scr.style.width=w+"px";phone.style.height=scr.style.height=h+"px";if(window.G&&G.resize)G.resize(w,h);return}const k=Math.min(vw/390,vh/844);if(scr.style.height){phone.style.height=scr.style.height=phone.style.width=scr.style.width="";if(window.G&&G.resize)G.resize(390,844)}phone.style.transform=`translate(${((vw-390*k)/2).toFixed(1)}px,${((vh-844*k)/2).toFixed(1)}px) scale(${k.toFixed(4)})`;fit.style.width="";fit.style.height="";return}if(scr.style.height){phone.style.height=scr.style.height=phone.style.width=scr.style.width="";if(window.G&&G.resize)G.resize(390,844)}const avail=Math.min(innerWidth-32,fit.parentElement.clientWidth);const sc=Math.max(.55,Math.min(1,(innerHeight-40)/868,avail/414));
   phone.style.transform=`scale(${sc})`;fit.style.width=414*sc+"px";fit.style.height=868*sc+"px"}
 addEventListener("resize",fitPhone);
 ["gesturestart","gesturechange"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
@@ -2176,7 +2184,9 @@ document.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault
   document.getElementById("fsgo").addEventListener("click",()=>{fsOn(true);try{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen({navigationUI:"hide"});if(r&&r.catch)r.catch(()=>{})}catch(e){}});
   document.getElementById("fsx").addEventListener("click",()=>{fsOn(false);try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}});
   document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&document.body.classList.contains("fsm"))fsOn(false)});
-  addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("fsm"))fsOn(false)})};fitPhone();
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("fsm"))fsOn(false)});
+  // opened from the home screen: go straight to the full-screen app, nothing to exit to
+  if(navigator.standalone||matchMedia("(display-mode: standalone)").matches){document.body.classList.add("app");fsOn(true)}};fitPhone();
 render();
 
 /* ================= globe ================= */
@@ -2521,9 +2531,14 @@ window.G={
 };
 // remember the view each programmatic flight lands on, so a hand-made pan or zoom can be undone
 for(const k of ["focus","flyCountry","flyLL","welcome"]){const f=G[k];G[k]=function(...a){const r=f.apply(this,a);if(fly)HOME={yaw:fly.yaw,pitch:fly.pitch,z:tZoom};return r}}
+const upB=document.createElement("button");upB.className="upb";upB.hidden=true;upB.innerHTML=ic("back",22,2.6);mainEl.appendChild(upB);
+function goBack(){const b=document.createElement("button");b.hidden=true;b.dataset.act=S.story?((S.lsel||S.nsel)?"up":"tolist"):"unsel";mainEl.appendChild(b);b.click();b.remove();lastInt=performance.now()}
+upB.addEventListener("click",goBack);
+function updateUp(){const on=!S.welcome&&view()!=="welcome"&&(S.story||!S.world)&&S.trend==null&&!S.picker;upB.hidden=!on;if(!on)return;
+  const st=S.story&&byId[S.story],to=S.story?((S.lsel||S.nsel)?"one level up":"the headlines in "+COUNTRIES[st.cc][0]):"all countries";upB.setAttribute("aria-label","Back to "+to);upB.style.bottom=(H-bandBottom+12)+"px"}
 const backB=document.createElement("button");backB.className="backv glass";backB.hidden=true;mainEl.appendChild(backB);let backMode="";
 backB.addEventListener("click",()=>{if(backMode==="view"&&HOME){flyTo({yaw:HOME.yaw,pitch:HOME.pitch},HOME.z)}else if(backMode==="story"&&PREV){const p=PREV;PREV=null;openStory(p,"open")}});
-function updateBack(){let mode="";backB.style.top=(bandTop+6)+"px";
+function updateBack(){updateUp();let mode="";backB.style.top=(bandTop+6)+"px";
   if(HOME&&!fly&&!S.welcome&&S.trend==null){const dy=Math.atan2(Math.sin(yaw-HOME.yaw),Math.cos(yaw-HOME.yaw));if(Math.abs(dy)+Math.abs(pitch-HOME.pitch)+Math.abs(Math.log(zoom/HOME.z))>.14)mode="view"}
   if(!mode&&PREV&&view()==="open"&&S.trend==null&&byId[PREV])mode="story";
   if(mode!==backMode){backMode=mode;backB.hidden=!mode;backB.innerHTML=mode==="view"?`${ic("back",14,2.4)}Back to view`:mode==="story"?`${ic("back",14,2.4)}Back to ${esc(byId[PREV].city)}`:""}}
@@ -2550,7 +2565,7 @@ function tapCountry(cx,cy){if(S.welcome)return;if(view()==="open"){if(S.lsel){S.
   Object.entries(COUNTRIES).forEach(([k,c])=>{if(!ofCountry(k).length)return;const d=Math.min(angDist(h.lat,h.lng,c[1],c[2]),...ofCountry(k).map(s=>angDist(h.lat,h.lng,s.lat,s.lng)));if(d<bd){bd=d;best=k}});
   if(!(best&&bd<14)){if(view()==="list"&&!S.world){S.world=true;S.zout=true;render();G.flyCountry(S.cc)}return}
   if(best&&bd<14){if(best!==S.cc||S.story||S.world)pickCountry(best);toast(`${COUNTRIES[best][0]}: ${ofCountry(best).length} issues today`,"pin")}}
-function zoomAt(cx,cy){if(!S.welcome&&(S.story||!S.world)){const b=document.createElement("button");b.hidden=true;b.dataset.act=S.story?(S.lsel?"":"tolist"):"unsel";if(S.story&&S.lsel){S.lsel=null;S.ntab="vote";render(true);return}mainEl.appendChild(b);b.click();b.remove();lastInt=performance.now();return}const h=hitLL(cx,cy);if(!h)return;const out=tZoom>3.6;flyTo(toView(h.lat-(out?offNow():0),h.lng),out?zNow():Math.min(ZMAX,Math.max(tZoom*2,3)));lastInt=performance.now()}
+function zoomAt(cx,cy){if(!S.welcome&&(S.story||!S.world)){goBack();return}const h=hitLL(cx,cy);if(!h)return;const out=tZoom>3.6;flyTo(toView(h.lat-(out?offNow():0),h.lng),out?zNow():Math.min(ZMAX,Math.max(tZoom*2,3)));lastInt=performance.now()}
 const up=e=>{
   if(tap0&&tap0.card&&!tap0.multi&&ptrs.size===1&&performance.now()-tap0.t<450&&Math.hypot(e.clientX-tap0.x,e.clientY-tap0.y)<8){const c=tap0.card;tap0=null;ptrs.delete(e.pointerId);if(!ptrs.size)dragging=false;pinch0=0;c.click();return}
   if(tap0&&tap0.card){tap0=null}
