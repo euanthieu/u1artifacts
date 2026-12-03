@@ -144,16 +144,21 @@ export function buildGallery(m = JSON.parse(readFileSync(join(ROOT, 'artifacts.j
   }
 
   const cards = entries.map(([slug, a]) => {
-    const link = a.visibility === 'public' ? `${base}/a/${slug}/` : `${base}/a/${slug}/?code=${a.code}`;
-    return `<article class="card">
+    const pub = a.visibility === 'public';
+    const pubLink = `${base}/a/${slug}/`, privLink = `${pubLink}?code=${a.code}`;
+    return `<article class="card" data-pub="${esc(pubLink)}" data-priv="${esc(privLink)}">
   <a class="open" href="/a/${esc(slug)}/" target="_blank" rel="noopener">
     <div class="thumb"><iframe src="/a/${esc(slug)}/" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin" title=""></iframe></div>
   </a>
   <div class="body">
     <div class="row"><h2>${esc(a.title)}</h2><span class="tag ${a.visibility}">${a.visibility}</span></div>
     ${a.description ? `<p>${esc(a.description)}</p>` : ''}
-    <div class="meta">Updated ${esc(a.updated || a.added)}${a.visibility === 'private' ? ` · code <code>${esc(a.code)}</code>` : ''}</div>
-    <button class="copy" data-link="${esc(link)}">Copy share link</button>
+    <div class="meta">Updated ${esc(a.updated || a.added)}<span class="codeinfo"${pub ? ' hidden' : ''}> · code <code>${esc(a.code)}</code></span></div>
+    <div class="actions">
+      <label class="sw" title="Public: anyone with the link can open it, no code needed"><input type="checkbox" class="vis" data-slug="${esc(slug)}"${pub ? ' checked' : ''}><span class="knob" aria-hidden="true"></span>Public link</label>
+      <button class="copy" data-link="${esc(pub ? pubLink : privLink)}">Copy share link</button>
+    </div>
+    <div class="vmsg" role="status" hidden></div>
   </div>
 </article>`;
   }).join('\n');
@@ -180,6 +185,15 @@ h2{margin:0;font-size:16px}.body p{margin:0;color:var(--muted);font-size:14px}
 .copy{margin-top:6px;padding:8px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
 .copy:hover{border-color:var(--accent);color:var(--accent)}
 .copy.sm{margin:0;padding:6px 10px;font-size:13px;flex:none}
+.actions{display:flex;align-items:center;gap:12px;margin-top:6px}.actions .copy{margin:0;flex:1}
+.sw{position:relative;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;user-select:none;white-space:nowrap}
+.sw input[type=checkbox]{position:absolute;left:0;top:0;opacity:0;width:1px;height:1px;margin:0;padding:0}
+.knob{width:34px;height:20px;border-radius:99px;background:var(--line);position:relative;transition:background .15s;flex:none}
+.knob::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.sw input:checked+.knob{background:var(--pub)}.sw input:checked+.knob::after{transform:translateX(14px)}
+.sw input:focus-visible+.knob{outline:2px solid var(--accent);outline-offset:2px}
+.sw input:disabled+.knob{opacity:.5;cursor:wait}
+.vmsg{font-size:13px;color:var(--muted)}.vmsg.err{color:var(--err)}
 .empty{color:var(--muted);grid-column:1/-1;text-align:center;padding:60px 0}
 /* upload panel */
 .up{max-width:1200px;margin:8px auto 0;padding:0 16px}
@@ -224,6 +238,24 @@ async function copy(b,text,label){
   try{await navigator.clipboard.writeText(text);b.textContent='Copied!'}catch{prompt('Copy this:',text)}
   setTimeout(()=>b.textContent=label,1500)}
 document.querySelectorAll('main .copy').forEach(b=>b.addEventListener('click',()=>copy(b,b.dataset.link,'Copy share link')));
+// Public/private toggle on each card.
+function applyVis(card,v){
+  const tag=card.querySelector('.tag'); tag.className='tag '+v; tag.textContent=v;
+  card.querySelector('.codeinfo').hidden=v==='public';
+  card.querySelector('.copy').dataset.link=v==='public'?card.dataset.pub:card.dataset.priv;
+}
+document.querySelectorAll('main .vis').forEach(cb=>cb.addEventListener('change',async()=>{
+  const card=cb.closest('.card'), msg=card.querySelector('.vmsg'), want=cb.checked?'public':'private';
+  cb.disabled=true; msg.hidden=false; msg.className='vmsg'; msg.textContent='Saving…';
+  try{
+    const res=await fetch('/api/visibility',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({slug:cb.dataset.slug,visibility:want})});
+    const out=await res.json().catch(()=>({error:'Unexpected response ('+res.status+').'}));
+    if(!res.ok) throw new Error(out.error||('Error '+res.status));
+    applyVis(card,want);
+    msg.textContent=want==='public'?'Public: the link works without a code. Live in about a minute.':'Private: the link needs the code again. Live in about a minute.';
+  }catch(err){ cb.checked=!cb.checked; msg.className='vmsg err'; msg.textContent=err.message; }
+  finally{ cb.disabled=false; }
+}));
 ${UPLOAD_SCRIPT}
 </script>
 </body></html>

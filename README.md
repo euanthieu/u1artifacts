@@ -60,6 +60,8 @@ Run `git push` after any of them.
 
 The gallery has an **Add an artifact** box: drop an `.html` file (or a folder for pages with images, up to about 4 MB), set title, code and visibility, and press **Publish**. The page commits it to GitHub through `api/upload.js` and Vercel redeploys within a minute.
 
+Each gallery card has a **Public link** switch. Turning it on makes the plain link work without a code; turning it off brings the code back (same code as before). It commits `artifacts.json` through `api/visibility.js`, and the change is live after the next deploy, about a minute.
+
 Claude artifact links can't be downloaded by the site (they need your Claude login), so pasting one gives you a `/publish-artifact` command to run in Claude Code instead.
 
 One-time setup: create a GitHub **fine-grained personal access token** limited to this repository with **Contents: Read and write**, and add it in Vercel as the `GITHUB_TOKEN` environment variable, then redeploy.
