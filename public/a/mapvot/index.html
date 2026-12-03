@@ -1050,7 +1050,9 @@ body.fsm .fsx{display:grid;place-items:center;position:fixed;z-index:10001;right
 .mk.lk:not(.root):not(.open) .tn-t{-webkit-line-clamp:2}
 .mk.lk:not(.root):not(.open) .tn-f .tn-c:not(:last-child){position:absolute;top:-8px;right:-8px;height:20px;min-width:20px;padding:0 6px;border-radius:10px;background:#1D3557;color:#fff;font-size:9.5px;font-weight:800;display:flex;align-items:center;gap:2px;box-shadow:0 0 0 2px #fff}
 .backv{bottom:auto!important}
-.upb{position:absolute;left:14px;z-index:46;width:52px;height:52px;border-radius:50%;background:#1D3557;color:#F1FAEE;display:grid;place-items:center;box-shadow:0 0 0 3px rgba(241,250,238,.9),0 10px 24px -6px rgba(0,0,0,.55);animation:cardin .25s}
+.otop{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--pm);margin:-2px 0 2px}.otop i{width:8px;height:8px;border-radius:50%;flex:none}.otop b{font-weight:800}
+.upb{position:absolute;left:10px;z-index:46;width:50px;height:50px;border-radius:50%;background:#E63946;color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px -6px rgba(230,57,70,.6),0 0 0 1px rgba(255,255,255,.5);animation:cardin .25s}
+.screen.hasup .dock .lensbar{margin-left:56px}
 .upb:active{transform:scale(.94)}.upb[hidden]{display:none}
 .mk.lk.blr{filter:blur(3px);opacity:.45!important;transition:filter .3s,opacity .3s}.mk.lk.blr:hover{filter:none;opacity:1!important}
 .screen.dimg .gw canvas{filter:brightness(.8)}
@@ -2026,7 +2028,7 @@ mainEl.addEventListener("click",e=>{
   if(d.hlayer){S.hlayer=d.hlayer;S.hcc=null;render(true);return}
   if(d.hcyc!==undefined){S.hcyc=+d.hcyc;S.hsel=null;S.hcc=null;render(true);return}
   if(d.hsel){S.hsel=S.hsel===d.hsel?null:d.hsel;render(true);return}
-  if(d.otab){S.otab=d.otab;render(true);return}
+  if(d.otab){if(S.ofold){S.ofold=false;S.otab=d.otab}else if((S.otab||"vote")===d.otab)S.ofold=true;else S.otab=d.otab;render(true);return}
   if(d.crep){const n=findNode(treeOf(byId[S.story]),d.crep);if(!n)return;repOf(n);const was=S.myrep[n.id];n.rep+=was?-1:1;S.myrep[n.id]=!was;render(true);if(!was)toast(n.rep>=REPS?"Reported. It now sits below the other claims.":`Reported. It stays up; at ${REPS} reports it moves down.`,"flag");return}
   if(d.vrep!==undefined){const c=clipsOf(S.story)[+d.vrep];if(!c)return;const key="v"+S.story+d.vrep;repV(c);const was=S.myrep[key];c.rep+=was?-1:1;S.myrep[key]=!was;render(true);if(!was)toast(`Voice reported. At ${VREPS} reports it moves to the bottom.`,"flag");return}
   if(d.hview){S.hview=d.hview;S.hsheet=false;render(true);return}
@@ -2062,7 +2064,7 @@ mainEl.addEventListener("click",e=>{
     // the chosen headline stays lit while the others fade, then its links pop out
     if(b.classList.contains("tc")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const mk=b.parentElement;b.classList.add("sel");mk.classList.add("fading");setTimeout(()=>{mk.classList.remove("fading");b.classList.remove("sel");openStory(id,"open")},320);return}
     openStory(id,"open");return}
-  if(d.country){if(S.welcome){S.welcome=false;S.home=d.country}if(view()==="list"&&!S.world&&d.country===S.cc){S.world=true;S.zout=true;render();if(window.G)G.flyCountry(S.cc);return}pickCountry(d.country);return}
+  if(d.country){if(S.welcome){S.welcome=false;S.home=d.country}if(view()==="list"&&!S.world&&d.country===S.cc){S.world=true;S.zout=true;render();if(window.G)G.flyCountry(S.home||S.cc);return}pickCountry(d.country);return}
   if(d.cl!==undefined){G.zoomCluster(+d.cl);return}
   if(d.cc){pickCountry(d.cc);return}
   if(d.tab){S.tab=d.tab;stopMedia();render();return}
@@ -2096,7 +2098,7 @@ mainEl.addEventListener("click",e=>{
     case "up":{if(S.lsel){S.lsel=null;S.ntab="vote";render(true);break}const n=S.nsel&&findNode(treeOf(byId[S.story]),S.nsel);S.nsel=n&&n.parent&&!n.parent.root?n.parent.id:null;S.ntab="vote";S.attaching=false;clearTimeout(playT);S.playing=null;render(true);break}
     case "mclose":clearTimeout(playT);S.playing=null;S.msel=null;S.nsel=null;S.ntab="vote";S.mv=null;S.mt=null;render(true);break;
     case "zout":S.zout=!S.zout;render();if(window.G)S.story?G.focus(byId[S.story]):G.flyCountry(S.cc);break;
-    case "unsel":S.world=true;S.picker=false;S.zout=true;render();if(window.G)G.flyCountry(S.cc);break;
+    case "unsel":S.world=true;S.picker=false;S.zout=true;render();if(window.G)G.flyCountry(S.home||S.cc);break;
     case "home":S.picker=false;if(S.cc!==S.home)pickCountry(S.home);else if(window.G)G.flyCountry(S.home);toast(`Back to ${COUNTRIES[S.home][0]}`,"home");break;
     case "attach":{const url=S.url.trim();if(!url)return;const st=byId[S.story],root=treeOf(st),hit=flat(root).find(x=>!x.root&&normUrl(x.url)===normUrl(url));
       S.url="";S.attaching=false;
@@ -2259,7 +2261,7 @@ let hoverCC=null;
 const CL=[];function clEl(i){if(!CL[i]){const b=document.createElement("button");b.className="cl";b.dataset.cl=i;b.innerHTML=`<span class="cl-b"></span>`;pinsEl.appendChild(b);CL[i]={el:b,members:[]}}return CL[i]}
 
 const toView=(lat,lng)=>({yaw:Math.PI/2-(lng+180)*Math.PI/180,pitch:lat*Math.PI/180});
-const ZOOM={welcome:.95,list:2.2,summary:2.2,open:1.6},ZOUT=.95,ZC=2.2; // ZC: the zoom where country and headline cards show at their normal size
+const ZOOM={welcome:1.65,list:2.2,summary:2.2,open:1.6},ZOUT=1.65,ZC=2.2; // ZC: the zoom where country and headline cards show at their normal size
 const OFF={welcome:0,list:0,summary:18,open:0};
 const SHIFT={welcome:-.14,list:.05,summary:.30,open:.05},SHIFT_OUT={list:.12,summary:.2,open:.12};
 const zNow=()=>S.zout&&!S.welcome?ZOUT:ZOOM[view()];
@@ -2273,7 +2275,7 @@ function shiftNow(){const v=view();if(v==="welcome")return SHIFT.welcome;
 let shCur=SHIFT.welcome;
 function applyShift(){camera.setViewOffset(W,H,0,-shCur*H,W,H)}
 let v0=toView(COUNTRIES.PH[1],COUNTRIES.PH[2]);
-let ZREST=.95,UZ=false,FOLDQ=0;let yaw=v0.yaw,pitch=v0.pitch,zoom=.95,tZoom=.95,vy=0,vp=0,fly=null,dragging=false,lastInt=0;
+let ZREST=1.65,UZ=false,FOLDQ=0;let yaw=v0.yaw,pitch=v0.pitch,zoom=1.65,tZoom=1.65,vy=0,vp=0,fly=null,dragging=false,lastInt=0;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function flyTo(v,z){const two=Math.PI*2;let ty=v.yaw;ty+=two*Math.round((yaw-ty)/two);fly={yaw:ty,pitch:Math.max(-1.25,Math.min(1.25,v.pitch))};if(z){tZoom=z;UZ=false}vy=vp=0}
 /* ===== lens marks: sources, voices, writing and history placed on the globe, with arcs to the story ===== */
@@ -2348,14 +2350,15 @@ function attachHtml(to,st){const k=S.url.trim()?kindOf(S.url):null,host=S.url.re
     <label class="sr" for="att-url">Link to a news article, YouTube, TikTok, Facebook or X post</label><input class="in" id="att-url" type="url" value="${esc(S.url)}" placeholder="Paste a news, YouTube, TikTok, Facebook or X link">
     <span id="att-prev">${k?`${platIcon(k,16)}<b>${KINDS[k]}</b> · ${esc(host)}`:"The preview shows here"}</span>
     <div class="oact"><button class="ghost sm" data-act="attachclose">Cancel</button><span style="flex:1"></span><button class="go sm" data-act="attach" ${S.url.trim()?"":"disabled"}>${ic("plus",14,2.4)}Add claim</button></div></div>`}
-function ocHtml(n,st){const tot=vTot(n.v)||1,mine=S.my[n.id],E=emoT(n),ET=eTot(E)||1,LV=liveVoices(n),LA=voicesOf(n).filter(({c})=>isLive(c)),tab=S.otab||"vote";
+function ocHtml(n,st){if(S._ofFor!==n.id){S._ofFor=n.id;S.ofold=true}const fold=S.ofold&&!S.rec&&!S.recPick&&!(S.attaching&&S.atTo===n.id),tot=vTot(n.v)||1,mine=S.my[n.id],E=emoT(n),ET=eTot(E)||1,LV=liveVoices(n),LA=voicesOf(n).filter(({c})=>isLive(c)),tab=S.otab||"vote";
   const rank=Object.entries(n.v).sort((a,b)=>b[1]-a[1]).slice(0,3);
   if(S.lmin)return `<span class="pill-in">${platIcon(n.k,16)}<b>${esc(n.outlet)}</b>${nChipS(n)}<span class="tn-c">${ic("mic",11,2.2)}${LA.length}</span>${ic("expand",13,2.2)}</span>`;
   const media=isVid(n)?`<span class="ov${S.vplay===n.id?" playing":""}" style="${thumbBg(n)}"><b class="ctt">${esc(thumbText(n))}</b>${platIcon(n.k,20)}<button class="ovp" data-act="vplay" aria-label="${S.vplay===n.id?"Pause":"Play"} video">${ic(S.vplay===n.id?"pause":"play",20,2.4)}</button><span class="ovt">${vdur(n)}</span>${S.vplay===n.id?'<span class="ovbar"><i></i></span>':""}</span>`
     :`<span class="ov sm" style="${thumbBg(n)}"><b class="ctt">${esc(thumbText(n))}</b>${platIcon(n.k,20)}</span>`;
-  const tabs=`<div class="otabs" role="tablist">${[["vote",`Vote · ${vTot(n.v)}`],["post",isVid(n)?"About":"Full post"],["voices",`Voices · ${LA.length}`]].map(([k,l])=>`<button role="tab" data-otab="${k}" aria-selected="${tab===k}">${l}</button>`).join("")}</div>`;
-  let body;
-  if(S.rec)body=`<div class="orec"><button class="big" data-act="recstop" aria-label="Stop recording">${ic("stop",20)}</button><span><b>Recording · <span style="color:${STC[S.recSt]}">${STW[S.recSt]}</span></b><small>Listening for emotion · tap to stop · gone in 30 min</small></span><span class="t" id="rec-t">0:20</span></div>`;
+  const tabs=`<div class="otabs" role="tablist">${[["vote",`Vote · ${vTot(n.v)}`],["post",isVid(n)?"About":"Full post"],["voices",`Voices · ${LA.length}`]].map(([k,l])=>`<button role="tab" data-otab="${k}" aria-selected="${!fold&&tab===k}" aria-expanded="${!fold&&tab===k}">${l}</button>`).join("")}</div>`;
+  let body;const tk=rank[0];
+  if(fold)body=`<div class="otop"><i style="background:${STC[tk[0]]}"></i><b style="color:${STC[tk[0]]}">${STW[tk[0]]} ${Math.round(tk[1]/tot*100)}%</b><span>· ${vTot(n.v)} votes · ${LA.length} voices</span></div>${tabs}`;
+  else if(S.rec)body=`<div class="orec"><button class="big" data-act="recstop" aria-label="Stop recording">${ic("stop",20)}</button><span><b>Recording · <span style="color:${STC[S.recSt]}">${STW[S.recSt]}</span></b><small>Listening for emotion · tap to stop · gone in 30 min</small></span><span class="t" id="rec-t">0:20</span></div>`;
   else if(S.recPick)body=`<div class="opick"><span class="osec">How would you mark this claim?</span><div class="grid">${STATS.filter(([k])=>k!=="unrel").map(([k,,c])=>`<button class="ch" style="--v:${c}" data-rst="${k}" aria-pressed="${S.recSt===k}">${sIcon(k,12)}${STW[k]}</button>`).join("")}</div>
       ${limitNote(n)}<small class="note">${ic("wave",12,2.2)} Just speak. Your emotion is picked up from your voice automatically.</small>
       <div class="oact"><button class="ghost sm" data-act="recpickx">Cancel</button><span style="flex:1"></span><button class="go sm" data-act="recgo" ${S.recSt?"":"disabled"}>${ic("mic",14,2.4)}Record 20 s</button></div></div>`;
@@ -2367,7 +2370,7 @@ function ocHtml(n,st){const tot=vTot(n.v)||1,mine=S.my[n.id],E=emoT(n),ET=eTot(E
   else body=`${tabs}<div class="ork" aria-label="Status ranking">${rank.map(([k,v])=>`<span style="--v:${STC[k]}"><i style="width:${(v/tot*100).toFixed(0)}%"></i><b>${STW[k]}</b><em>${Math.round(v/tot*100)}%</em></span>`).join("")}</div>${repLine(n)}
       <div class="vline">${mine?`<span>${ic("check",11,2.8)}You voted <b style="color:${STC[mine]}">${STW[mine]}</b> · tap again to undo</span>`:`<span><b>Tap to vote</b> · pick one</span>`}<span>${vTot(n.v)} votes</span></div>
       <div class="ovv" role="group" aria-label="Vote on this claim">${STATS.map(([k,l,c])=>`<button class="vc" style="--v:${c};--w:${(n.v[k]/tot*100).toFixed(0)}%" data-vote="${n.id}:${k}" aria-pressed="${mine===k}" aria-label="${l}: ${n.v[k]} votes"><b>${n.v[k]}</b><span>${sIcon(k,9)}${SHORT[k]}</span><i class="vbar"></i></button>`).join("")}</div>`;
-  const foot=S.rec||S.recPick||(S.attaching&&S.atTo===n.id)?"":`<div class="oact"><button class="ghost sm icb" data-act="lmin" aria-label="Minimize">${ic("down",14,2.4)}</button>${recBtn(n)}<button class="ghost sm icb${S.myrep[n.id]?" on":""}" data-crep="${n.id}" aria-label="${S.myrep[n.id]?"Undo report":"Report this claim"}" title="${S.myrep[n.id]?"Undo report":"Report"}">${ic("flag",13,2.2)}</button><span style="flex:1"></span><button class="go sm" data-act="attachopen">${ic("plus",14,2.4)}Claim</button></div>`;
+  const foot=fold||S.rec||S.recPick||(S.attaching&&S.atTo===n.id)?"":`<div class="oact"><button class="ghost sm icb" data-act="lmin" aria-label="Minimize">${ic("down",14,2.4)}</button>${recBtn(n)}<button class="ghost sm icb${S.myrep[n.id]?" on":""}" data-crep="${n.id}" aria-label="${S.myrep[n.id]?"Undo report":"Report this claim"}" title="${S.myrep[n.id]?"Undo report":"Report"}">${ic("flag",13,2.2)}</button><span style="flex:1"></span><button class="go sm" data-act="attachopen">${ic("plus",14,2.4)}Claim</button></div>`;
   return `<div class="oh">${platIcon(n.k,18)}<span class="cc2" title="${esc(COUNTRIES[n.from]?.[0]||"")}">${n.from||st.cc}</span><span class="on">${esc(n.outlet)}</span><span class="eyet">${ctype(n)}</span><b class="sd ${n.side}">${SIDEW[n.side]}</b><button class="x pinb" data-act="lpin" aria-pressed="${!!S.lpin}" aria-label="${S.lpin?"Unpin: put the card back on the map":"Pin: keep this card on screen while you move the globe"}">${ic("pin",13,2.4)}</button><button class="x" data-act="lclose" aria-label="Close">${ic("x",13,2.4)}</button></div>
     ${media}<b class="otitle">${esc(n.t)}</b>${body}${foot}`}
 const liveVoices=n=>voicesOf(n).filter(({c})=>isLive(c)&&(!S.vfE||c.emo===S.vfE)&&(!S.vfS||c.st===S.vfS)).sort((a,b)=>(repV(a.c)>=VREPS)-(repV(b.c)>=VREPS));
@@ -2458,7 +2461,7 @@ function updateMarks(now){
   for(const m of MK){const q=proj(m.p);const vis=q.facing>.08&&q.y+sh>bandTop+4&&q.y+sh<bandBottom-4&&q.x>-10&&q.x<W+10;m.el.hidden=!vis;if(vis){m.el.style.transform=`translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px)`;m.el.style.zIndex=Math.round(q.facing*100)}}
   if(GMK.length){const kz=pxDeg(zoom)/pxDeg(ZREF),P={},R=[];let lines="";TCR=[];LASTHOST=null;
     for(const m of GMK){const it=m.it;if(it.k==="vb"){m.el.hidden=true;continue}
-      const isOpen=m.el.classList.contains("open"),pill=isOpen&&m.el.classList.contains("pill"),q=proj(it.p),zr=(camZ(ZREF)-1)/(camZ(zoom)-1),zo=(camZ(ZREST)-1)/(camZ(zoom)-1),k=it.k==="heat"?Math.min(1.3,it.u*kz):isOpen?Math.min(3,zo*Math.max(.85,Math.min(1,it.u||1))):Math.min(3,zr*(it.u||1));
+      const isOpen=m.el.classList.contains("open"),pill=isOpen&&m.el.classList.contains("pill"),q=proj(it.p),zr=(camZ(ZREF)-1)/(camZ(zoom)-1),zo=(camZ(ZREST)-1)/(camZ(zoom)-1),k=it.k==="heat"?Math.min(1.3,it.u*kz):isOpen?Math.min(1.5,zo*Math.max(.85,Math.min(1,it.u||1))):Math.min(1.5,zr*(it.u||1));
       const pinned=isOpen&&!pill&&S.lpin&&S.pinXY,vis=pinned||(q.facing>.06&&q.x>-420&&q.x<W+420&&q.y>-420&&q.y<H+420);
       if(isOpen&&!pill&&!pinned&&zo<.5&&!FOLDQ&&S.lsel===it.n.id){FOLDQ=1;setTimeout(()=>{FOLDQ=0;S.lfold=S.lsel;S.lsel=null;lastFocus=fkey();render(true)},0)}
       if(!isOpen&&it.k==="card"&&S.lfold===it.n.id&&!S.lsel&&zo>=.62&&!FOLDQ){FOLDQ=1;setTimeout(()=>{FOLDQ=0;if(S.lsel||S.lfold!==it.n.id)return;S.lsel=S.lfold;S.lfold=null;lastFocus=fkey();render(true)},0)}
@@ -2469,7 +2472,7 @@ function updateMarks(now){
       if(isOpen){w=(m.el.offsetWidth||264)*k;h=(m.el.offsetHeight||420)*k}else{if(m.el._sm!==mode||!m.el._sw){m.el._sm=mode;m.el._sw=m.el.offsetWidth||40;m.el._sh=m.el.offsetHeight||40}const f=dot?1:k;w=m.el._sw*f;h=m.el._sh*f}
       let x=q.x,y=q.y,fixed=false;
       if(pinned){x=S.pinXY.x;y=S.pinXY.y;fixed=true}
-      else if(isOpen){fixed=true}
+      else if(isOpen){fixed=true;if(!pill){if(S.ofold)m.el._fh=h;else{if(m.el._fh)y+=(h-m.el._fh)/2;if(y+h/2>bandBottom-6)y=Math.max(bandTop+h/2+6,bandBottom-6-h/2)}}} // unfolding grows the card downward from its folded top
       if(isOpen&&!pill&&!it.n.root)LASTHOST={x,y,w,h};
       R.push({m,it,key,gx:q.x,gy:q.y,x,y,w,h,k,dot,mini,isOpen,lkc,fixed,mass:it.n.root&&!isOpen?5:1})}
     // nothing overlaps: an open (or pinned) card holds its place and everything else slides just clear of it
@@ -2503,7 +2506,7 @@ function updateMarks(now){
   lkSv.style.display="none";
   stemSv.style.display=ORB&&ORB.topics?"":"none";if(!(ORB&&ORB.topics))TCR=[];
   if(!ORB)return;
-  if(ORB.topics){const c=proj(ORB.p),pxz=z=>1/(camZ(z)-1),tz=Math.min(3,pxz(zoom)/pxz(ZC)),show=tz>=.45&&c.facing>.1&&c.y>bandTop&&c.y<bandBottom,n=ORB.items.length;let lines="";TCR=[];
+  if(ORB.topics){const c=proj(ORB.p),pxz=z=>1/(camZ(z)-1),tz=Math.min(1.5,pxz(zoom)/pxz(ZC)),show=tz>=.45&&c.facing>.1&&c.y>bandTop&&c.y<bandBottom,n=ORB.items.length;let lines="";TCR=[];
     for(const o of ORB.items){o.el.hidden=!show;if(!show)continue;const w=(o.el.offsetWidth||172)*tz,h=(o.el.offsetHeight||112)*tz,gap=12*tz;
       const right=o.slot%2===1,low=o.slot>=2,mid=n===3&&o.slot===2;
       let x=mid?c.x-w/2:right?c.x+gap:c.x-gap-w,y=low?c.y+(mid?26:18)*tz:c.y-18*tz-h;
@@ -2536,8 +2539,8 @@ for(const k of ["focus","flyCountry","flyLL","welcome"]){const f=G[k];G[k]=funct
 const upB=document.createElement("button");upB.className="upb";upB.hidden=true;upB.innerHTML=ic("back",22,2.6);mainEl.appendChild(upB);
 function goBack(){const b=document.createElement("button");b.hidden=true;b.dataset.act=S.story?((S.lsel||S.nsel)?"up":"tolist"):"unsel";mainEl.appendChild(b);b.click();b.remove();lastInt=performance.now()}
 upB.addEventListener("click",goBack);
-function updateUp(){const on=!S.welcome&&view()!=="welcome"&&(S.story||!S.world)&&S.trend==null&&!S.picker;upB.hidden=!on;if(!on)return;
-  const st=S.story&&byId[S.story],to=S.story?((S.lsel||S.nsel)?"one level up":"the headlines in "+COUNTRIES[st.cc][0]):"all countries";upB.setAttribute("aria-label","Back to "+to);upB.style.bottom=(H-bandBottom+12)+"px"}
+function updateUp(){const on=!S.welcome&&view()!=="welcome"&&(S.story||!S.world)&&S.trend==null&&!S.picker;upB.hidden=!on;if(!on){mainEl.classList.remove("hasup");return}
+  const st=S.story&&byId[S.story],to=S.story?((S.lsel||S.nsel)?"one level up":"the headlines in "+COUNTRIES[st.cc][0]):"all countries";upB.setAttribute("aria-label","Back to "+to);const lb=uiEl.querySelector(".dock .lensbar");mainEl.classList.toggle("hasup",!!lb);upB.style.bottom=lb?(H-(lb.getBoundingClientRect().bottom-mainEl.getBoundingClientRect().top)*mainEl.offsetHeight/mainEl.getBoundingClientRect().height)+"px":(H-bandBottom+12)+"px"}
 const backB=document.createElement("button");backB.className="backv glass";backB.hidden=true;mainEl.appendChild(backB);let backMode="";
 backB.addEventListener("click",()=>{if(backMode==="view"&&HOME){flyTo({yaw:HOME.yaw,pitch:HOME.pitch},HOME.z)}else if(backMode==="story"&&PREV){const p=PREV;PREV=null;openStory(p,"open")}});
 function updateBack(){updateUp();let mode="";backB.style.top=(bandTop+6)+"px";
@@ -2565,7 +2568,7 @@ function hitLL(cx,cy){const r=cv.getBoundingClientRect();const nd=new THREE.Vect
 const angDist=(a,b,c,d)=>{const r=Math.PI/180;return Math.acos(Math.min(1,Math.sin(a*r)*Math.sin(c*r)+Math.cos(a*r)*Math.cos(c*r)*Math.cos((b-d)*r)))/r};
 function tapCountry(cx,cy){if(S.welcome)return;if(view()==="open"){if(S.lsel){S.lsel=null;S.ntab="vote";render(true);return}if(S.msel||S.mv!=null||S.mt!=null){clearTimeout(playT);S.playing=null;S.msel=null;S.mv=null;S.mt=null;render(true)}return}const h=hitLL(cx,cy);if(!h)return;let best=null,bd=1e9;
   Object.entries(COUNTRIES).forEach(([k,c])=>{if(!ofCountry(k).length)return;const d=Math.min(angDist(h.lat,h.lng,c[1],c[2]),...ofCountry(k).map(s=>angDist(h.lat,h.lng,s.lat,s.lng)));if(d<bd){bd=d;best=k}});
-  if(!(best&&bd<14)){if(view()==="list"&&!S.world){S.world=true;S.zout=true;render();G.flyCountry(S.cc)}return}
+  if(!(best&&bd<14)){if(view()==="list"&&!S.world){S.world=true;S.zout=true;render();G.flyCountry(S.home||S.cc)}return}
   if(best&&bd<14){if(best!==S.cc||S.story||S.world)pickCountry(best);toast(`${COUNTRIES[best][0]}: ${ofCountry(best).length} issues today`,"pin")}}
 function zoomAt(cx,cy){if(!S.welcome&&(S.story||!S.world)){goBack();return}const h=hitLL(cx,cy);if(!h)return;const out=tZoom>3.6;flyTo(toView(h.lat-(out?offNow():0),h.lng),out?zNow():Math.min(ZMAX,Math.max(tZoom*2,3)));lastInt=performance.now()}
 const up=e=>{
@@ -2629,7 +2632,7 @@ const CARD={full:[200,113],sm:[168,52]};let lastShKey="",shiftT=0,snapping=false
   const cardsOn=(view()==="list"||view()==="welcome"||(view()==="open"&&S.tab==="evidence"&&!S.maponly&&S.trend==null))&&!S.picker,placed=S.welcome?[]:[{x:W-72,y:H-150,w:72,h:150},...TCR]; // keep clear of the round buttons
   // while the camera flies, zooms or the globe slides, cards keep the size they have and no new ones appear,
   // so nothing flips between big, small and hidden mid-move; once still, cards already showing keep first claim on space
-  const pxz=z=>1/(camZ(z)-1),cz=Math.min(3,pxz(zoom)/pxz(ZC));const shKey=view()+(S.zout?"z":"")+(S.welcome?"w":"");if(shKey!==lastShKey){lastShKey=shKey;shiftT=now}
+  const pxz=z=>1/(camZ(z)-1),cz=Math.min(S.story?1:1.5,pxz(zoom)/pxz(ZC)); // other countries' cards: never above normal inside a headline, 1.5x elsewhereconst shKey=view()+(S.zout?"z":"")+(S.welcome?"w":"");if(shKey!==lastShKey){lastShKey=shKey;shiftT=now}
   const moving=!snapping&&(!!fly||dragging||Math.abs(tZoom-zoom)>.01||now-shiftT<800);
   singles.sort((a,b)=>((b.o.mode?1:0)-(a.o.mode?1:0))||((b.o.heat||0)-(a.o.heat||0)));
   for(const it of singles){const o=it.o;let mode="",dx=0;
