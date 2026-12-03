@@ -4,7 +4,7 @@
     "mapvot": {
       "title": "MapVot v4 Prototype",
       "description": "",
-      "visibility": "private",
+      "visibility": "public",
       "code": "forhu",
       "added": "2026-12-02",
       "updated": "2026-12-03"
