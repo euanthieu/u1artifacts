@@ -227,6 +227,11 @@ body.fs .fs-exit svg{width:12px;height:12px}
 .verse.playing{background:var(--card);border-color:transparent;box-shadow:inset 3px 0 0 var(--warm)}
 .verse.sel{box-shadow:inset 0 0 0 1.5px var(--espresso)}
 .verse.sel.playing{box-shadow:inset 3px 0 0 var(--warm),inset 0 0 0 1.5px var(--espresso)}
+.pw-tag{font-size:10.5px;font-weight:700;background:rgba(255,255,255,.18);padding:2px 7px;border-radius:999px;margin-left:2px}
+.pw-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:13.5px;color:var(--muted)}
+.pw-list li{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start}
+.pw-list li svg{color:var(--good);margin-top:2px}
+.pw-list b{color:var(--ink)}
 .vleg{display:flex;gap:14px;font-size:12px;color:var(--muted);flex-wrap:wrap}
 .vleg span{display:inline-flex;align-items:center;gap:6px}
 .vleg i{width:14px;height:14px;border-radius:5px;border:1px solid var(--line);background:var(--card)}
@@ -674,7 +679,7 @@ const PRAYERS_TEXT = [
 const REASONS = ['Not the Bible verse','Cursing or insults','Sexual content','Politics or ads','Other'];
 const CAP = 100;
 function freshState(){ return {
-  tab:'today', points:1240, lang:'English', country:'Philippines', welcome:true, bibleView:'books', book:'Genesis', read:seedRead(), sel:null, font:1,
+  tab:'today', points:1240, lang:'English', country:'Philippines', welcome:true, bibleView:'books', book:'Genesis', owned:[], read:seedRead(), sel:null, font:1,
   verses: seedVerses(), myGen:null, downloaded:{Matthew:true}, reported:{}, reportPick:null, playing:null, prayTab:'wall',
   queue:[
     {id:'q1', ref:'Genesis 1:7', v:6, who:6, reports:5, reasons:{'Not the Bible verse':3,'Cursing or insults':2}, status:null},
@@ -765,7 +770,8 @@ async function playQueue(items){
     renderNP(); markPlaying();
     try{ await speak(it.text, it.voice, token); }catch(e){ break; }
   }
-  if(token===playToken){ S.playing=null; renderNP(); markPlaying(); }
+  if(token===playToken){ S.playing=null; renderNP(); markPlaying(); return true; }
+  return false;
 }
 
 /* ---------- helpers ---------- */
@@ -870,7 +876,7 @@ function vBible(){
       const v=b.name==='Genesis'?b.voiced+(S.myGen!==null?1:0):b.voiced; const pct=Math.round(v/b.total*100);
       return `<button class="book" data-book="${esc(b.name)}"><div class="photo">${scene(b.sc,i+2)}</div>
         <div><h3>${esc(b.name)}</h3><span class="muted small tnum">${mine?`You read ${esc(mine)}`:`${v.toLocaleString()} / ${b.total.toLocaleString()} verses${pct>=100?' · finished':''}`}</span>
-          ${readList(b.name).length?`<span class="rd tnum">${sz(I.check,11)} ${readList(b.name).length} of ${CHAPS[b.name]} chapters read</span>`:''}</div>
+          ${readList(b.name).length?`<span class="rd tnum">${sz(I.check,11)} ${readList(b.name).length} of ${CHAPS[b.name]} chapters read</span>`:''}${owns(b.name)?`<span class="rd" style="color:var(--espresso)">${sz(I.play,10)} Full audio</span>`:''}</div>
         ${mine?'<span class="top-pill ok">Done</span>':`<span class="muted small tnum">${pct}%</span>`}
         <div class="bar"><i style="width:${Math.min(100,pct)}%"></i></div></button>`;}).join('')}
   </section>`;
@@ -897,7 +903,7 @@ function vChapter(){
   return `<div class="photo ch-hero">${scene('dawn',3)}
     <div class="between" style="position:absolute;top:12px;left:12px;right:12px"><button class="circle-btn" data-act="chapters" aria-label="Back to Genesis chapters">${I.back}</button><span class="pill">${esc(S.lang)} · ${esc(L.tr)}</span></div>
     <span style="font-size:13px;opacity:.85">Genesis · Chapter 1${done?' · Read':''}</span><h1>In the beginning</h1></div>
-  <div class="between"><button class="btn btn-dark" data-act="playch">${I.play} Play chapter</button>
+  <div class="between"><button class="btn btn-dark" data-act="playch">${I.play} Play chapter${owns(S.book)?'':'<span class="pw-tag">7 free</span>'}</button>
     <div class="fontc" role="group" aria-label="Text size">${[['Small',13],['Medium',16],['Large',20]].map(([l,px],k)=>`<button class="${S.font===k?'on':''}" data-font="${k}" aria-label="${l} text" style="font-size:${px}px">A</button>`).join('')}</div></div>
   ${nextCTA()}
   <div class="vleg" aria-hidden="true"><span><i class="r"></i>Has a voice</span><span><i></i>Open, waiting for a voice</span></div>
@@ -1313,6 +1319,33 @@ function recorderHTML(max, label){
     <div class="note" id="rnote">${esc(label)} · up to ${max} seconds</div>
     <div class="row" id="ractions" hidden><button class="btn btn-white btn-sm" id="rplay">${I.play} Listen back</button><button class="btn btn-white btn-sm" id="rredo">Record again</button></div></div>`;
 }
+/* paywall: Play chapter is a free preview of the first 7 verses; buying the book plays every chapter of it in full.
+   Single-verse quick play, reading the text and recording stay free. */
+const FREE_VERSES = 7, BOOK_PRICE = '$0.99';
+const owns = b => !!(S.owned && S.owned.includes(b||'Genesis'));
+async function playChapter(from){
+  const full = owns(S.book), lim = full ? GEN1.length : FREE_VERSES;
+  const items = GEN1.map((t,i)=>{const v=S.verses[i];
+    return (v && i>=from && i<lim)?{text:t, voice:Math.max(0,v.who), label:`Genesis 1:${i+1}`, sub:`Read by ${person(v.who).name} · ${person(v.who).place}${full?'':` · Free preview ${i+1}/${FREE_VERSES}`}`, key:`g1-${i}`}:null;}).filter(Boolean);
+  const finished = await playQueue(items);
+  if(finished && !full && S.tab==='bible') openSheet(paywallHTML());
+}
+function paywallHTML(){
+  const bk=S.book||'Genesis', n=CHAPS[bk]||50;
+  return `<div class="sheet-head"><div><span class="kicker">Free preview ended · verses 1–${FREE_VERSES}</span><h2 style="font-size:24px;margin-top:4px">Hear all of ${esc(bk)}</h2></div>${closeBtn}</div>
+    <div class="photo wallet" style="min-height:150px">${scene('dawn',4)}
+      <div class="between"><span class="pill">${esc(bk)} · ${n} chapters</span></div>
+      <div><div class="big-num tnum" style="font-size:40px">${BOOK_PRICE}<span style="font-size:16px;font-weight:500;opacity:.85"> for this book</span></div><span class="small" style="opacity:.9">One-time purchase · yours to keep</span></div></div>
+    <ul class="pw-list">
+      <li>${sz(I.check,16)}<span><b>All ${n} chapters of ${esc(bk)}, start to finish.</b> Play chapter keeps going past verse ${FREE_VERSES}.</span></li>
+      <li>${sz(I.check,16)}<span><b>Pay once, no subscription.</b> Buy only the books you want to hear.</span></li>
+      <li>${sz(I.check,16)}<span><b>Supports the readers</b> and keeps the app running.</span></li>
+    </ul>
+    <div class="free-note">${sz(I.book,18)}<span><b>Reading stays free.</b> Every verse’s text, the ▶ on a single verse, and recording your own verse are always free.</span></div>
+    <div class="stack" style="gap:8px"><button class="btn btn-dark btn-block" data-act="subscribe">Buy ${esc(bk)} for ${BOOK_PRICE}</button>
+      <button class="btn btn-plain btn-block" data-act="close">Not now</button></div>
+    <p class="proto">Prototype: no payment is taken. In the app this uses App Store or Google Play billing. Each book has its own price.</p>`;
+}
 function successHTML(title, body){
   return `<div class="stack" style="align-items:center;text-align:center;padding:10px 0 6px"><div class="done-mark">${I.check}</div><h2 style="font-size:24px">${esc(title)}</h2><p class="muted" style="max-width:300px">${esc(body)}</p>
   <button class="btn btn-dark btn-block" data-act="close">Done</button></div>`;
@@ -1573,6 +1606,7 @@ const DEMOS = {
   books:  {t:'Bible books', d:'No language chips; chapters you read', set(){ Object.assign(S,OFF,{tab:'bible',bibleView:'books'}); }},
   chapters:{t:'Genesis chapters', d:'Read chapters in green', set(){ Object.assign(S,OFF,{tab:'bible',bibleView:'chapters',book:'Genesis'}); }},
   chapter:{t:'Genesis 1', d:'Verses with a voice tinted; mark as read', set(){ Object.assign(S,OFF,{tab:'bible',bibleView:'chapter',book:'Genesis'}); }},
+  paywall:{t:'Buy the book', d:'After 7 free verses of Play chapter · $0.99 per book', set(){ Object.assign(S,OFF,{tab:'bible',bibleView:'chapter',book:'Genesis',owned:[]}); }, sheet:{html:()=>paywallHTML(), open:()=>openSheet(paywallHTML())}},
   record: {t:'Read the next verse', d:'Record, listen back, then upload', set(){ Object.assign(S,OFF,{tab:'bible',bibleView:'chapter',myGen:null}); S.verses[11]=null; }, sheet:{html:()=>verseHTML(11), open:()=>openVerse(11)}},
   report: {t:'Report a recording', d:'Not the verse, cursing, sexual, politics', set(){ Object.assign(S,OFF,{tab:'bible',bibleView:'chapter',reportPick:0}); }, sheet:{html:()=>verseHTML(6), open:()=>{ S.reportPick=0; openSheet(verseHTML(6)); }}},
   admin:  {t:'Admin report queue', d:'Report counter; admin removes or keeps', set(){ Object.assign(S,OFF,{tab:'admin'}); }},
@@ -1622,7 +1656,7 @@ $('#changes').innerHTML = [
   [I.gift,'Love gift: more days, bigger share.','Each day you prayed is one share. The app keeps 10% as an offering fee.'],
   [I.circles,'Circles, public or private.','Any group makes a circle with a name, language and place. Public ones are listed and open; private ones need a link and code. Circles race by Bibles finished, not by size.'],
 ].map(([ic,b,t])=>`<li><span>${ic}</span><span><b>${b}</b> ${t}</span></li>`).join('');
-const TRY1=[['welcome','Start over'],['home','Home'],['region','Country and language'],['books','Bible books'],['chapters','Chapters'],['chapter','Genesis 1'],['record','Read the next verse'],['report','Report'],['admin','Admin queue']];
+const TRY1=[['welcome','Start over'],['home','Home'],['region','Country and language'],['books','Bible books'],['chapters','Chapters'],['chapter','Genesis 1'],['paywall','Buy the book'],['record','Read the next verse'],['report','Report'],['admin','Admin queue']];
 const TRY2=[['wall','Prayer wall'],['filters','Filters'],['pray','Pray for someone'],['full','Full day'],['ask','Ask for prayer'],['mine','Your requests'],['decide','Day ended'],['cancel','Cancel'],['history','History'],['gift','Love gift'],['points','Points (hidden)']];
 $('#try1').innerHTML = TRY1.map(([k,l])=>`<button class="try-b" data-demo="${k}">${l}</button>`).join('');
 $('#try2').innerHTML = TRY2.map(([k,l])=>`<button class="try-b" data-demo="${k}">${l}</button>`).join('');
@@ -1698,6 +1732,11 @@ const DECISIONS = [
     '<b>Verses with a voice</b> get a soft background.',
     'Prayer cards: <b>title, category, who asked, their recording</b>. Prayers back are smaller and secondary.',
     '<b>Points is hidden</b> from the bottom bar for now, kept underneath.']],
+  ['Audio by the book','after the UI revision',[
+    '<b>Play chapter</b> plays the first <b>7 verses free</b>, then shows a paywall.',
+    'The limit is <b>per chapter</b>: every chapter gives a fresh 7-verse preview.',
+    '<b>Buy per book: $0.99 one-time</b> plays every chapter of that book in full. No subscription. <span class="chg">changed</span>',
+    'The <b>▶ on a single verse</b>, reading the text and recording a verse <b>stay free</b>.']],
   ['Still open','to decide',[
     'What exactly the circle dashboard shows, and who can post updates.',
     'Whether circle requests also follow the 24-hour day.',
@@ -1810,8 +1849,9 @@ document.addEventListener('click', e=>{
     case 'playadm': { const q=S.queue.find(x=>x.id===d.q); playQueue([{text: q.v!==null?GEN1[q.v]:'This is a stand-in for the reported recording.', voice:Math.max(0,q.who), label:`Reported: ${q.ref}`, sub:`Read by ${person(q.who).name}`, key:`adm-${q.id}`}]); break; }
     case 'stop': stopAudio(); break;
     case 'votd': playQueue([{text:VOTD, voice:1, label:'Psalm 23:1', sub:'Read by Kim Ji-hoon · Seoul'}]); break;
-    case 'playch': playQueue(GEN1.map((t,i)=>{const v=S.verses[i];
-        return v?{text:t, voice:Math.max(0,v.who), label:`Genesis 1:${i+1}`, sub:`Read by ${person(v.who).name} · ${person(v.who).place}`, key:`g1-${i}`}:null;}).filter(Boolean)); break;
+    case 'playch': playChapter(0); break;
+    case 'paywall': openSheet(paywallHTML()); break;
+    case 'subscribe': { const bk=S.book||'Genesis'; S.owned=[...(S.owned||[]),bk]; closeSheet(); render(); toast(`${bk} is yours. Playing the rest of ${bk} 1`); playChapter(FREE_VERSES); break; }
     case 'playverse': { e.stopPropagation(); const i=+d.v, v=S.verses[i];
         if(v.who===-1 && rec.blob){ rec.playBack(); break; }
         playQueue([{text:GEN1[i], voice:Math.max(0,v.who), label:`Genesis 1:${i+1}`, sub:`Read by ${person(v.who).name}`, key:`take-${i}`}]); break; }
