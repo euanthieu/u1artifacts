@@ -209,21 +209,29 @@ body.fs .fs-exit svg{width:12px;height:12px}
 .book .photo{width:64px;height:64px;border-radius:14px;grid-row:span 2}
 .book .photo::after{background:none}
 .book .bar{grid-column:2/-1}
-.verse{display:grid;grid-template-columns:24px 1fr;gap:10px;text-align:left;width:100%;padding:12px 10px;border-radius:16px}
-.verse:hover{background:var(--card)}
-.verse .vn{font-weight:600;color:var(--muted);font-size:13px;padding-top:4px}
-.verse .vt{font-family:var(--f-word);font-size:var(--vf,19px);line-height:1.35}
+.verse{display:grid;grid-template-columns:26px 1fr 31px;gap:10px;align-items:start;text-align:left;width:100%;padding:12px 10px 12px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.verse:hover{border-color:#D5CEC8}
+.verse .vn{width:26px;height:26px;border-radius:50%;background:var(--espresso);color:#fff;font-weight:700;font-size:12px;display:grid;place-items:center;margin-top:1px;transition:background .15s}
+.verse .vic{width:34px;height:34px;margin:-3px -3px 0 0;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--muted)}
+.verse .vic svg{width:13px;height:13px}
+.verse{cursor:pointer}
+.verse .vic{transition:transform .12s}.verse .vic:active{transform:scale(.9)}
+.verse .vic .pz{display:none}.verse.playing .vic .pl{display:none}.verse.playing .vic .pz{display:block}
+.verse.voiced .vic{background:var(--card);color:var(--espresso);box-shadow:0 0 0 1px rgba(78,138,92,.25)}
+.verse.playing .vn{background:var(--warm)}
+.verse.playing .vic{background:var(--warm);color:#fff;box-shadow:none}
+.verse .vt{font-family:var(--f-word);font-size:var(--vf,19px);line-height:1.3}
 /* revision 4: a verse that has a voice gets a soft sage ground; playing and selected stay distinct */
-.verse.rec{background:rgba(78,138,92,.085)}
-.verse.rec:hover{background:rgba(78,138,92,.14)}
-.verse.playing{background:var(--card);box-shadow:inset 3px 0 0 var(--espresso)}
+.verse.voiced{background:rgba(78,138,92,.085);border-color:transparent}
+.verse.voiced:hover{background:rgba(78,138,92,.14)}
+.verse.playing{background:var(--card);border-color:transparent;box-shadow:inset 3px 0 0 var(--warm)}
 .verse.sel{box-shadow:inset 0 0 0 1.5px var(--espresso)}
-.verse.sel.playing{box-shadow:inset 3px 0 0 var(--espresso),inset 0 0 0 1.5px var(--espresso)}
+.verse.sel.playing{box-shadow:inset 3px 0 0 var(--warm),inset 0 0 0 1.5px var(--espresso)}
 .vleg{display:flex;gap:14px;font-size:12px;color:var(--muted);flex-wrap:wrap}
 .vleg span{display:inline-flex;align-items:center;gap:6px}
-.vleg i{width:14px;height:14px;border-radius:5px;border:1px solid var(--line);background:var(--bg)}
+.vleg i{width:14px;height:14px;border-radius:5px;border:1px solid var(--line);background:var(--card)}
 .vleg i.r{background:rgba(78,138,92,.16);border-color:transparent}
-.vtag{margin-top:6px;font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.vtag{margin-top:3px;font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .vtag.need{color:var(--warm);font-weight:600}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--good)}
 .vtag.need .dot{background:var(--warm)}
@@ -558,6 +566,7 @@ const I = {
 };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sz = (svg,n) => svg.replace('<svg',`<svg width="${n}" height="${n}"`);
+const vIcon = (v,sc,i) => `<button type="button" class="vic" data-act="vquick" data-sc="${sc}" data-v="${i}" aria-label="${v?'Play':'Record'} Genesis 1:${i+1}">${v?I.play.replace('<svg','<svg class="pl"')+I.pause.replace('<svg','<svg class="pz"'):I.mic}</button>`;
 
 /* ---------- drawn landscapes (stand-ins for photos) ---------- */
 let sceneId = 0;
@@ -892,11 +901,11 @@ function vChapter(){
     <div class="fontc" role="group" aria-label="Text size">${[['Small',13],['Medium',16],['Large',20]].map(([l,px],k)=>`<button class="${S.font===k?'on':''}" data-font="${k}" aria-label="${l} text" style="font-size:${px}px">A</button>`).join('')}</div></div>
   ${nextCTA()}
   <div class="vleg" aria-hidden="true"><span><i class="r"></i>Has a voice</span><span><i></i>Open, waiting for a voice</span></div>
-  <section class="stack" style="gap:3px;margin:-12px -10px 0;--vf:${[16,19,24][S.font]}px">
+  <section class="stack" style="gap:8px;margin:-12px 0 0;--vf:${[16,19,24][S.font]}px">
     ${GEN1.map((t,i)=>{const v=S.verses[i];const p=v?person(v.who):null;
-      return `<button class="verse ${v?'rec':''}" data-act="verse" data-v="${i}" data-key="g1-${i}"><span class="vn">${i+1}</span><div><div class="vt">${esc(t)}</div>
+      return `<div class="verse ${v?'voiced':''}" role="button" tabindex="0" data-act="verse" data-v="${i}" data-key="g1-${i}"><span class="vn">${i+1}</span><div><div class="vt">${esc(t)}</div>
         ${v?`<div class="vtag ${v.who===-1?'mine':''}"><span class="dot"></span>${esc(p.name)} · ${esc(p.place)}</div>`
-           :`<div class="vtag need"><span class="dot"></span>${i===nextOpen()&&S.myGen===null?'Next in line. Tap to read it.':'Open, waiting for a voice'}</div>`}</div></button>`;}).join('')}
+           :`<div class="vtag need"><span class="dot"></span>${i===nextOpen()&&S.myGen===null?'Next in line. Tap to read it.':'Open, waiting for a voice'}</div>`}</div>${vIcon(v,'g1',i)}</div>`;}).join('')}
   </section>
   ${done?`<div class="next-cta calm"><span class="read-ok">${sz(I.check,20)}</span><div><span class="k">Genesis 1</span><b>You read this chapter</b></div><button class="link" data-act="unread" style="margin-left:auto">Undo</button></div>`
     :`<button class="btn btn-white btn-block" data-act="markread">${sz(I.check,18)} Mark Genesis 1 as read</button>`}
@@ -1140,11 +1149,11 @@ function vCircle(c){
     </section>
     ${nv>=0?`<button class="next-cta" data-act="cverse" data-c="${c.id}" data-v="${nv}"><div><span class="k">Next open verse in ${esc(c.name)}</span><b>Read Genesis 1:${nv+1}</b></div><span class="go">${sz(I.mic,18)}</span></button>`
       :`<div class="next-cta calm"><div><span class="k">Genesis 1</span><b>Every verse here has a voice</b></div></div>`}
-    <section class="stack" style="gap:2px;margin:0 -10px;--vf:17px">
+    <section class="stack" style="gap:8px;--vf:17px">
       ${GEN1.slice(0,8).map((t,i)=>{const v=c.verses[i]; const p=v?person(v.who):null;
-        return `<button class="verse ${v?'rec':''}" data-act="cverse" data-c="${c.id}" data-v="${i}" data-key="c-${c.id}-${i}"><span class="vn">${i+1}</span><div><div class="vt">${esc(t)}</div>
-        ${v?`<div class="vtag ${v.who===-1?'mine':''}"><span class="dot"></span>${esc(p.name)}</div>`:'<div class="vtag need"><span class="dot"></span>Open. Anyone in the circle can read it.</div>'}</div></button>`;}).join('')}
-      <p class="muted small" style="padding:6px 10px">Showing Genesis 1:1–8.</p>
+        return `<div class="verse ${v?'voiced':''}" role="button" tabindex="0" data-act="cverse" data-c="${c.id}" data-v="${i}" data-key="c-${c.id}-${i}"><span class="vn">${i+1}</span><div><div class="vt">${esc(t)}</div>
+        ${v?`<div class="vtag ${v.who===-1?'mine':''}"><span class="dot"></span>${esc(p.name)}</div>`:'<div class="vtag need"><span class="dot"></span>Open. Anyone in the circle can read it.</div>'}</div>${vIcon(v,c.id,i)}</div>`;}).join('')}
+      <p class="muted small" style="padding:2px 4px">Showing Genesis 1:1–8.</p>
     </section>
     <section class="panel"><div class="between"><h2>Download per book</h2><span class="muted small">10 pts per book</span></div>
       <p class="muted small">Members stream for free. Downloading a book of the circle’s Bible for offline listening costs points.</p>
@@ -1744,6 +1753,10 @@ document.addEventListener('click', e=>{
     case 'next': { S.tab='bible'; S.bibleView='chapter'; render();
         if(S.myGen!==null){ toast('One verse per book: Exodus is next (prototype shows Genesis only)'); break; }
         const nv=nextOpen(); if(nv>=0) openVerse(nv); break; }
+    case 'vquick': { e.stopPropagation(); const i=+d.v, g=d.sc==='g1', c=g?null:circ(d.sc), v=g?S.verses[i]:c.verses[i], key=g?`g1-${i}`:`c-${c.id}-${i}`;
+      if(!v){ g?openVerse(i):openCVerse(c.id,i); break; }
+      if(S.playing && S.playing.key===key){ stopAudio(); break; }
+      playQueue([{text:GEN1[i], voice:Math.max(0,v.who), label:`Genesis 1:${i+1}`, sub:`${g?'Read by ':c.name+' · '}${person(v.who).name}`, key}]); break; }
     case 'verse': openVerse(+d.v); break;
     case 'report': e.stopPropagation(); S.reportPick=-1; $('#layer .sheet').innerHTML='<div class="grab"></div>'+verseHTML(+d.v); break;
     case 'sendreport': { e.stopPropagation(); const i=+d.v, reason=REASONS[S.reportPick];
@@ -1817,6 +1830,7 @@ document.addEventListener('input',e=>{
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape' && $('#layer').innerHTML) closeSheet();
   else if(e.key==='Escape' && document.body.classList.contains('fs')) setFS(false);
+  if(e.target.matches && e.target.matches('.verse[role=button]') && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); e.target.click(); return; }
   const shot=e.target.closest && e.target.closest('.shot');
   if(shot && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); shot.click(); }
 });
