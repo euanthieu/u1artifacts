@@ -323,6 +323,23 @@ body.fs .fs-exit svg{width:12px;height:12px}
 .amounts button{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 0;font-weight:600}
 .amounts button.on{background:var(--espresso);color:#fff;border-color:var(--espresso)}
 .amounts button[disabled]{opacity:.35}
+.amounts.five{grid-template-columns:repeat(5,1fr);gap:6px}.amounts.five button{padding:12px 0;font-size:13.5px}
+.gift-hd{display:flex;align-items:center;gap:8px;padding-top:14px;border-top:1px solid var(--line)}
+.opt-tag{font-size:11px;font-weight:600;color:var(--muted);background:var(--soft);border-radius:999px;padding:3px 9px}
+.gsteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--muted)}
+.gsteps li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start}
+.gsteps i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--espresso);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.gsteps b{color:var(--ink)}
+.pts-note{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:16px;padding:11px 13px;font-size:12.5px;color:var(--muted)}
+.pts-note svg{flex:none;color:var(--warm);margin-top:1px}.pts-note b{color:var(--ink)}
+.amt-in{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 14px;font-size:13px;color:var(--muted)}
+.amt-in input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:16px;font-weight:600;color:var(--ink);padding:8px 0;text-align:right}
+.amt-in:focus-within{border-color:var(--espresso)}
+.amt-in input::-webkit-outer-spin-button,.amt-in input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.amt-in input{-moz-appearance:textfield}
+.fab-n{font-size:11px;font-weight:600;background:rgba(255,255,255,.18);border-radius:999px;padding:2px 7px;margin-left:2px}
+.daydots{display:flex;gap:8px;justify-content:center}.daydots i{width:30px;height:6px;border-radius:3px;background:var(--espresso)}
+.c-crumb{display:flex;align-items:center;gap:8px;padding:4px 2px 0}.c-crumb b{font-size:15px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sum-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .sum-row:last-child{border:0}
 .done-mark{width:68px;height:68px;border-radius:50%;background:var(--espresso);color:#fff;display:grid;place-items:center;margin:0 auto}
@@ -482,7 +499,7 @@ textarea.field{resize:none;line-height:1.45;display:block}
     <section class="intro" aria-labelledby="t">
       <div class="brand"><span class="logo" aria-hidden="true" id="logo"></span>BibleNPrayer <small>V3</small></div>
       <h1 id="t">The Bible, read aloud <em>by all of us.</em></h1>
-      <p>Updated after the fourth meeting. Each verse has one voice, first come, first served. A prayer request lives for 24 hours with up to 100 voice prayers, then continues day by day until God answers. Circles give churches and friend groups their own Bible and prayer page.</p>
+      <p>Updated after the fifth meeting. Each verse has one voice, first come, first served. A prayer request lives for 24 hours with up to 100 voice prayers, then continues day by day until God answers. Circles give churches and friend groups their own Bible and prayer page.</p>
       <p><b style="color:var(--pg-ink)">This UI revision</b> keeps the V3 design and makes six changes: a country and language button replaces Points at the top right, the Bible’s own language chips are gone, chapters you have read and verses that have a voice are highlighted, prayer cards are reordered, and the Points tab is hidden for now. <a href="#rv-h" style="color:#8A5A3E;font-weight:600">See the six changes</a></p>
       <ul class="changes" aria-label="What is in the prototype" id="changes"></ul>
       <div class="try">
@@ -662,7 +679,7 @@ const REGIONS = [
   {n:'United States', flag:fl('<rect width="30" height="30" fill="#fff"/>'+[0,2,4,6,8,10,12].map(i=>`<rect y="${(i*30/13).toFixed(2)}" width="30" height="${(30/13).toFixed(2)}" fill="#B22234"/>`).join('')+'<rect width="15" height="16.2" fill="#3C3B6E"/>')},
   {n:'Spain', flag:fl('<rect width="30" height="30" fill="#AA151B"/><rect y="7.5" width="30" height="15" fill="#F1BF00"/>')},
   {n:'Germany', flag:fl('<rect width="30" height="10" fill="#111"/><rect y="10" width="30" height="10" fill="#DD0000"/><rect y="20" width="30" height="10" fill="#FFCE00"/>')},
-];
+].sort((a,b)=>a.n.localeCompare(b.n)); /* meeting 5: countries A to Z */
 const regionOf = n => REGIONS.find(c=>c.n===n) || REGIONS[0];
 /* revision 3: chapters per book, and the chapters this reader has marked read (example data) */
 const CHAPS = {Genesis:50, Exodus:40, Psalms:150, Proverbs:31, Matthew:28, John:21, Romans:16, Revelation:22};
@@ -679,7 +696,7 @@ const PRAYERS_TEXT = [
 const REASONS = ['Not the Bible verse','Cursing or insults','Sexual content','Politics or ads','Other'];
 const CAP = 100;
 function freshState(){ return {
-  tab:'today', points:1240, lang:'English', country:'Philippines', welcome:true, bibleView:'books', book:'Genesis', owned:[], read:seedRead(), sel:null, font:1,
+  tab:'today', points:1240, askedToday:1, cbView:'books', lang:'English', country:'Philippines', welcome:true, bibleView:'books', book:'Genesis', owned:[], read:seedRead(), sel:null, font:1,
   verses: seedVerses(), myGen:null, downloaded:{Matthew:true}, reported:{}, reportPick:null, playing:null, prayTab:'wall',
   queue:[
     {id:'q1', ref:'Genesis 1:7', v:6, who:6, reports:5, reasons:{'Not the Bible verse':3,'Cursing or insults':2}, status:null},
@@ -694,6 +711,10 @@ function freshState(){ return {
     {id:'r3', title:'Father in surgery tomorrow', who:'Anonymous', place:'Seoul, Korea', country:'Korea', lang:'Korean', cat:'Health', day:1, total:100, hoursLeft:22, count:100, said:'My father has heart surgery tomorrow morning. Please pray for the surgeons and for his recovery.', prayers:[1,3,5,7,0,2], age:1},
     {id:'r4', title:'Bar exam in 10 days', who:'Anonymous', place:'Manila, Philippines', country:'Philippines', lang:'Tagalog', cat:'Exams', day:6, total:512, hoursLeft:4, count:67, said:'My bar exam is in 10 days. I post this every day until the exam. Pray for focus, memory and peace.', prayers:[0,5,3], age:9},
     {id:'r5', type:'text', title:'Reconciliation with my brother', who:'Grace L.', place:'Singapore', country:'Singapore', lang:'English', cat:'Family', day:12, total:640, hoursLeft:15, count:18, said:'My brother and I have not spoken in three years. Pray that God softens both our hearts.', prayers:[6,2], age:4},
+    /* meeting 5: circle requests use the same cards, seen only by that circle's members */
+    {id:'cr1', circle:'c1', title:'Strength for Pastor Ben this Sunday', who:'Pastor Ben', place:'Manila', country:'Philippines', lang:'English', cat:'Faith', day:1, total:14, hoursLeft:16, count:14, said:'Please pray for me as I preach this Sunday. I have lost my voice a little this week.', prayers:[0,3,7,2], age:3},
+    {id:'cr2', circle:'c1', type:'text', title:'Our youth camp in January', who:'Maria Santos', place:'Davao', country:'Philippines', lang:'English', cat:'Other', day:3, total:31, hoursLeft:11, count:9, said:'We are taking 40 young people to camp in January. Pray for safe travel and open hearts.', prayers:[6,1,4], age:6},
+    {id:'cr3', circle:'c2', title:'Tita Grace’s visa interview', who:'Grace Lim', place:'Dubai', country:'Philippines', lang:'Tagalog', cat:'Work', day:2, total:9, hoursLeft:20, count:5, said:'My visa interview in Dubai is on Thursday. Pray it goes smoothly so I can come home for Christmas.', prayers:[0,2], age:2},
   ],
   favs:{r4:true},
   wf:{q:'', sort:'new', notToday:false, favOnly:false, cat:'All', country:'All', lang:'All'},
@@ -702,6 +723,7 @@ function freshState(){ return {
     {id:'m1', type:'voice', title:'Healing for my 6-year-old daughter', anon:true, day:1, total:23, people:23, count:23, newCount:3, hoursLeft:18, status:'open', ppl:[0,1,2,3,4,5,6,7], sc:'meadow', since:'Today'},
     {id:'m2', type:'text', title:'Wisdom for our move to Manila', anon:false, said:'We are moving the whole family to Manila next month for my husband’s work. Pray for a good school for our kids and a church to call home.', day:4, total:241, people:160, count:57, newCount:0, hoursLeft:0, status:'ended', ppl:[3,5,1,6,0,2,7,4], sc:'olive', since:'Nov 28'},
     {id:'m3', type:'voice', title:'Pray for Billy to get married', anon:true, day:45, total:3912, people:1204, count:31, newCount:1, hoursLeft:20, status:'open', ppl:[2,7,4,1,6,0,3,5], sc:'dawn', since:'Oct 18'},
+    {id:'m4', circle:'c1', type:'text', title:'Wisdom for our church budget', anon:false, said:'The finance team meets on Saturday to plan next year. Pray for wisdom and unity.', day:2, total:19, people:12, count:7, newCount:2, hoursLeft:13, status:'open', ppl:[5,0,3,7,2,6], sc:'dawn', since:'Yesterday'},
   ],
   mineOpen:null,
   circles: seedCircles(), circleOpen:null, circleTab:'updates', circleView:'list', cf:{q:'', lang:'All', country:'All'},
@@ -709,7 +731,8 @@ function freshState(){ return {
   history:[
     {id:'h1', title:'Pass the bar exam', status:'answered', days:10, people:640, shares:1000, top:[[0,10],[3,9],[5,7],[6,4]], ppl:[0,3,5,6], since:'Sep 2', last:'Sep 11', gifted:false},
     {id:'h2', title:'Lose weight this year', status:'answered', days:3, people:38, shares:61, top:[[0,3],[7,3],[5,2],[3,1]], ppl:[0,7,5,3], since:'Sep 14', last:'Sep 16', gifted:false},
-    {id:'h3', title:'A new job for my husband', status:'answered', days:2, people:52, shares:70, top:[[5,2],[2,2],[1,1],[6,1]], ppl:[5,2,1,6], since:'Jun 8', last:'Jun 9', gifted:true},
+    {id:'h3', title:'A new job for my husband', status:'answered', days:2, people:52, shares:70, top:[[5,2],[2,2],[1,1],[6,1]], ppl:[5,2,1,6], since:'Jun 8', last:'Jun 9', gifted:true, thanked:true},
+    {id:'h5', circle:'c1', title:'Safe trip for the mission team', status:'answered', days:4, people:9, shares:23, top:[[5,4],[0,4],[3,3],[7,2]], ppl:[5,0,3,7], since:'Nov 3', last:'Nov 6', gifted:false},
     {id:'h4', title:'Our church building fund', status:'cancelled', reason:'No longer needed', days:5, people:211, shares:390, top:[[1,5],[4,4]], ppl:[1,4,2], since:'May 3', last:'May 7', gifted:false},
   ],
   activity:[
@@ -782,12 +805,18 @@ function waveMini(seed, n=26){ let s=''; for(let i=0;i<n;i++){ const h=4+Math.ab
 const face = p => `<span class="face" style="background:${PEOPLE[p].c}">${esc(initials(PEOPLE[p].name))}</span>`;
 const prayCount = r => r.count + (S.prayed[r.id]?1:0);
 const MAXOPEN = 3;
+const MAXDAY = 5; /* meeting 5: up to 5 new prayer requests a day on the public wall */
 const FEE = 0.10;
+/* meeting 5: a circle shows the same Bible and Prayers screens, scoped to its members.
+   CS() is the open circle's id (or null on the main tabs); requests, your requests and history carry .circle */
+const CS = () => (S.tab==='circles' && S.circleOpen && S.circles.some(c=>c.id===S.circleOpen)) ? S.circleOpen : null;
+const inScope = (x, sc) => (x.circle||null) === (sc||null);
+const mainMine = () => S.myReqs.filter(m=>!m.circle);
 const CATS = ['Health','Family','Work','Exams','Faith','Other'];
-const COUNTRIES = ['Philippines','Korea','Singapore'];
+const COUNTRIES = ['Korea','Philippines','Singapore']; /* A to Z */
 const RLANGS = ['English','Tagalog','Korean'];
 const fmtPts = v => v>=10 ? v.toFixed(1) : v>=0.1 ? v.toFixed(2) : v.toFixed(3);
-const mineNew = () => S.myReqs.reduce((a,m)=>a+m.newCount,0);
+const mineNew = sc => S.myReqs.filter(m=>inScope(m,sc)).reduce((a,m)=>a+m.newCount,0);
 const myReq = id => S.myReqs.find(m=>m.id===id);
 const minePrayers = (m, onlyNew) => m.ppl.slice(0, Math.min(m.count, onlyNew?m.newCount:8)).map((p,i)=>({text:PRAYERS_TEXT[(i+m.title.length)%PRAYERS_TEXT.length], voice:p, label:`Prayer from ${PEOPLE[p].name}`, sub:m.title, key:`mine-${m.id}-${i}`}));
 
@@ -821,7 +850,7 @@ function langRace(){
 }
 function vToday(){
   const nv = nextOpen();
-  const wall = S.requests.filter(r=>!S.prayed[r.id] && r.count<CAP).length;
+  const wall = S.requests.filter(r=>!r.circle && !S.prayed[r.id] && r.count<CAP).length;
   const lv = level();
   return `${topBar('BibleNPrayer')}
   <button class="photo feature" data-act="votd" style="text-align:left">
@@ -837,7 +866,7 @@ function vToday(){
       <button class="tile" data-tab="pray"><div class="photo">${scene('meadow',5)}<span class="pill light">${wall} open</span></div>
         <h3>Pray for someone</h3><p>Send a 20-second voice prayer to a stranger.</p></button>
       <button class="tile" data-act="mine"><div class="photo">${scene('dusk',9)}<span class="pill light">${I.heart} ${mineNew()} new</span></div>
-        <h3>Prayers for you</h3><p>${mineNew()?`${mineNew()} new voices across your ${S.myReqs.length} requests.`:`Listen to everyone praying for your ${S.myReqs.length} requests.`}</p></button>
+        <h3>Prayers for you</h3><p>${mineNew()?`${mineNew()} new voices across your ${mainMine().length} requests.`:`Listen to everyone praying for your ${mainMine().length} requests.`}</p></button>
     </div>
   </section>
   <section class="panel level">
@@ -857,9 +886,34 @@ function vToday(){
   <button class="btn btn-white btn-block" data-tab="admin">${sz(I.shield,17)} Admin: report queue <span class="badge">${openReports()}</span></button>
   <p class="proto">Prototype with example data. In the real app the admin queue is a separate dashboard. Points and payments are not real.</p>`;
 }
+const bvKey = () => CS() ? 'cbView' : 'bibleView';
+function booksList(c){
+  return `<section class="stack" style="gap:10px">
+    <div class="between"><h2>Books</h2><span class="link">All 66 ${I.chev}</span></div>
+    ${BOOKS.map((b,i)=>{const mine = c ? null : b.name==='Genesis' ? (S.myGen!==null?`Genesis 1:${S.myGen+1}`:null) : b.mine;
+      const v = c ? Math.min(b.total, Math.round(b.total*Math.min(1, cPct(c)/100*(0.45+((i*7)%10)/7)))) : b.name==='Genesis'?b.voiced+(S.myGen!==null?1:0):b.voiced; const pct=Math.round(v/b.total*100);
+      return `<button class="book" data-book="${esc(b.name)}"><div class="photo">${scene(b.sc,i+2)}</div>
+        <div><h3>${esc(b.name)}</h3><span class="muted small tnum">${mine?`You read ${esc(mine)}`:`${v.toLocaleString()} / ${b.total.toLocaleString()} verses${pct>=100?' · finished':''}`}</span>
+          ${readList(b.name).length?`<span class="rd tnum">${sz(I.check,11)} ${readList(b.name).length} of ${CHAPS[b.name]} chapters read</span>`:''}${owns(b.name)?`<span class="rd" style="color:var(--espresso)">${sz(I.play,10)} Full audio</span>`:''}</div>
+        ${mine?'<span class="top-pill ok">Done</span>':`<span class="muted small tnum">${pct}%</span>`}
+        <div class="bar"><i style="width:${Math.min(100,pct)}%"></i></div></button>`;}).join('')}
+  </section>`;
+}
 function vBible(){
-  if(S.bibleView==='chapter') return vChapter();
-  if(S.bibleView==='chapters') return vChapters();
+  const view = S[bvKey()];
+  if(view==='chapter') return vChapter();
+  if(view==='chapters') return vChapters();
+  if(CS()){ const c=circ(CS()), pct=cPct(c);
+    return `<section class="panel">
+      <div class="between"><span class="muted small">Our Bible · ${esc(c.lang)} · Round ${c.finished+1}</span><span class="top-pill ok">Finished ${c.finished}×</span></div>
+      <div class="row" style="align-items:baseline"><span class="big-num tnum">${c.voiced.toLocaleString()}</span><span class="muted">of 31,102 verses</span></div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="free-note">${sz(I.check,16)}<span><b>Only members hear these voices.</b> Read as many verses as you like, in any book. When every verse is read, the circle starts the next round.</span></div>
+    </section>
+    ${booksList(c)}
+    <section class="panel"><div class="between"><h2>Download per book</h2><span class="muted small">10 pts per book</span></div>
+      <p class="muted small">Members stream for free. Downloading a book of the circle’s Bible for offline listening costs points.</p>
+      <button class="btn btn-white" data-act="cdl" data-c="${c.id}" ${c.dl?'disabled':''}>${I.dl} ${c.dl?'Genesis saved':'Download Genesis · 10 pts'}</button></section>`; }
   const L = langOf(S.lang);
   const voiced = Math.round(31102*L.pct/100) + (S.lang==='English' && S.myGen!==null ? 1 : 0);
   return `${topBar('Bible')}
@@ -870,16 +924,7 @@ function vBible(){
     <div class="bar"><i style="width:${L.pct}%"></i></div>
     <p class="muted small">First come, first served. You can read one verse in each of the 66 books, and anyone is welcome: kids, grandparents, every accent.</p>
   </section>
-  <section class="stack" style="gap:10px">
-    <div class="between"><h2>Books</h2><span class="link">All 66 ${I.chev}</span></div>
-    ${BOOKS.map((b,i)=>{const mine = b.name==='Genesis' ? (S.myGen!==null?`Genesis 1:${S.myGen+1}`:null) : b.mine;
-      const v=b.name==='Genesis'?b.voiced+(S.myGen!==null?1:0):b.voiced; const pct=Math.round(v/b.total*100);
-      return `<button class="book" data-book="${esc(b.name)}"><div class="photo">${scene(b.sc,i+2)}</div>
-        <div><h3>${esc(b.name)}</h3><span class="muted small tnum">${mine?`You read ${esc(mine)}`:`${v.toLocaleString()} / ${b.total.toLocaleString()} verses${pct>=100?' · finished':''}`}</span>
-          ${readList(b.name).length?`<span class="rd tnum">${sz(I.check,11)} ${readList(b.name).length} of ${CHAPS[b.name]} chapters read</span>`:''}${owns(b.name)?`<span class="rd" style="color:var(--espresso)">${sz(I.play,10)} Full audio</span>`:''}</div>
-        ${mine?'<span class="top-pill ok">Done</span>':`<span class="muted small tnum">${pct}%</span>`}
-        <div class="bar"><i style="width:${Math.min(100,pct)}%"></i></div></button>`;}).join('')}
-  </section>`;
+  ${booksList(null)}`;
 }
 function nextCTA(){
   const nv = nextOpen();
@@ -889,47 +934,54 @@ function nextCTA(){
 }
 /* revision 3: book → chapter grid; a chapter is read only when the reader marks it, never by opening it */
 function vChapters(){
-  const bi=Math.max(0,BOOKS.findIndex(x=>x.name===S.book)), b=BOOKS[bi], n=CHAPS[b.name], rl=readList(b.name), L=langOf(S.lang);
+  const bi=Math.max(0,BOOKS.findIndex(x=>x.name===S.book)), b=BOOKS[bi], n=CHAPS[b.name], rl=readList(b.name), c=CS()?circ(CS()):null, L=langOf(c?c.lang:S.lang);
   return `<div class="photo ch-hero">${scene(b.sc,bi+2)}
-    <div class="between" style="position:absolute;top:12px;left:12px;right:12px"><button class="circle-btn" data-act="books" aria-label="Back to books">${I.back}</button><span class="pill">${esc(S.lang)} · ${esc(L.tr)}</span></div>
+    <div class="between" style="position:absolute;top:12px;left:12px;right:12px"><button class="circle-btn" data-act="books" aria-label="Back to books">${I.back}</button><span class="pill">${c?esc(c.name)+' · ':''}${esc(L.n)} · ${esc(L.tr)}</span></div>
     <span class="tnum" style="font-size:13px;opacity:.85">${rl.length} of ${n} chapters read</span><h1>${esc(b.name)}</h1></div>
   <div class="between"><h2>Chapters</h2><div class="chleg" aria-hidden="true"><span><i class="d"></i>Read</span><span><i></i>Not yet</span></div></div>
   <div class="chgrid">${Array.from({length:n},(_,j)=>{const k=j+1, d=rl.includes(k);
     return `<button class="ch tnum ${d?'done':''}" data-chap="${k}" aria-label="Chapter ${k}${d?', read':''}">${k}${d?`<i>${I.check}</i>`:''}</button>`;}).join('')}</div>
   <p class="keep-note">A chapter turns green only when you mark it read at the end of the chapter. Opening it, or listening to part of it, does not count.</p>`;
 }
+function cNextCTA(c){
+  const nv=cNext(c);
+  return nv>=0?`<button class="next-cta" data-act="cverse" data-c="${c.id}" data-v="${nv}"><div><span class="k">Next open verse in ${esc(c.name)}</span><b>Read Genesis 1:${nv+1}</b></div><span class="go">${sz(I.mic,18)}</span></button>`
+    :`<div class="next-cta calm"><div><span class="k">Genesis 1</span><b>Every verse here has a voice</b></div></div>`;
+}
 function vChapter(){
-  const voices = new Set(S.verses.filter(Boolean).map(x=>x.who)).size, L=langOf(S.lang), done=isRead('Genesis',1);
+  const c=CS()?circ(CS()):null, VV=c?c.verses:S.verses, L=langOf(c?c.lang:S.lang), done=isRead('Genesis',1);
   return `<div class="photo ch-hero">${scene('dawn',3)}
-    <div class="between" style="position:absolute;top:12px;left:12px;right:12px"><button class="circle-btn" data-act="chapters" aria-label="Back to Genesis chapters">${I.back}</button><span class="pill">${esc(S.lang)} · ${esc(L.tr)}</span></div>
+    <div class="between" style="position:absolute;top:12px;left:12px;right:12px"><button class="circle-btn" data-act="chapters" aria-label="Back to Genesis chapters">${I.back}</button><span class="pill">${c?esc(c.name)+' · ':''}${esc(L.n)} · ${esc(L.tr)}</span></div>
     <span style="font-size:13px;opacity:.85">Genesis · Chapter 1${done?' · Read':''}</span><h1>In the beginning</h1></div>
   <div class="between"><button class="btn btn-dark" data-act="playch">${I.play} Play chapter${owns(S.book)?'':'<span class="pw-tag">7 free</span>'}</button>
     <div class="fontc" role="group" aria-label="Text size">${[['Small',13],['Medium',16],['Large',20]].map(([l,px],k)=>`<button class="${S.font===k?'on':''}" data-font="${k}" aria-label="${l} text" style="font-size:${px}px">A</button>`).join('')}</div></div>
-  ${nextCTA()}
+  ${c?cNextCTA(c):nextCTA()}
   <div class="vleg" aria-hidden="true"><span><i class="r"></i>Has a voice</span><span><i></i>Open, waiting for a voice</span></div>
   <section class="stack" style="gap:8px;margin:-12px 0 0;--vf:${[16,19,24][S.font]}px">
-    ${GEN1.map((t,i)=>{const v=S.verses[i];const p=v?person(v.who):null;
-      return `<div class="verse ${v?'voiced':''}" role="button" tabindex="0" data-act="verse" data-v="${i}" data-key="g1-${i}"><span class="vn">${i+1}</span><div><div class="vt">${esc(t)}</div>
-        ${v?`<div class="vtag ${v.who===-1?'mine':''}"><span class="dot"></span>${esc(p.name)} · ${esc(p.place)}</div>`
-           :`<div class="vtag need"><span class="dot"></span>${i===nextOpen()&&S.myGen===null?'Next in line. Tap to read it.':'Open, waiting for a voice'}</div>`}</div>${vIcon(v,'g1',i)}</div>`;}).join('')}
+    ${GEN1.map((t,i)=>{const v=VV[i];const p=v?person(v.who):null;
+      return `<div class="verse ${v?'voiced':''}" role="button" tabindex="0" ${c?`data-act="cverse" data-c="${c.id}"`:'data-act="verse"'} data-v="${i}" data-key="${c?`c-${c.id}`:'g1'}-${i}"><span class="vn">${i+1}</span><div><div class="vt">${esc(t)}</div>
+        ${v?`<div class="vtag ${v.who===-1?'mine':''}"><span class="dot"></span>${esc(p.name)}${c?'':` · ${esc(p.place)}`}</div>`
+           :`<div class="vtag need"><span class="dot"></span>${c?'Open. Anyone in the circle can read it.':i===nextOpen()&&S.myGen===null?'Next in line. Tap to read it.':'Open, waiting for a voice'}</div>`}</div>${vIcon(v,c?c.id:'g1',i)}</div>`;}).join('')}
   </section>
   ${done?`<div class="next-cta calm"><span class="read-ok">${sz(I.check,20)}</span><div><span class="k">Genesis 1</span><b>You read this chapter</b></div><button class="link" data-act="unread" style="margin-left:auto">Undo</button></div>`
     :`<button class="btn btn-white btn-block" data-act="markread">${sz(I.check,18)} Mark Genesis 1 as read</button>`}
   <p class="proto">Genesis 1:1–14, NIV. © Biblica, shown for an internal prototype only.${S.lang!=='English'?` The ${esc(L.tr)} text is not in this prototype yet.`:''}</p>`;
 }
 function praySeg(){
-  return `<div class="seg"><button class="${S.prayTab==='wall'?'on':''}" data-pt="wall">Wall</button><button class="${S.prayTab==='mine'?'on':''}" data-pt="mine">For me ${mineNew()?`<span class="badge">${mineNew()}</span>`:''}</button><button class="${S.prayTab==='history'?'on':''}" data-pt="history">History</button></div>`;
+  const nn=mineNew(CS());
+  return `<div class="seg"><button class="${S.prayTab==='wall'?'on':''}" data-pt="wall">Wall</button><button class="${S.prayTab==='mine'?'on':''}" data-pt="mine">For me ${nn?`<span class="badge">${nn}</span>`:''}</button><button class="${S.prayTab==='history'?'on':''}" data-pt="history">History</button></div>`;
 }
 function reqBody(r, big, primary){
-  if(r.type==='text') return `<div class="req-text ${big?'big':''}"><span class="tag">${sz(I.edit,12)} Written request</span>${esc(r.said)}</div>`;
+  if(r.type==='text') return `<div class="req-text ${big?'big':''}"><span class="tag">${sz(I.edit,12)} Prayer request</span>${esc(r.said)}</div>`;
   return `<div class="voice ${big||primary?'':'sm'}" data-key="req-${r.id}"><button class="icon-btn play" data-act="playreq" data-r="${r.id}" aria-label="Play their request">${I.play}</button>
-      <div style="flex:none;width:92px"><div class="nm">Their request</div><div class="sub">Voice · 0:${String(12+r.title.length%15).padStart(2,'0')}</div></div>${waveMini(r.title.length,big?20:14)}</div>`;
+      <div style="flex:none;width:106px"><div class="nm">Prayer request</div><div class="sub">Voice · 0:${String(12+r.title.length%15).padStart(2,'0')}</div></div>${waveMini(r.title.length,big?20:14)}</div>`;
 }
 const STAR = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>';
 const nFilters = () => ['cat','country','lang'].filter(k=>S.wf[k]!=='All').length;
 function wallItems(){
   const f=S.wf, q=f.q.trim().toLowerCase();
-  let list=S.requests.filter(r=>
+  const sc=CS();
+  let list=S.requests.filter(r=> inScope(r,sc) &&
     (!q || (r.title+' '+r.said+' '+r.place+' '+(r.cat||'')).toLowerCase().includes(q)) &&
     (!f.notToday || !S.prayed[r.id]) && (!f.favOnly || S.favs[r.id]) &&
     (f.cat==='All' || r.cat===f.cat) && (f.country==='All' || r.country===f.country) && (f.lang==='All' || r.lang===f.lang));
@@ -960,13 +1012,15 @@ function wallList(){
   const list=wallItems();
   return list.length ? list.map(wallCard).join('') : `<div class="panel" style="text-align:center;gap:6px"><b>No requests match</b><span class="muted small">Try another search or clear the filters.</span><button class="btn btn-white btn-sm" data-act="wclear" style="align-self:center">Clear filters</button></div>`;
 }
+const askFab = sc => `<button class="btn btn-dark fab" data-act="newreq">${I.plus} Ask for prayer${sc?'':` <span class="fab-n tnum">${S.askedToday}/${MAXDAY}</span>`}</button>`;
 function vPray(){
+  const sc=CS(), head=(k,h)=> sc ? '' : `${topBar('Prayers')}<div class="title-block"><span class="kicker">${k}</span><h1>${h}</h1></div>`;
   if(S.prayTab==='mine' && S.mineOpen && myReq(S.mineOpen)) return vMineOne(myReq(S.mineOpen));
-  if(S.prayTab==='mine') return `${topBar('Prayers')}<div class="title-block"><span class="kicker">${S.myReqs.length} of ${MAXOPEN} requests</span><h1>Your prayer requests</h1></div>${praySeg()}${vMine()}`;
-  if(S.prayTab==='history') return `${topBar('Prayers')}<div class="title-block"><span class="kicker">Answered and cancelled</span><h1>Prayer history</h1></div>${praySeg()}${vHistory()}`;
-  const f=S.wf, open=S.requests.filter(r=>r.count<CAP).length, nf=nFilters();
+  if(S.prayTab==='mine') return `${head(`${mainMine().length} of ${MAXOPEN} open · ${S.askedToday} of ${MAXDAY} asked today`,'Your prayer requests')}${praySeg()}${vMine()}`;
+  if(S.prayTab==='history') return `${head('Answered and cancelled','Prayer history')}${praySeg()}${vHistory()}`;
+  const f=S.wf, open=S.requests.filter(r=>inScope(r,sc) && r.count<CAP).length, nf=nFilters();
   const qc=(k,v,l)=>`<button class="chip sm ${f[k]===v?'on':''}" data-wf="${k}" data-v="${v}">${l}</button>`;
-  return `${topBar('Prayers')}<div class="title-block"><span class="kicker">${open} open requests</span><h1>Someone needs your voice</h1></div>${praySeg()}
+  return `${head(`${open} open requests`,'Someone needs your voice')}${praySeg()}
   <div class="stack" style="gap:10px">
     <div class="searchbar"><input class="field" id="wsearch" type="search" placeholder="Search requests" value="${esc(f.q)}" aria-label="Search prayer requests"><button class="fbtn ${nf?'on':''}" data-act="wfilters">${sz(I.levels,15)} Filters${nf?` ${nf}`:''}</button></div>
     <div class="chips">${qc('sort','new','Newest')}${qc('sort','ending','Ending soon')}
@@ -974,17 +1028,18 @@ function vPray(){
   </div>
   <section class="stack" id="wall-list">${wallList()}</section>
   <p class="keep-note">You can pray for each request once a day. When the owner continues it the next day, it starts a new Day with room for another ${CAP} prayers.</p>
-  <button class="btn btn-dark fab" data-act="newreq">${I.plus} Ask for prayer</button>`;
+  ${askFab(sc)}`;
 }
 function decidePanel(m){
   return `<div class="dec-panel"><span><b>Day ${m.day} has ended.</b> The voices were deleted. What next?</span>
     <div class="row3"><button class="btn btn-dark" data-act="mcontinue" data-m="${m.id}">${I.again} Day ${m.day+1}</button><button class="btn btn-white" data-act="manswered" data-m="${m.id}">Answered</button><button class="btn btn-white" data-act="mcancel" data-m="${m.id}">Cancel</button></div></div>`;
 }
 function vMine(){
-  const list=[...S.myReqs].sort((a,b)=>(b.status==='ended')-(a.status==='ended') || (b.newCount>0)-(a.newCount>0) || b.hoursLeft-a.hoursLeft);
-  const nn=mineNew(), full=S.myReqs.length>=MAXOPEN;
+  const sc=CS(), list=S.myReqs.filter(m=>inScope(m,sc)).sort((a,b)=>(b.status==='ended')-(a.status==='ended') || (b.newCount>0)-(a.newCount>0) || b.hoursLeft-a.hoursLeft);
+  const nn=mineNew(sc), full=!sc && mainMine().length>=MAXOPEN;
   return `${nn?`<button class="next-cta" data-act="playnew"><div><span class="k">Across your requests</span><b>Play ${nn} new prayer${nn>1?'s':''}</b></div><span class="go">${I.play}</span></button>`:''}
   <section class="stack" style="gap:10px">
+  ${list.length?'':`<div class="panel" style="text-align:center;gap:4px"><b>No requests yet</b><span class="muted small">${sc?'Ask your circle to pray with you.':'Tap Ask for prayer to post one.'}</span></div>`}
   ${list.map(m=>`<article class="mreq">
     <button class="mreq-main" data-mine="${m.id}" aria-label="Open ${esc(m.title)}">
       <div class="between" style="align-items:flex-start"><div class="stack" style="gap:4px;min-width:0"><div class="row" style="gap:6px"><span class="dayp">Day ${m.day}</span><span class="muted small">since ${esc(m.since)}</span></div><h3>${esc(m.title)}</h3>
@@ -996,8 +1051,8 @@ function vMine(){
       <button class="link" data-mine="${m.id}">Open ${I.chev}</button></div>`}
   </article>`).join('')}
   </section>
-  <p class="keep-note">Each request is live for 24 hours with up to ${CAP} voice prayers. Then the voices are deleted and you choose: <b>continue</b> to the next day, mark <b>God answered</b>, or <b>cancel</b>. Up to ${MAXOPEN} requests at a time${full?' (you are at the limit)':''}.</p>
-  <button class="btn btn-dark fab" data-act="newreq">${I.plus} Ask for prayer</button>`;
+  <p class="keep-note">Each request is live for 24 hours with up to ${CAP} voice prayers. Then the voices are deleted and you choose: <b>continue</b> to the next day, mark <b>God answered</b>, or <b>cancel</b>. ${sc?'Circle requests have no daily limit.':`Up to ${MAXOPEN} requests at a time${full?' (you are at the limit)':''}, and up to ${MAXDAY} new ones a day.`}</p>
+  ${askFab(sc)}`;
 }
 function vMineOne(m){
   const ppl=m.ppl.slice(0,Math.min(m.count,8));
@@ -1006,7 +1061,7 @@ function vMineOne(m){
     <div class="between"><span class="pill">${m.anon?'Posted anonymously':'Posted with your name'}</span><span class="pill light">${m.status==='ended'?'Ended':`${m.hoursLeft}h left`}</span></div>
     <div><h2 style="color:#fff">${esc(m.title)}</h2><div class="row" style="margin-top:6px;align-items:baseline"><span class="big-num tnum">${m.count}</span><span style="opacity:.85">prayed today · ${m.total.toLocaleString()} over ${m.day} day${m.day>1?'s':''}</span></div></div>
   </section>
-  ${m.type==='text'?`<div class="req-text big"><span class="tag">${sz(I.edit,12)} Your written request</span>${esc(m.said)}</div>`:''}
+  ${m.type==='text'?`<div class="req-text big"><span class="tag">${sz(I.edit,12)} Your prayer request</span>${esc(m.said)}</div>`:''}
   ${m.status==='ended'?decidePanel(m):`<div class="row"><button class="btn btn-dark" style="flex:1" data-act="playall" data-m="${m.id}" ${m.count?'':'disabled'}>${I.play} Play all</button>
     <button class="btn btn-white" style="flex:1" data-act="manswered" data-m="${m.id}">God answered</button></div>
   <p class="keep-note">Today’s voices are kept for ${m.hoursLeft} more hours. Then you can continue to Day ${m.day+1}, mark it answered, or cancel. <button class="link" data-act="mcancel" data-m="${m.id}" style="display:inline">Cancel request</button></p>`}
@@ -1019,14 +1074,16 @@ function vMineOne(m){
   </section>`}`;
 }
 function vHistory(){
+  const list=S.history.filter(h=>inScope(h,CS()));
   return `<p class="keep-note">Voice prayers are deleted after each 24-hour day. History keeps the text, how many days it ran, and the names of everyone who prayed, so you can thank them.</p>
   <section class="stack" style="gap:10px">
-  ${S.history.map(h=>{const ans=h.status==='answered';
+  ${list.length?'':'<div class="panel" style="text-align:center"><b>Nothing here yet</b><span class="muted small">Answered and cancelled requests show up here.</span></div>'}
+  ${list.map(h=>{const ans=h.status==='answered';
     return `<article class="hist">
       <div class="between" style="align-items:flex-start"><h3>${esc(h.title)}</h3><span class="status ${h.status}">${ans?'God answered':'Cancelled'}</span></div>
       <div class="row"><div class="faces">${h.ppl.map(face).join('')}</div><span class="muted small tnum"><b style="color:var(--ink)">${h.people.toLocaleString()}</b> people · ${h.shares.toLocaleString()} prayers</span></div>
       <div class="meta"><span>${h.days} day${h.days>1?'s':''}</span><span>${esc(h.since)} – ${esc(h.last)}</span>${h.reason?`<span>${esc(h.reason)}</span>`:''}</div>
-      ${ans?`<div class="acts"><button class="btn ${h.gifted?'btn-white':'btn-dark'} btn-sm" data-act="gift" data-h="${h.id}" ${h.gifted?'disabled':''}>${sz(I.gift,15)} ${h.gifted?'Gift sent':'Love gift'}</button></div>`:''}
+      ${ans?`<div class="acts"><button class="btn ${h.thanked?'btn-white':'btn-dark'} btn-sm" data-act="gift" data-h="${h.id}" ${h.thanked?'disabled':''}>${sz(I.gift,15)} ${h.thanked?(h.gifted?'Thanked · gift sent':'Thanked'):'Say thank you'}</button></div>`:''}
     </article>`;}).join('')}
   </section>`;
 }
@@ -1076,20 +1133,16 @@ function seedCircles(){
     {id:'c1', name:'Davao Victory Church', vis:'Public', lang:'English', place:'Davao', country:'Philippines', sc:'dawn', code:'DVC7K2', role:'Member', admin:5,
       mem:[5,0,3,7,2,6,1,4], voiced:11240, finished:3, weekPrayers:46,
       verses: mk([0,1,2,3,4,5,6,7,8,9,10], [0,3,7,2,6]),
-      reqs:[
-        {id:'cr1', type:'voice', title:'Strength for Pastor Ben this Sunday', who:5, said:'Please pray for me as I preach this Sunday. I have lost my voice a little this week.', count:14, ppl:[0,3,7,2], prayedMe:false},
-        {id:'cr2', type:'text', title:'Our youth camp in January', who:0, said:'We are taking 40 young people to camp in January. Pray for safe travel and open hearts.', count:9, ppl:[6,1,4], prayedMe:false},
-      ], newCount:2,
+      newCount:2,
       feed:[[0,'read Genesis 1:11','2h'],[5,'asked for prayer: “Strength for Pastor Ben this Sunday”','5h'],[3,'prayed for Maria’s request','6h'],[7,'read Psalm 91:1','1d'],[null,'Our Bible was finished for the 3rd time','3w']]},
     {id:'c2', name:'Santos Family', vis:'Private', lang:'Tagalog', place:'Davao & Dubai', country:'Philippines', sc:'meadow', code:'SNTS4F', role:'Admin', admin:-1,
       mem:[0,2,6], voiced:920, finished:0, weekPrayers:12,
       verses: mk([0,1,2,4], [0,2,6]),
-      reqs:[{id:'cr3', type:'voice', title:'Tita Grace’s visa interview', who:6, said:'My visa interview in Dubai is on Thursday. Pray it goes smoothly so I can come home for Christmas.', count:5, ppl:[0,2], prayedMe:false}],
       newCount:0, feed:[[6,'asked for prayer: “Tita Grace’s visa interview”','1d'],[2,'read Genesis 1:5','2d']]},
     {id:'c3', name:'Tuesday Bible Study', vis:'Private', lang:'English', place:'Davao', country:'Philippines', sc:'olive', code:'TBS9QX', role:'Member', admin:3,
       mem:[3,4,7,1], voiced:2140, finished:1, weekPrayers:7,
       verses: mk([0,1,2,3,5,6], [3,4,7,1]),
-      reqs:[], newCount:0, feed:[[4,'read Genesis 1:7','3h'],[null,'Our Bible was finished for the 1st time','2mo']]},
+      newCount:0, feed:[[4,'read Genesis 1:7','3h'],[null,'Our Bible was finished for the 1st time','2mo']]},
   ];
 }
 function seedPublic(){ return [
@@ -1135,6 +1188,8 @@ function vFind(){
 }
 function vCircle(c){
   const seg = `<div class="seg">${[['updates','Updates'],['bible','Bible'],['pray','Prayers'],['members','Members']].map(([k,l])=>`<button class="${S.circleTab===k?'on':''}" data-ctab="${k}">${l}${k==='pray'&&c.newCount&&S.circleTab!=='pray'?` <span class="badge">${c.newCount}</span>`:''}</button>`).join('')}</div>`;
+  const sub = (S.circleTab==='bible' && S.cbView!=='books') || (S.circleTab==='pray' && S.mineOpen);
+  if(sub) return `<div class="c-crumb"><span class="vis ${c.vis==='Public'?'pub':''}">${c.vis}</span><b>${esc(c.name)}</b><span class="muted small">Members only</span></div>${seg}${S.circleTab==='bible'?vBible():vPray()}`;
   const hero = `<div class="photo c-hero">${scene(c.sc,8)}
     <div class="between" style="position:absolute;top:12px;left:12px;right:12px"><button class="circle-btn" data-act="cback" aria-label="Back to circles">${I.back}</button><span class="pill">${c.vis}</span></div>
     <h1>${esc(c.name)}</h1><span class="sub">${esc(c.lang)} · ${esc(c.place)}, ${esc(c.country)}${c.role==='Admin'?' · you are admin':''}</span></div>
@@ -1146,40 +1201,9 @@ function vCircle(c){
       <div class="feed">${c.feed.map(([w,t,ago])=>`<div class="it">${w===null?`<span class="face" style="background:var(--good)">${sz(I.check,14)}</span>`:`<span class="face" style="background:${person(w).c}">${esc(w===-1?'JD':initials(person(w).name))}</span>`}<div>${w===null?'':`<b>${esc(person(w).name)}</b> `}${esc(t)}<small>${ago} ago</small></div></div>`).join('')}</div></section>
     ${c.role==='Admin'?`<button class="btn btn-white btn-block" data-act="cpost" data-c="${c.id}">${I.plus} Post an update to the circle</button>`:''}`;
   } else if(S.circleTab==='bible'){
-    const nv=cNext(c), pct=cPct(c);
-    body = `<section class="panel">
-      <div class="between"><span class="muted small">Our Bible · ${esc(c.lang)} · Round ${c.finished+1}</span><span class="cap">Finished ${c.finished}×</span></div>
-      <div class="row" style="align-items:baseline"><span class="big-num tnum">${c.voiced.toLocaleString()}</span><span class="muted">of 31,102 verses</span></div>
-      <div class="bar"><i style="width:${pct}%"></i></div>
-      <div class="free-note">${sz(I.check,16)}<span><b>No limits here.</b> Read as many verses as you like, in any book. When every verse is read, the circle starts the next round.</span></div>
-    </section>
-    ${nv>=0?`<button class="next-cta" data-act="cverse" data-c="${c.id}" data-v="${nv}"><div><span class="k">Next open verse in ${esc(c.name)}</span><b>Read Genesis 1:${nv+1}</b></div><span class="go">${sz(I.mic,18)}</span></button>`
-      :`<div class="next-cta calm"><div><span class="k">Genesis 1</span><b>Every verse here has a voice</b></div></div>`}
-    <section class="stack" style="gap:8px;--vf:17px">
-      ${GEN1.slice(0,8).map((t,i)=>{const v=c.verses[i]; const p=v?person(v.who):null;
-        return `<div class="verse ${v?'voiced':''}" role="button" tabindex="0" data-act="cverse" data-c="${c.id}" data-v="${i}" data-key="c-${c.id}-${i}"><span class="vn">${i+1}</span><div><div class="vt">${esc(t)}</div>
-        ${v?`<div class="vtag ${v.who===-1?'mine':''}"><span class="dot"></span>${esc(p.name)}</div>`:'<div class="vtag need"><span class="dot"></span>Open. Anyone in the circle can read it.</div>'}</div>${vIcon(v,c.id,i)}</div>`;}).join('')}
-      <p class="muted small" style="padding:2px 4px">Showing Genesis 1:1–8.</p>
-    </section>
-    <section class="panel"><div class="between"><h2>Download per book</h2><span class="muted small">10 pts per book</span></div>
-      <p class="muted small">Members stream for free. Downloading a book of the circle’s Bible for offline listening costs points.</p>
-      <button class="btn btn-white" data-act="cdl" data-c="${c.id}" ${c.dl?'disabled':''}>${I.dl} ${c.dl?'Genesis saved':'Download Genesis · 10 pts'}</button></section>`;
+    body = vBible();
   } else if(S.circleTab==='pray'){
-    body = `<div class="free-note">${sz(I.check,16)}<span><b>Only members see these.</b> No limit on prayers or requests inside a circle.</span></div>
-    <section class="stack">
-    ${c.reqs.length?c.reqs.map(r=>{const p=person(r.who), n=r.count+(r.prayedMe?1:0);
-      return `<article class="req">
-        <div class="stack" style="gap:4px"><h3>${esc(r.title)}</h3><span class="who">${esc(p.name)}</span></div>
-        ${r.type==='text'?`<div class="req-text"><span class="tag">${sz(I.edit,12)} Written request</span>${esc(r.said)}</div>`
-          :`<div class="voice sm" data-key="creq-${r.id}"><button class="icon-btn play" data-act="cplayreq" data-c="${c.id}" data-r="${r.id}" aria-label="Play request">${I.play}</button><div style="flex:none;width:92px"><div class="nm">Their request</div><div class="sub">Voice · 0:18</div></div>${waveMini(r.title.length,14)}</div>`}
-        <div class="between"><span class="small" style="font-weight:600">Who prayed</span><span class="cap tnum">${n} prayed</span></div>
-        <div class="stack" style="gap:6px">${r.ppl.slice(0,3).map((q,k)=>`<div class="voice sm" data-key="crp-${r.id}-${k}"><button class="icon-btn play" data-act="cplayrp" data-c="${c.id}" data-r="${r.id}" data-k="${k}" aria-label="Play prayer from ${esc(PEOPLE[q].name)}">${I.play}</button>
-          <div style="flex:none;width:104px"><div class="nm">${esc(PEOPLE[q].name)}</div><div class="sub">0:${String(15+k*2).padStart(2,'0')}</div></div>${waveMini(k+r.title.length,12)}</div>`).join('')}</div>
-        <div class="between">${n>3?`<span class="muted small">+ ${n-Math.min(3,r.ppl.length)} more</span>`:'<span></span>'}
-          ${r.prayedMe?'<span class="top-pill ok">You prayed</span>':`<button class="btn btn-dark btn-sm" data-act="cpray" data-c="${c.id}" data-r="${r.id}">${sz(I.mic,15)} Pray</button>`}</div>
-      </article>`;}).join(''):'<div class="panel" style="text-align:center;gap:4px"><b>No requests yet</b><span class="muted small">Be the first to ask your circle for prayer.</span></div>'}
-    </section>
-    <button class="btn btn-dark btn-block" data-act="cask" data-c="${c.id}">${I.plus} Ask ${esc(c.name)} for prayer</button>`;
+    body = `<div class="free-note">${sz(I.check,16)}<span><b>Only members of ${esc(c.name)} see these.</b> Same wall, For me and History as the Prayers tab. Circle requests have no daily limit.</span></div>${vPray()}`;
   } else {
     const isAdm=c.role==='Admin';
     const list = [...(isAdm?[-1]:[]), ...c.mem, ...(!isAdm?[-1]:[])];
@@ -1238,32 +1262,6 @@ function openCVerse(cid,i){
       render(); });
   });
 }
-function openCPray(cid,rid){
-  const c=circ(cid), r=c.reqs.find(x=>x.id===rid), p=person(r.who);
-  openSheet(`<div class="sheet-head"><div class="stack" style="gap:4px"><span class="kicker">${esc(c.name)} · ${esc(p.name)}</span><h2 style="font-size:24px">${esc(r.title)}</h2></div>${closeBtn}</div>
-    ${r.type==='text'?`<div class="req-text big"><span class="tag">${sz(I.edit,12)} Written request</span>${esc(r.said)}</div>`:`<div class="voice"><button class="icon-btn play" data-act="cplayreq" data-c="${c.id}" data-r="${r.id}" aria-label="Play request">${I.play}</button><div style="flex:1"><div class="nm">Their request</div><div class="sub">Voice · 0:18</div></div></div>`}
-    <div class="stack"><h2>Pray for ${esc(p.name.split(' ')[0])}</h2>${recorderHTML(60,'Speak your prayer')}<button class="btn btn-dark btn-block" id="send" disabled>Send my prayer</button></div>
-    <p class="muted small">In a circle there is no 20-second limit for others to keep to, and no cap on prayers.</p>`, sheet=>{
-    const send=sheet.querySelector('#send');
-    mountRecorder(sheet,60,'Speak your prayer',s=>{send.disabled=s===null;}, 'Lord, be with my brother and sister today. Amen.');
-    send.addEventListener('click',e=>{ e.stopPropagation(); r.prayedMe=true; rec.cancel();
-      sheet.innerHTML=`<div class="grab"></div>`+successHTML('Prayer sent',`${p.name} will hear your voice. Only ${c.name} members can see this request.`); render(); });
-  });
-}
-function openCAsk(cid){
-  const c=circ(cid);
-  openSheet(`<div class="sheet-head"><div><span class="kicker">${esc(c.name)}</span><h2 style="font-size:24px;margin-top:4px">Ask your circle to pray</h2></div>${closeBtn}</div>
-    <input class="field" id="rtitle" maxlength="60" placeholder="Short title">
-    <textarea class="field" id="rtext" rows="4" maxlength="400" placeholder="Write your request, or leave it short and record it instead."></textarea>
-    <div class="free-note">${sz(I.check,16)}<span><b>Members only, no limits.</b> It doesn’t count toward your 3 public requests.</span></div>
-    <button class="btn btn-dark btn-block" id="post" disabled>Post to ${esc(c.name)}</button>`, sheet=>{
-    const post=sheet.querySelector('#post'), ti=sheet.querySelector('#rtitle'), tx=sheet.querySelector('#rtext');
-    ti.addEventListener('input',()=>post.disabled=!ti.value.trim());
-    post.addEventListener('click',e=>{ e.stopPropagation();
-      c.reqs.unshift({id:'cr'+Date.now(), type:'text', title:ti.value.trim(), who:-1, said:tx.value.trim()||ti.value.trim(), count:0, ppl:[], prayedMe:true});
-      S.circleTab='pray'; sheet.innerHTML=`<div class="grab"></div>`+successHTML('Posted',`Everyone in ${c.name} can now pray for you.`); render(); });
-  });
-}
 function openCreate(){
   openSheet(createHTML(), sheet=>{
     const nm=sheet.querySelector('#cname'), go=sheet.querySelector('#cmake'), pl=sheet.querySelector('#cplace'); let lang='English', vis='Public';
@@ -1274,7 +1272,7 @@ function openCreate(){
     go.addEventListener('click',e=>{ e.stopPropagation();
       const code=(nm.value.replace(/[^a-z]/gi,'').toUpperCase()+'XQZK').slice(0,3)+String(100+Math.floor(Math.random()*900));
       const [city,country]=(pl.value||'Davao, Philippines').split(',').map(x=>x.trim());
-      const c={id:'c'+Date.now(), name:nm.value.trim(), vis, lang, place:city||'Davao', country:country||'Philippines', sc:'lake', code, role:'Admin', admin:-1, mem:[], voiced:0, finished:0, weekPrayers:0, verses:GEN1.map(()=>null), reqs:[], newCount:0, feed:[[-1,'created the circle','now']]};
+      const c={id:'c'+Date.now(), name:nm.value.trim(), vis, lang, place:city||'Davao', country:country||'Philippines', sc:'lake', code, role:'Admin', admin:-1, mem:[], voiced:0, finished:0, weekPrayers:0, verses:GEN1.map(()=>null), newCount:0, feed:[[-1,'created the circle','now']]};
       S.circles.unshift(c); S.circleOpen=c.id; S.circleTab='updates'; S.circleView='list'; render();
       openSheet(inviteHTML(c)); });
   });
@@ -1282,8 +1280,9 @@ function openCreate(){
 function joinPublic(pid){
   const p=S.pubCircles.find(x=>x.id===pid);
   const c={id:'c'+Date.now(), pubId:p.id, name:p.name, vis:'Public', lang:p.lang, place:p.place, country:p.country, sc:p.sc, code:p.name.replace(/[^A-Z]/g,'').slice(0,3)+'101', role:'Member', admin:p.admin, mem:[p.admin,0,4,7], voiced:Math.round(31102*0.42), finished:p.finished, weekPrayers:120,
-    verses:GEN1.map((_,i)=> i%4===3?null:{who:[p.admin,0,4,7][i%4], secs:6+i%5}), reqs:[{id:'cr'+Date.now(), type:'voice', title:'Revival in our city', who:p.admin, said:'Pray with us for revival in our city this year.', count:31, ppl:[0,4,7], prayedMe:false}], newCount:1,
+    verses:GEN1.map((_,i)=> i%4===3?null:{who:[p.admin,0,4,7][i%4], secs:6+i%5}), newCount:1,
     feed:[[p.admin,'welcomed new members','1h'],[null,`Our Bible was finished for the ${ord(p.finished)} time`,'2w']]};
+  S.requests.unshift({id:'cr'+Date.now(), circle:c.id, title:'Revival in our city', who:person(p.admin).name, place:p.place, country:p.country, lang:p.lang, cat:'Faith', day:4, total:96, hoursLeft:19, count:31, said:'Pray with us for revival in our city this year.', prayers:[0,4,7], age:1});
   S.circles.unshift(c); return c;
 }
 function openJoin(){
@@ -1292,8 +1291,9 @@ function openJoin(){
     inp.addEventListener('input',()=>{ inp.value=inp.value.toUpperCase().replace(/[^A-Z0-9]/g,''); go.disabled=inp.value.length<6; });
     go.addEventListener('click',e=>{ e.stopPropagation();
       const c={id:'c'+Date.now(), name:'Friday Night Friends', vis:'Private', lang:'English', place:'Cebu', country:'Philippines', sc:'dusk', code:inp.value, role:'Member', admin:3, mem:[3,6,1,4,7], voiced:6830, finished:2, weekPrayers:22,
-        verses:GEN1.map((_,i)=> i%3===2?null:{who:[3,6,1,4,7][i%5], secs:6+i%5}), reqs:[{id:'cr'+Date.now(), type:'voice', title:'Finals week for our students', who:3, said:'Finals are next week. Pray our students study well and rest well.', count:11, ppl:[6,1,4], prayedMe:false}], newCount:1,
+        verses:GEN1.map((_,i)=> i%3===2?null:{who:[3,6,1,4,7][i%5], secs:6+i%5}), newCount:1,
         feed:[[3,'asked for prayer: “Finals week for our students”','4h'],[6,'read Genesis 1:4','1d']]};
+      S.requests.unshift({id:'cr'+Date.now(), circle:c.id, title:'Finals week for our students', who:'Joshua Reyes', place:'Cebu', country:'Philippines', lang:'English', cat:'Exams', day:1, total:11, hoursLeft:21, count:11, said:'Finals are next week. Pray our students study well and rest well.', prayers:[6,1,4], age:1});
       S.circles.unshift(c);
       sheet.innerHTML=`<div class="grab"></div>`+successHTML(`Welcome to ${c.name}`,`You joined the private circle with code ${c.code}. You can now read its Bible and pray with its members.`);
       S.circleOpen=c.id; S.circleTab='updates'; render(); });
@@ -1324,11 +1324,11 @@ function recorderHTML(max, label){
 const FREE_VERSES = 7, BOOK_PRICE = '$0.99';
 const owns = b => !!(S.owned && S.owned.includes(b||'Genesis'));
 async function playChapter(from){
-  const full = owns(S.book), lim = full ? GEN1.length : FREE_VERSES;
-  const items = GEN1.map((t,i)=>{const v=S.verses[i];
-    return (v && i>=from && i<lim)?{text:t, voice:Math.max(0,v.who), label:`Genesis 1:${i+1}`, sub:`Read by ${person(v.who).name} · ${person(v.who).place}${full?'':` · Free preview ${i+1}/${FREE_VERSES}`}`, key:`g1-${i}`}:null;}).filter(Boolean);
+  const full = owns(S.book), lim = full ? GEN1.length : FREE_VERSES, c=CS()?circ(CS()):null, VV=c?c.verses:S.verses;
+  const items = GEN1.map((t,i)=>{const v=VV[i];
+    return (v && i>=from && i<lim)?{text:t, voice:Math.max(0,v.who), label:`Genesis 1:${i+1}`, sub:`${c?esc(c.name)+' · ':'Read by '}${person(v.who).name}${c?'':` · ${person(v.who).place}`}${full?'':` · Free preview ${i+1}/${FREE_VERSES}`}`, key:c?`c-${c.id}-${i}`:`g1-${i}`}:null;}).filter(Boolean);
   const finished = await playQueue(items);
-  if(finished && !full && S.tab==='bible') openSheet(paywallHTML());
+  if(finished && !full && (S.tab==='bible'||S.tab==='circles')) openSheet(paywallHTML());
 }
 function paywallHTML(){
   const bk=S.book||'Genesis', n=CHAPS[bk]||50;
@@ -1389,7 +1389,12 @@ function requestHTML(id){
     `<div class="stack"><h2>Pray for them</h2>${recorderHTML(20,'Speak a short prayer')}<button class="btn btn-dark btn-block" id="send" disabled>Send my prayer</button>
       <p class="muted small" style="text-align:center">One prayer per request each day.</p></div>`}`;
 }
-const newReqHTML = () => `<div class="sheet-head"><div><span class="kicker">Ask for prayer</span><h2 style="font-size:24px;margin-top:4px">What can we pray for?</h2></div>${closeBtn}</div>
+const dayLimitHTML = () => `<div class="sheet-head"><div><span class="kicker">Ask for prayer · ${MAXDAY} of ${MAXDAY} today</span><h2 style="font-size:24px;margin-top:4px">You’ve asked ${MAXDAY} times today</h2></div>${closeBtn}</div>
+    <p class="muted">To keep the wall fair, everyone can post up to ${MAXDAY} prayer requests a day. New requests open again at midnight.</p>
+    <div class="daydots" aria-hidden="true">${Array.from({length:MAXDAY},()=>'<i></i>').join('')}</div>
+    <div class="free-note">${sz(I.circles,17)}<span><b>Circles have no daily limit.</b> You can still ask your church or group to pray from their circle.</span></div>
+    <button class="btn btn-dark btn-block" data-act="close">OK</button>`;
+const newReqHTML = () => { const c=CS()?circ(CS()):null; return `<div class="sheet-head"><div><span class="kicker">${c?`Ask ${esc(c.name)}`:`Ask for prayer · ${S.askedToday+1} of ${MAXDAY} today`}</span><h2 style="font-size:24px;margin-top:4px">What can we pray for?</h2></div>${closeBtn}</div>
     <input class="field" id="rtitle" maxlength="60" placeholder="Short title, e.g. Healing for my mother">
     <div class="stack" style="gap:8px"><b>Category</b><div class="chips" id="rcat">${CATS.map((c,i)=>`<button class="chip sm ${i===0?'on':''}" data-rcat="${c}">${c}</button>`).join('')}</div></div>
     <div class="stack" style="gap:8px"><b>How do you want to share it?</b>
@@ -1397,8 +1402,9 @@ const newReqHTML = () => `<div class="sheet-head"><div><span class="kicker">Ask 
     <div id="rvoice">${recorderHTML(60,'Tell us in your own voice')}</div>
     <div id="rtextw" hidden><textarea class="field" id="rtext" rows="5" maxlength="400" placeholder="Write what you would like people to pray for. Strangers will answer with their voice."></textarea><p class="muted small" style="text-align:right;margin-top:4px"><span id="rcount">0</span> / 400</p></div>
     <div class="toggle"><div><b>Post anonymously</b><div class="muted small">Only your city is shown</div></div><button class="sw on" id="anon" aria-label="Post anonymously" aria-pressed="true"></button></div>
+    ${c?`<div class="free-note">${sz(I.check,16)}<span><b>Only members of ${esc(c.name)} see it.</b> It doesn’t count toward your ${MAXDAY} a day.</span></div>`:''}
     <p class="muted small">Day 1 is live for 24 hours with up to ${CAP} voice prayers. Then you can continue to Day 2, mark it answered, or cancel.</p>
-    <button class="btn btn-dark btn-block" id="post" disabled>Post request</button>`;
+    <button class="btn btn-dark btn-block" id="post" disabled>${c?`Post to ${esc(c.name)}`:'Post request'}</button>`; };
 function filterHTML(){
   const f=S.wf, row=(k,label,opts)=>`<div class="stack" style="gap:8px"><b>${label}</b><div class="chips" style="flex-wrap:wrap">${['All',...opts].map(o=>`<button class="chip sm ${f[k]===o?'on':''}" data-ff="${k}" data-v="${o}">${o==='All'?'Any':o}</button>`).join('')}</div></div>`;
   return `<div class="sheet-head"><div><span class="kicker">Prayer wall</span><h2 style="font-size:24px;margin-top:4px">Filters</h2></div>${closeBtn}</div>
@@ -1413,19 +1419,36 @@ function cancelHTML(m, pick){
     <div class="row"><button class="btn btn-white" style="flex:1" data-act="close">Keep it</button><button class="btn btn-dark" style="flex:1" data-act="mcancelok" data-m="${m.id}" data-k="${pick??-1}">Cancel request</button></div>`;
 }
 function giftTarget(hid){ return S.history.find(h=>h.id===hid); }
+const GIFT_PICKS = [0,100,300,500,1000];
+const giftBtn = amt => amt>0 ? `${I.gift} Send thank-you + ${amt.toLocaleString()} points` : `${I.heart} Send thank-you`;
+function giftSum(t, amt){
+  if(!amt) return `<p class="muted small" style="text-align:center;margin:0">No points this time. Your thank-you still goes to all ${t.people.toLocaleString()} people.</p>`;
+  if(amt>S.points) return `<div class="full-note">${sz(I.coin,18)}<span><b>Not enough points.</b> You have ${S.points.toLocaleString()} points. Pick a smaller amount.</span></div>`;
+  const fee=amt*FEE, pool=amt-fee, per=pool/t.shares;
+  return `<div class="panel" style="gap:0;padding:6px 16px"><div class="sum-row"><span class="muted">You give</span><b class="tnum">${amt.toLocaleString()} points</b></div>
+      <div class="sum-row"><span class="muted">App offering (${Math.round(FEE*100)}%)</span><b class="tnum">${fmtPts(fee)}</b></div>
+      <div class="sum-row"><span class="muted">Shared by ${t.shares.toLocaleString()} days of prayer</span><b class="tnum">${fmtPts(pool)}</b></div>
+      <div class="sum-row"><span class="muted">For each day prayed</span><b class="tnum">${fmtPts(per)} pts</b></div></div>
+    <div class="stack" style="gap:6px;margin-top:12px"><b class="small">Who gets what</b>
+      <table class="gtab"><tbody>${t.top.map(([q,d])=>`<tr><td>${esc(PEOPLE[q].name)}</td><td class="muted">${d} day${d>1?'s':''}</td><td class="tnum">${fmtPts(per*d)} pts</td></tr>`).join('')}</tbody></table>
+      ${t.people>t.top.length?`<span class="muted small">+ ${(t.people-t.top.length).toLocaleString()} more people</span>`:''}</div>`;
+}
 function giftHTML(hid, amt){
-  const t=giftTarget(hid), fee=amt*FEE, pool=amt-fee, per=pool/t.shares;
-  return `<div id="gbody" class="stack" style="gap:16px"><div class="sheet-head"><div><span class="kicker">Love gift · ${esc(t.title)}</span><h2 style="font-size:24px;margin-top:4px">Thank the ${t.people.toLocaleString()} people who prayed</h2></div>${closeBtn}</div>
-    <div class="amounts">${[100,300,500,1000].map(a=>`<button class="${a===amt?'on':''}" data-amt="${a}" ${a>S.points?'disabled':''}>${a}</button>`).join('')}</div>
-    <div class="panel" style="gap:0;padding:6px 16px"><div class="sum-row"><span class="muted">You give</span><b class="tnum">${amt} points</b></div>
-      <div class="sum-row"><span class="muted">App fee (${Math.round(FEE*100)}%)</span><b class="tnum">${fmtPts(fee)}</b></div>
-      <div class="sum-row"><span class="muted">Shared by ${t.shares.toLocaleString()} prayers</span><b class="tnum">${fmtPts(pool)}</b></div>
-      <div class="sum-row"><span class="muted">Per day prayed</span><b class="tnum">${fmtPts(per)} pts</b></div></div>
-    <div class="stack" style="gap:6px"><b>More days, bigger share</b>
-      <table class="gtab"><tbody>${t.top.map(([p,d])=>`<tr><td>${esc(PEOPLE[p].name)}</td><td class="muted">${d} day${d>1?'s':''}</td><td class="tnum">${fmtPts(per*d)} pts</td></tr>`).join('')}</tbody></table>
-      ${t.people>t.top.length?`<span class="muted small">+ ${(t.people-t.top.length).toLocaleString()} more people</span>`:''}</div>
-    <p class="keep-note">Each day someone prayed counts as one share, so a person who prayed all ${t.days} days gets ${t.days}× the share of someone who prayed once. Fractions of a point are kept.</p>
-    <button class="btn btn-dark btn-block" id="give">${I.gift} Send ${amt} points</button></div>`;
+  const t=giftTarget(hid), c=t.circle?circ(t.circle):null, n=t.people.toLocaleString();
+  return `<div id="gbody" class="stack" style="gap:16px"><div class="sheet-head"><div><span class="kicker">God answered · ${esc(t.title)}</span><h2 style="font-size:24px;margin-top:4px">Thank the ${n} people who prayed</h2></div>${closeBtn}</div>
+    <div class="stack" style="gap:8px"><b>Your thank-you message</b>
+      <textarea class="field" id="gmsg" rows="3" maxlength="300" placeholder="God answered! Thank you all for praying with me."></textarea>
+      <span class="muted small">Sent right away to all ${n} people who prayed${c?` in ${esc(c.name)}`:''}, with or without a gift.</span></div>
+    <div class="gift-hd"><b>Add a love gift</b><span class="opt-tag">Optional</span></div>
+    <ol class="gsteps">
+      <li><i>1</i><span><b>You choose the points.</b> Tap an amount or type your own.</span></li>
+      <li><i>2</i><span><b>They are shared by days prayed.</b> Someone who prayed 10 days gets 10 shares, someone who prayed once gets 1. The app keeps ${Math.round(FEE*100)}% as an offering.</span></li>
+      <li><i>3</i><span><b>Everyone gets your note</b> and their share in their points.</span></li></ol>
+    <div class="pts-note">${sz(I.coin,18)}<span><b>What are points?</b> The app’s own coins: 100 points = $1. People use them inside the app, for example to download Bible books. You have <b class="tnum">${S.points.toLocaleString()}</b>.</span></div>
+    <div class="amounts five">${GIFT_PICKS.map(a=>`<button class="${a===amt?'on':''}" data-amt="${a}" ${a>S.points?'disabled':''}>${a?a.toLocaleString():'None'}</button>`).join('')}</div>
+    <label class="amt-in"><span>Or type an amount</span><input id="gamt" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 250" aria-label="Love gift amount in points"><span class="muted small">points</span></label>
+    <div id="gsum">${giftSum(t,amt)}</div>
+    <button class="btn btn-dark btn-block" id="give" ${amt>S.points?'disabled':''}>${giftBtn(amt)}</button></div>`;
 }
 
 /* ---------- render ---------- */
@@ -1548,9 +1571,11 @@ function openRequest(id){
   });
 }
 function openNewRequest(){
-  if(S.myReqs.length>=MAXOPEN){ openSheet(`<div class="sheet-head"><div><span class="kicker">Ask for prayer</span><h2 style="font-size:24px;margin-top:4px">You have ${MAXOPEN} requests</h2></div>${closeBtn}</div>
+  const sc=CS();
+  if(!sc && S.askedToday>=MAXDAY){ openSheet(dayLimitHTML()); return; }
+  if(!sc && mainMine().length>=MAXOPEN){ openSheet(`<div class="sheet-head"><div><span class="kicker">Ask for prayer</span><h2 style="font-size:24px;margin-top:4px">You have ${MAXOPEN} requests</h2></div>${closeBtn}</div>
     <p class="muted">To keep the wall fair, each person can have up to ${MAXOPEN} requests at once. Mark one answered or cancel it to post a new one.</p>
-    <div class="stack" style="gap:6px">${S.myReqs.map(m=>`<div class="between voice" style="padding:12px 14px"><b>${esc(m.title)}</b><span class="dayp">Day ${m.day}</span></div>`).join('')}</div>
+    <div class="stack" style="gap:6px">${mainMine().map(m=>`<div class="between voice" style="padding:12px 14px"><b>${esc(m.title)}</b><span class="dayp">Day ${m.day}</span></div>`).join('')}</div>
     <button class="btn btn-dark btn-block" data-act="close">OK</button>`); return; }
   openSheet(newReqHTML(), sheet=>{
     const post=sheet.querySelector('#post'), ti=sheet.querySelector('#rtitle'), an=sheet.querySelector('#anon'), tx=sheet.querySelector('#rtext'); let ok=false, mode='voice', cat=CATS[0];
@@ -1566,30 +1591,37 @@ function openNewRequest(){
     mountRecorder(sheet,60,'Tell us in your own voice',s=>{ok=s!==null; upd();});
     post.addEventListener('click',e=>{ e.stopPropagation(); rec.cancel();
       const id='n'+Date.now();
-      S.requests.unshift({id, type:mode, title:ti.value.trim(), who:an.classList.contains('on')?'Anonymous':'Joel', place:'Davao, Philippines', country:'Philippines', lang:'English', cat, day:1, total:0, hoursLeft:24, count:0, said:mode==='text'?tx.value.trim():ti.value.trim(), prayers:[], age:0});
-      S.myReqs.push({id:'m'+Date.now(), wall:id, type:mode, title:ti.value.trim(), anon:an.classList.contains('on'), said:tx.value.trim(), day:1, total:0, people:0, count:0, newCount:0, hoursLeft:24, status:'open', ppl:[], sc:'lake', since:'Today'});
+      const cx=sc?{circle:sc}:{};
+      S.requests.unshift({id, ...cx, type:mode, title:ti.value.trim(), who:an.classList.contains('on')?'Anonymous':'Joel', place:'Davao, Philippines', country:'Philippines', lang:'English', cat, day:1, total:0, hoursLeft:24, count:0, said:mode==='text'?tx.value.trim():ti.value.trim(), prayers:[], age:0});
+      S.myReqs.push({id:'m'+Date.now(), ...cx, wall:id, type:mode, title:ti.value.trim(), anon:an.classList.contains('on'), said:tx.value.trim(), day:1, total:0, people:0, count:0, newCount:0, hoursLeft:24, status:'open', ppl:[], sc:'lake', since:'Today'});
+      if(!sc) S.askedToday++;
       S.prayTab='wall';
-      sheet.innerHTML=`<div class="grab"></div>`+successHTML('Request posted','Day 1 is live for 24 hours with up to 100 voice prayers. You will hear each one under “For me”.');
+      sheet.innerHTML=`<div class="grab"></div>`+successHTML('Request posted', sc?`Everyone in ${circ(sc).name} can now pray for you. You will hear each prayer under “For me”.`:`Day 1 is live for 24 hours with up to 100 voice prayers. You have ${MAXDAY-S.askedToday} of ${MAXDAY} requests left today.`);
       render(); });
   });
 }
 function mineToHistory(m, status, reason){
   S.myReqs=S.myReqs.filter(x=>x!==m);
   const shares=Math.max(m.total, m.people, 1);
-  S.history.unshift({id:'h'+Date.now(), title:m.title, status, reason, days:m.day, people:Math.max(m.people,1), shares, top:(m.ppl.length?m.ppl:[0]).slice(0,4).map((p,i)=>[p, Math.max(1, m.day-i*Math.ceil(m.day/4))]), ppl:m.ppl.slice(0,4), since:m.since, last:'Today', gifted:false});
+  S.history.unshift({id:'h'+Date.now(), ...(m.circle?{circle:m.circle}:{}), title:m.title, status, reason, days:m.day, people:Math.max(m.people,1), shares, top:(m.ppl.length?m.ppl:[0]).slice(0,4).map((p,i)=>[p, Math.max(1, m.day-i*Math.ceil(m.day/4))]), ppl:m.ppl.slice(0,4), since:m.since, last:'Today', gifted:false});
   if(S.mineOpen===m.id) S.mineOpen=null;
   return S.history[0];
 }
-function openGift(hid){
-  let amt=300; const t=giftTarget(hid);
+function openGift(hid, start=0){
+  let amt=start; const t=giftTarget(hid);
   openSheet(giftHTML(hid,amt), sheet=>{
+    const inp=sheet.querySelector('#gamt'), give=sheet.querySelector('#give');
+    const refresh=()=>{ sheet.querySelectorAll('[data-amt]').forEach(b=>b.classList.toggle('on', !inp.value && +b.dataset.amt===amt));
+      sheet.querySelector('#gsum').innerHTML=giftSum(t,amt); give.innerHTML=giftBtn(amt); give.disabled=amt>S.points; };
+    inp.addEventListener('input',()=>{ amt=Math.max(0,Math.floor(+inp.value||0)); refresh(); });
     sheet.addEventListener('click',e=>{
-      const b=e.target.closest('[data-amt]'); if(b){ e.stopPropagation(); amt=+b.dataset.amt; sheet.querySelector('#gbody').outerHTML=giftHTML(hid,amt); return; }
-      if(e.target.closest('#give')){ e.stopPropagation();
-        const pool=amt*(1-FEE), per=pool/t.shares;
-        S.points-=amt; t.gifted=true;
-        S.activity.unshift({t:'Love gift sent', s:`${t.people.toLocaleString()} people · ${Math.round(FEE*100)}% app fee`, a:-amt});
-        sheet.innerHTML=`<div class="grab"></div>`+successHTML('Thank you sent',`${fmtPts(pool)} points were shared among ${t.people.toLocaleString()} people, ${fmtPts(per)} for each day they prayed for “${t.title}”. Each gets a note that it was answered.`);
+      const b=e.target.closest('[data-amt]'); if(b){ e.stopPropagation(); amt=+b.dataset.amt; inp.value=''; refresh(); return; }
+      if(e.target.closest('#give')){ e.stopPropagation(); if(amt>S.points) return;
+        const msg=sheet.querySelector('#gmsg').value.trim(), pool=amt*(1-FEE), per=pool/t.shares;
+        t.thanked=true; t.msg=msg;
+        if(amt>0){ S.points-=amt; t.gifted=true; S.activity.unshift({t:'Love gift sent', s:`${t.people.toLocaleString()} people · ${Math.round(FEE*100)}% app offering`, a:-amt}); }
+        sheet.innerHTML=`<div class="grab"></div>`+successHTML(amt?'Thank-you and gift sent':'Thank-you sent',
+          `All ${t.people.toLocaleString()} people who prayed for “${t.title}” got your message just now.`+(amt?` ${fmtPts(pool)} points were shared by days prayed, ${fmtPts(per)} for each day.`:''));
         render(); }
     });
   });
@@ -1597,8 +1629,8 @@ function openGift(hid){
 
 /* ---------- demo states: used by the buttons, the screen stills and the meeting cards ---------- */
 const OFF = {welcome:false};
-const PFRESH = () => ({myReqs:freshState().myReqs, history:freshState().history, requests:freshState().requests, wf:freshState().wf, mineOpen:null});
-const CFRESH = () => ({circles:seedCircles(), circleOpen:null, circleView:'list', cf:{q:'',lang:'All',country:'All'}});
+const PFRESH = () => ({myReqs:freshState().myReqs, history:freshState().history, requests:freshState().requests, wf:freshState().wf, mineOpen:null, askedToday:1});
+const CFRESH = () => ({circles:seedCircles(), circleOpen:null, circleView:'list', cbView:'books', cf:{q:'',lang:'All',country:'All'}});
 const DEMOS = {
   welcome:{t:'Welcome', d:'Sign up over a lake at dawn', set(){ Object.assign(S,freshState()); }},
   home:   {t:'Home', d:'Journey, level by books, language race', set(){ Object.assign(S,OFF,{tab:'today'}); }},
@@ -1619,12 +1651,15 @@ const DEMOS = {
   decide: {t:'Day ended', d:'Continue, God answered or cancel', set(){ Object.assign(S,OFF,{tab:'pray',prayTab:'mine'},PFRESH(),{mineOpen:'m2'}); }},
   cancel: {t:'Cancel a request', d:'Optional reason, moves to History', set(){ Object.assign(S,OFF,{tab:'pray',prayTab:'mine'},PFRESH(),{mineOpen:'m2'}); }, sheet:{html:()=>cancelHTML(myReq('m2'),0), open:()=>openSheet(cancelHTML(myReq('m2'),0))}},
   history:{t:'Prayer history', d:'Answered or cancelled, days and people', set(){ Object.assign(S,OFF,{tab:'pray',prayTab:'history'},PFRESH()); }},
-  gift:   {t:'Love gift', d:'More days, bigger share · 10% fee', set(){ Object.assign(S,OFF,{tab:'pray',prayTab:'history'},PFRESH()); }, sheet:{html:()=>giftHTML('h1',300), open:()=>openGift('h1')}},
+  gift:   {t:'Thank-you and love gift', d:'Message to all who prayed; optional points', set(){ Object.assign(S,OFF,{tab:'pray',prayTab:'history'},PFRESH()); }, sheet:{html:()=>giftHTML('h1',300), open:()=>openGift('h1',300)}},
+  daylimit:{t:'5 requests a day', d:'Counter on Ask; friendly block at 5', set(){ Object.assign(S,OFF,{tab:'pray',prayTab:'mine'},PFRESH(),{askedToday:MAXDAY}); S.myReqs=S.myReqs.slice(0,2); }, sheet:{html:dayLimitHTML, open:()=>openSheet(dayLimitHTML())}},
   circles:{t:'Circles', d:'Public or private; Bibles finished', set(){ Object.assign(S,OFF,{tab:'circles'},CFRESH()); }},
   cfind:  {t:'Find a circle', d:'Public list, language, country, race', set(){ Object.assign(S,OFF,{tab:'circles'},CFRESH(),{circleView:'find'}); }},
   cupdates:{t:'Circle dashboard', d:'Stats and latest updates', set(){ Object.assign(S,OFF,{tab:'circles'},CFRESH(),{circleOpen:'c1',circleTab:'updates'}); }},
-  cbible: {t:'A circle’s Bible', d:'Own Bible, no verse limits', set(){ Object.assign(S,OFF,{tab:'circles'},CFRESH(),{circleOpen:'c1',circleTab:'bible'}); }},
-  cpray:  {t:'Circle prayers', d:'Members-only requests, no caps', set(){ Object.assign(S,OFF,{tab:'circles'},CFRESH(),{circleOpen:'c1',circleTab:'pray'}); }},
+  cbible: {t:'A circle’s Bible', d:'Same books and chapters, members only', set(){ Object.assign(S,OFF,{tab:'circles'},CFRESH(),PFRESH(),{circleOpen:'c1',circleTab:'bible',cbView:'books'}); }},
+  cchapter:{t:'Circle Genesis 1', d:'Same verse cards and Play chapter', set(){ Object.assign(S,OFF,{tab:'circles'},CFRESH(),PFRESH(),{circleOpen:'c1',circleTab:'bible',cbView:'chapter',book:'Genesis'}); }},
+  cpray:  {t:'Circle prayers', d:'Same wall, For me, History · members only', set(){ Object.assign(S,OFF,{tab:'circles'},CFRESH(),PFRESH(),{circleOpen:'c1',circleTab:'pray',prayTab:'wall'}); }},
+  cmine:  {t:'Circle: for me', d:'Your requests inside the circle', set(){ Object.assign(S,OFF,{tab:'circles'},CFRESH(),PFRESH(),{circleOpen:'c1',circleTab:'pray',prayTab:'mine'}); }},
   cmembers:{t:'Members', d:'Admin can remove members', set(){ Object.assign(S,OFF,{tab:'circles'},CFRESH(),{circleOpen:'c2',circleTab:'members'}); }},
   cinvite:{t:'Invite', d:'Private: link and code', set(){ Object.assign(S,OFF,{tab:'circles'},CFRESH(),{circleOpen:'c2',circleTab:'members'}); }, sheet:{html:()=>inviteHTML(circ('c2')), open:()=>openSheet(inviteHTML(circ('c2')))}},
   ccreate:{t:'Create a circle', d:'Name, language, place, public or private', set(){ Object.assign(S,OFF,{tab:'circles'},CFRESH()); }, sheet:{html:createHTML, open:openCreate}},
@@ -1657,10 +1692,10 @@ $('#changes').innerHTML = [
   [I.circles,'Circles, public or private.','Any group makes a circle with a name, language and place. Public ones are listed and open; private ones need a link and code. Circles race by Bibles finished, not by size.'],
 ].map(([ic,b,t])=>`<li><span>${ic}</span><span><b>${b}</b> ${t}</span></li>`).join('');
 const TRY1=[['welcome','Start over'],['home','Home'],['region','Country and language'],['books','Bible books'],['chapters','Chapters'],['chapter','Genesis 1'],['paywall','Buy the book'],['record','Read the next verse'],['report','Report'],['admin','Admin queue']];
-const TRY2=[['wall','Prayer wall'],['filters','Filters'],['pray','Pray for someone'],['full','Full day'],['ask','Ask for prayer'],['mine','Your requests'],['decide','Day ended'],['cancel','Cancel'],['history','History'],['gift','Love gift'],['points','Points (hidden)']];
+const TRY2=[['wall','Prayer wall'],['filters','Filters'],['pray','Pray for someone'],['full','Full day'],['ask','Ask for prayer'],['mine','Your requests'],['decide','Day ended'],['cancel','Cancel'],['history','History'],['gift','Thank-you + love gift'],['daylimit','5 a day'],['points','Points (hidden)']];
 $('#try1').innerHTML = TRY1.map(([k,l])=>`<button class="try-b" data-demo="${k}">${l}</button>`).join('');
 $('#try2').innerHTML = TRY2.map(([k,l])=>`<button class="try-b" data-demo="${k}">${l}</button>`).join('');
-const TRY3=[['circles','Your circles'],['cfind','Find public'],['cupdates','Dashboard'],['cbible','Circle Bible'],['cpray','Circle prayers'],['cmembers','Members'],['cinvite','Invite'],['ccreate','Create a circle']];
+const TRY3=[['circles','Your circles'],['cfind','Find public'],['cupdates','Dashboard'],['cbible','Circle Bible'],['cchapter','Circle Genesis 1'],['cpray','Circle prayers'],['cmine','Circle: for me'],['cmembers','Members'],['cinvite','Invite'],['ccreate','Create a circle']];
 $('#try3').innerHTML = TRY3.map(([k,l])=>`<button class="try-b" data-demo="${k}">${l}</button>`).join('');
 $('#strip').innerHTML = Object.entries(DEMOS).map(([k,D])=>`<div class="shot" role="button" tabindex="0" aria-label="Open ${esc(D.t)} in the phone" data-demo="${k}" data-scroll="1"><div class="shot-f"><div class="phone" inert aria-hidden="true">${stillHTML(k)}</div></div><b>${esc(D.t)}</b><small>${esc(D.d)}</small></div>`).join('');
 const MEET = [
@@ -1683,8 +1718,13 @@ const MEET = [
   ['Unlimited members, no counts shown','done','<b>Meeting 4:</b> big and small groups are equal. Circles are compared by Bibles finished, round after round, like a movement.','circles'],
   ['Admin can remove members','done','The creator of a circle can remove members and recordings.','cmembers'],
   ['Circle dashboard / updates','part','<b>Whiteboard:</b> a dashboard with Bibles finished, round progress, prayers this week and a feed of updates. <b>To confirm:</b> what exactly belongs on it.','cupdates'],
-  ['A circle’s own Bible, no limits','done','Members read as many verses as they like; download per book costs points.','cbible'],
-  ['Circle prayers, members only','done','No 100-prayer cap and no request limit inside a circle.','cpray'],
+  ['A circle’s own Bible, same screens','done','<b>Meeting 5:</b> books, chapter grid, verse cards, Play chapter and Mark as read, exactly like the Bible tab, but only members hear the voices. No verse limits.','cchapter'],
+  ['Circle prayers, same screens','done','<b>Meeting 5:</b> Wall, For me and History like the Prayers tab, scoped to the circle’s members. No daily request limit inside a circle.','cpray'],
+  ['Countries A to Z','done','<b>Meeting 5:</b> the country list in Country and language, and the country filters, are alphabetical.','region'],
+  ['5 prayer requests a day','done','<b>Meeting 5:</b> the Ask button shows how many you used today; at 5 a friendly sheet says new requests open at midnight. The 3-open-at-once rule stays.','daylimit'],
+  ['God answered → thank everyone','done','<b>Meeting 5:</b> marking a request answered opens one sheet: a thank-you message sent right away to everyone who prayed, then an optional love gift.','gift'],
+  ['Love gift: type any amount','done','<b>Meeting 5:</b> quick picks (None, 100, 300, 500, 1,000) plus a field for any amount. Explained in 3 steps, with what points are.','gift'],
+  ['“Prayer request” label','done','<b>Meeting 5:</b> “Their request” and “Written request” now both read “Prayer request”.','wall'],
   ['Real recording and upload','part','Recording works when the file is opened in a normal browser. <b>Still to do:</b> upload and streaming on our existing backend.',null],
   ['Dating, events, pilgrimages, marketplace','todo','Future ideas from the first meeting.',null],
 ];
@@ -1737,9 +1777,16 @@ const DECISIONS = [
     'The limit is <b>per chapter</b>: every chapter gives a fresh 7-verse preview.',
     '<b>Buy per book: $0.99 one-time</b> plays every chapter of that book in full. No subscription. <span class="chg">changed</span>',
     'The <b>▶ on a single verse</b>, reading the text and recording a verse <b>stay free</b>.']],
+  ['Meeting 5','Dec 9 · voice meeting',[
+    '<b>Countries in A–Z order</b>.',
+    'Request labels read <b>“Prayer request”</b>.',
+    'Up to <b>5 prayer requests a day</b>, so one person can’t post 100. <span class="chg">new</span>',
+    'When God answers, the person <b>thanks everyone who prayed</b>, right away; intercessors forget who they prayed for.',
+    'Love gift is <b>optional, not fixed</b>: quick picks plus <b>type your own amount</b>, explained more clearly. <span class="chg">changed</span>',
+    'Circles get the <b>same Bible and Prayers screens</b> as the main app, for members only. <span class="chg">changed</span>']],
   ['Still open','to decide',[
     'What exactly the circle dashboard shows, and who can post updates.',
-    'Whether circle requests also follow the 24-hour day.',
+    'Circle requests now follow the same 24-hour Day and 100-prayer cap as the wall. Confirm, or lift the cap inside circles.',
     'NIV license from Biblica, or a free translation.',
     'Points and App Store / Google Play in-app purchase rules for donations.']],
 ];
@@ -1765,7 +1812,7 @@ document.addEventListener('click', e=>{
   const d=el.dataset;
   if(d.demo){ demo(d.demo); if(d.scroll) $('#fit').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'}); return; }
   if(!el.closest('#app')) return;
-  if(d.tab){ closeSheet(); if(d.tab==='circles' && S.tab==='circles'){ S.circleOpen=null; S.circleView='list'; } S.tab=d.tab; render(); $('#screen').scrollTop=0; return; }
+  if(d.tab){ closeSheet(); if(d.tab==='circles' && S.tab==='circles'){ S.circleOpen=null; S.circleView='list'; } S.tab=d.tab; S.mineOpen=null; render(); $('#screen').scrollTop=0; return; }
   if(d.font){ S.font=+d.font; const st=$('#screen').scrollTop; render(); $('#screen').scrollTop=st; return; }
   if(d.rpick){ e.stopPropagation(); S.reportPick=+d.rpick; $('#layer .sheet').innerHTML='<div class="grab"></div>'+verseHTML(+d.v); return; }
   if(d.country||d.setlang){ e.stopPropagation();
@@ -1773,16 +1820,16 @@ document.addEventListener('click', e=>{
     const sh=$('#layer .sheet'), st=sh?sh.scrollTop:0; render();
     if(sh){ sh.innerHTML='<div class="grab"></div>'+regionHTML(); sh.scrollTop=st; }
     if(d.setlang) toast(`${d.setlang} everywhere · Bible: ${langOf(d.setlang).tr}`); return; }
-  if(d.book){ S.book=d.book; S.bibleView='chapters'; render(); $('#screen').scrollTop=0; return; }
-  if(d.chap){ if(S.book==='Genesis' && d.chap==='1'){ S.bibleView='chapter'; render(); $('#screen').scrollTop=0; } else toast('Prototype: open Genesis 1 to try reading'); return; }
+  if(d.book){ S.book=d.book; S[bvKey()]='chapters'; render(); $('#screen').scrollTop=0; return; }
+  if(d.chap){ if(S.book==='Genesis' && d.chap==='1'){ S[bvKey()]='chapter'; render(); $('#screen').scrollTop=0; } else toast('Prototype: open Genesis 1 to try reading'); return; }
   if(d.pt){ S.prayTab=d.pt; S.mineOpen=null; render(); return; }
   if(d.mine){ S.mineOpen=d.mine; render(); $('#screen').scrollTop=0; return; }
   if(d.wf){ if(d.wf==='sort') S.wf.sort=d.v; else S.wf[d.wf]=!S.wf[d.wf]; render(); return; }
   if(d.ff){ e.stopPropagation(); S.wf[d.ff]=d.v; render(); $('#layer .sheet').innerHTML='<div class="grab"></div>'+filterHTML(); return; }
   if(d.cf){ S.cf[d.cf]=d.v; render(); return; }
   if(d.cpick){ e.stopPropagation(); $('#layer .sheet').innerHTML='<div class="grab"></div>'+cancelHTML(myReq(d.m), +d.cpick); return; }
-  if(d.circle){ S.circleOpen=d.circle; S.circleTab='updates'; render(); $('#screen').scrollTop=0; return; }
-  if(d.ctab){ S.circleTab=d.ctab; if(d.ctab==='pray'){ const c=circ(S.circleOpen); if(c) c.newCount=0; } render(); return; }
+  if(d.circle){ S.circleOpen=d.circle; S.circleTab='updates'; S.cbView='books'; S.prayTab='wall'; S.mineOpen=null; render(); $('#screen').scrollTop=0; return; }
+  if(d.ctab){ S.circleTab=d.ctab; S.cbView='books'; S.prayTab='wall'; S.mineOpen=null; if(d.ctab==='pray'){ const c=circ(S.circleOpen); if(c) c.newCount=0; } render(); return; }
   if(d.req){ openRequest(d.req); return; }
   if(d.buy){ const p=+d.buy; S.points+=p; S.activity.unshift({t:`Bought ${p.toLocaleString()} points`, s:'Demo purchase, no charge', a:p}); render(); toast(`+${p.toLocaleString()} points (demo)`); return; }
   if(d.dl){ if(S.points<10){ toast('Not enough points'); return; } S.points-=10; S.downloaded=S.downloaded||{}; S.downloaded[d.dl]=true; S.activity.unshift({t:`Downloaded ${d.dl}`, s:'Audio Bible book', a:-10}); render(); toast(`${d.dl} saved for offline listening`); return; }
@@ -1805,8 +1852,8 @@ document.addEventListener('click', e=>{
         q.reports++; q.reasons[reason]=(q.reasons[reason]||0)+1;
         $('#layer .sheet').innerHTML='<div class="grab"></div>'+successHTML('Report sent',`Thank you. Genesis 1:${i+1} now has ${q.reports} report${q.reports>1?'s':''}. An admin will listen and decide.`);
         render(); break; }
-    case 'books': S.bibleView='books'; render(); break;
-    case 'chapters': S.bibleView='chapters'; S.book='Genesis'; render(); $('#screen').scrollTop=0; break;
+    case 'books': S[bvKey()]='books'; render(); break;
+    case 'chapters': S[bvKey()]='chapters'; S.book='Genesis'; render(); $('#screen').scrollTop=0; break;
     case 'region': openSheet(regionHTML()); break;
     case 'markread': { const l=readList('Genesis').filter(k=>k!==1); S.read.Genesis=[1,...l].sort((a,b)=>a-b); const st=$('#screen').scrollTop; render(); $('#screen').scrollTop=st; toast('Genesis 1 marked as read'); break; }
     case 'unread': { S.read.Genesis=readList('Genesis').filter(k=>k!==1); const st=$('#screen').scrollTop; render(); $('#screen').scrollTop=st; toast('Genesis 1 is unread again'); break; }
@@ -1817,21 +1864,17 @@ document.addEventListener('click', e=>{
     case 'cinvite': openSheet(inviteHTML(circ(d.c))); break;
     case 'cshare': e.stopPropagation(); toast(`${d.how} (demo)`); break;
     case 'cverse': openCVerse(d.c,+d.v); break;
-    case 'cpray': openCPray(d.c,d.r); break;
-    case 'cask': openCAsk(d.c); break;
     case 'cdl': { const c=circ(d.c); if(S.points<10){ toast('Not enough points'); break; } S.points-=10; c.dl=true; S.activity.unshift({t:`Downloaded Genesis`, s:`${c.name} Bible`, a:-10}); render(); toast(`Genesis from ${c.name} saved for offline listening`); break; }
-    case 'cplay': { const c=circ(d.c); playQueue(GEN1.map((t,i)=>{const v=c.verses[i]; return v?{text:t, voice:Math.max(0,v.who), label:`Genesis 1:${i+1}`, sub:`${c.name} · ${person(v.who).name}`, key:`c-${c.id}-${i}`}:null;}).filter(Boolean)); break; }
+    case 'cplay': S.book='Genesis'; playChapter(0); break;
     case 'cplayv': { e.stopPropagation(); const c=circ(d.c), v=c.verses[+d.v]; if(v.who===-1 && rec.blob){ rec.playBack(); break; } playQueue([{text:GEN1[+d.v], voice:Math.max(0,v.who), label:`Genesis 1:${+d.v+1}`, sub:`${c.name} · ${person(v.who).name}`}]); break; }
-    case 'cplayreq': { e.stopPropagation(); const c=circ(d.c), r=c.reqs.find(x=>x.id===d.r); playQueue([{text:r.said, voice:Math.max(0,r.who), label:r.title, sub:`${person(r.who).name} · ${c.name}`, key:`creq-${r.id}`}]); break; }
-    case 'cplayrp': { e.stopPropagation(); const c=circ(d.c), r=c.reqs.find(x=>x.id===d.r), k=+d.k, q=r.ppl[k]; playQueue([{text:PRAYERS_TEXT[(k+q)%PRAYERS_TEXT.length], voice:q, label:`Prayer from ${PEOPLE[q].name}`, sub:r.title, key:`crp-${r.id}-${k}`}]); break; }
     case 'fav': { e.stopPropagation(); S.favs[d.r]=!S.favs[d.r]; render(); toast(S.favs[d.r]?'Saved. Find it under ★ Saved.':'Removed from saved'); break; }
     case 'wfilters': openSheet(filterHTML()); break;
     case 'wclear': Object.assign(S.wf,{q:'',cat:'All',country:'All',lang:'All',notToday:false,favOnly:false}); closeSheet(); render(); break;
     case 'mcontinue': { const m=myReq(d.m); m.day++; m.hoursLeft=24; m.count=0; m.newCount=0; m.status='open';
         const w=S.requests.find(r=>r.id===m.wall); if(w){ w.day=m.day; w.hoursLeft=24; w.count=0; w.prayers=[]; }
-        else S.requests.unshift({id:'w'+m.id+m.day, type:m.type, title:m.title, who:m.anon?'Anonymous':'Joel', place:'Davao, Philippines', country:'Philippines', lang:'English', cat:'Family', day:m.day, total:m.total, hoursLeft:24, count:0, said:m.said||m.title, prayers:[], age:0});
+        else S.requests.unshift({id:'w'+m.id+m.day, ...(m.circle?{circle:m.circle}:{}), type:m.type, title:m.title, who:m.anon?'Anonymous':'Joel', place:'Davao, Philippines', country:'Philippines', lang:'English', cat:'Family', day:m.day, total:m.total, hoursLeft:24, count:0, said:m.said||m.title, prayers:[], age:0});
         render(); toast(`Day ${m.day} is live for 24 hours`); break; }
-    case 'manswered': { const m=myReq(d.m); const h=mineToHistory(m,'answered'); S.prayTab='history'; render(); $('#screen').scrollTop=0; toast('Praise God! You can now send a love gift.'); break; }
+    case 'manswered': { const m=myReq(d.m); const h=mineToHistory(m,'answered'); S.prayTab='history'; render(); $('#screen').scrollTop=0; openGift(h.id); break; }
     case 'mcancel': openSheet(cancelHTML(myReq(d.m), null)); break;
     case 'mcancelok': { const m=myReq(d.m), k=+d.k; mineToHistory(m,'cancelled', k>=0?CANCEL_REASONS[k]:''); closeSheet(); S.prayTab='history'; render(); toast('Request cancelled and moved to History'); break; }
     case 'cfind': S.circleView='find'; render(); $('#screen').scrollTop=0; break;
@@ -1841,7 +1884,7 @@ document.addEventListener('click', e=>{
     case 'cpost': { const c=circ(d.c); c.feed.unshift([-1,'posted: “Prayer meeting this Friday, 7pm”','now']); render(); toast('Update posted to the circle (demo)'); break; }
     case 'mine-back': S.mineOpen=null; render(); $('#screen').scrollTop=0; break;
     case 'playmine': { e.stopPropagation(); const m=myReq(d.m); const onlyNew=m.newCount>0; const q=minePrayers(m,onlyNew); m.newCount=0; render(); playQueue(q); break; }
-    case 'playnew': { const q=S.myReqs.flatMap(m=>minePrayers(m,true)); S.myReqs.forEach(m=>m.newCount=0); render(); playQueue(q); break; }
+    case 'playnew': { const ms=S.myReqs.filter(m=>inScope(m,CS())), q=ms.flatMap(m=>minePrayers(m,true)); ms.forEach(m=>m.newCount=0); render(); playQueue(q); break; }
     case 'newreq': openNewRequest(); break;
     case 'gift': openGift(d.h||'mine'); break;
     case 'adm-remove': { const q=S.queue.find(x=>x.id===d.q); q.status='removed'; S.removedWeek++; if(q.v!==null){ S.verses[q.v]=null; if(S.myGen===q.v) S.myGen=null; } render(); toast(`${q.ref} removed. The verse is open again.`); break; }
