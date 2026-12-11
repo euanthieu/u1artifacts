@@ -16,6 +16,14 @@
       "code": "forhu",
       "added": "2026-12-02",
       "updated": "2026-12-09"
+    },
+    "bible-and-prayer-logo-colours": {
+      "title": "Bible&Prayer logo colours",
+      "description": "",
+      "visibility": "public",
+      "code": "JRCS9DUP",
+      "added": "2026-12-11",
+      "updated": "2026-12-11"
     }
   }
 }
