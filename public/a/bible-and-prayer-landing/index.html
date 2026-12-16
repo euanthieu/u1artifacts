@@ -154,7 +154,6 @@ nav .pill{min-height:40px;padding:0 18px;font-size:14px}
 .pimg img{width:100%;height:100%;object-fit:cover;display:block}
 .pimg .tag{position:absolute;left:16px;bottom:16px;font-size:12px;color:#fff;background:rgba(30,24,22,.55);padding:6px 12px;border-radius:999px;backdrop-filter:blur(6px)}
 .fend{height:0}
-@media(max-width:860px){html{scroll-snap-type:y proximity}.feats .panel{scroll-snap-align:start}}
 
 @media(max-width:860px){.panel{position:relative;top:auto;height:auto;min-height:0;padding:56px 0;border-radius:28px 28px 0 0}.panel .w{grid-template-columns:minmax(0,1fr);gap:28px}.pimg{height:420px;order:-1}.fintro{padding:80px 0 50px}.fend{height:40px}}
 
@@ -371,6 +370,16 @@ footer{background:var(--bg);color:var(--ink);padding:64px 0 28px}
   .pimg.photo::after{background:linear-gradient(rgba(30,24,22,0) 55%,#1E1816 98%)}
   .recfloat{left:50%;bottom:70px;transform:translateX(-10%);font-size:11px;width:180px}
 }
+@media(max-width:860px){
+  .panel,.panel:nth-child(even){position:sticky;top:64px;height:calc(100svh - 64px);min-height:0;padding:0 0 22px;align-items:stretch;overflow:hidden}
+  .panel .w,.panel:nth-child(even) .w{position:static;display:flex;flex-direction:column;gap:14px;height:100%}
+  .panel .pimg,.panel .pimg.photo{flex:0 0 46%;height:auto;margin-top:0;order:0}
+  .panel .w>div:last-child{flex:1;min-height:0;overflow:hidden}
+  .panel h3{font-size:clamp(28px,8vw,36px)}
+  .panel ul{margin:12px 0 14px;gap:7px;font-size:14px}
+  .panel li::before{margin-top:7px}
+}
+@media(max-width:860px) and (max-height:740px){.panel .pimg,.panel .pimg.photo{flex-basis:36%}.panel h3{font-size:26px}.panel ul{font-size:13px;margin:10px 0 12px;gap:5px}.panel .kick,.panel .fic{margin-bottom:6px}}
 /* sticky reveal footer: the footer waits pinned at the bottom of the window, behind the page, and the page lifts off it like a curtain */
 body>header,body>section{position:relative;z-index:1}
 .start,.bento,.stories{background:var(--bg)}
@@ -617,47 +626,78 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 (()=>{const n=document.querySelector('nav'), h=document.querySelector('.hero'); if(!n||!h) return;
   const upd=()=>n.classList.toggle('clear', scrollY < h.offsetHeight-64); upd(); addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd);})();
 
-/* card stack: one scroll = one card (desktop), gentle snap on phones */
+/* smooth scrolling + card stack: one scroll or swipe = one card */
 (function(){
   const stack=document.querySelector('.feats .stack'); if(!stack) return;
   const panels=[...stack.querySelectorAll('.panel')];
-  const desk=matchMedia('(min-width:861px)');
-  const NAV=64;
+  const desk=matchMedia('(min-width:861px)'), calm=matchMedia('(prefers-reduced-motion: reduce)');
+  const NAV=64, root=document.documentElement;
+  const maxY=()=>root.scrollHeight-innerHeight;
+  const clamp=v=>Math.max(0,Math.min(maxY(),v));
   function snaps(){
     let y=stack.getBoundingClientRect().top+scrollY-NAV; const out=[];
     for(const p of panels){out.push(Math.round(y)); y+=p.offsetHeight;}
     return out;
   }
-  function target(dir){
-    const s=snaps(), y=scrollY, vh=innerHeight, first=s[0], last=s[s.length-1];
-    if(dir>0){
-      if(y<first-vh*.6||y>=last-4) return null;
-      return s.find(v=>v>y+4);
-    } else {
-      if(y<=first+4||y>last+vh*.6) return null;
-      return [...s].reverse().find(v=>v<y-4);
-    }
+  /* --- smooth engine: eases the page toward a target --- */
+  let cur=scrollY, tgt=scrollY, raf=0, ease=.1;
+  function loop(){
+    cur+=(tgt-cur)*ease;
+    if(Math.abs(tgt-cur)<.5) cur=tgt;
+    scrollTo({top:cur,behavior:'instant'});
+    raf=cur===tgt?0:requestAnimationFrame(loop);
   }
-  let lockUntil=0,jumpAt=0,last=0;
-  function go(t){const now=performance.now(); lockUntil=now+800; jumpAt=now; scrollTo({top:t,behavior:'smooth'});}
+  function glide(y,e){if(!raf) cur=scrollY; tgt=clamp(y); ease=e||.1; if(calm.matches){cur=tgt; scrollTo({top:tgt,behavior:'instant'}); return;} if(!raf) raf=requestAnimationFrame(loop);}
+  addEventListener('scroll',()=>{ if(!raf){cur=tgt=scrollY;} },{passive:true});
+  /* card target in a direction, or null when outside the stack */
+  function cardTarget(dir,y){
+    const s=snaps(), vh=innerHeight, first=s[0], last=s[s.length-1];
+    if(dir>0){ if(y<first-vh*.6||y>=last-4) return null; return s.find(v=>v>y+4); }
+    if(y<=first+4||y>last+vh*.6) return null; return [...s].reverse().find(v=>v<y-4);
+  }
+  function scrollsInside(el){
+    for(;el instanceof Element&&el!==document.body;el=el.parentElement){
+      const o=getComputedStyle(el).overflowY;
+      if((o==='auto'||o==='scroll')&&el.scrollHeight>el.clientHeight+2) return true;
+    }
+    return false;
+  }
+  /* --- desktop: wheel / trackpad --- */
+  let lockUntil=0,jumpAt=0,lastWheel=0;
   addEventListener('wheel',e=>{
-    const now=performance.now(), gap=now-last; last=now;
-    if(!desk.matches||e.ctrlKey||Math.abs(e.deltaY)<Math.abs(e.deltaX)) return;
-    const dir=Math.sign(e.deltaY); if(!dir) return;
-    const t=target(dir);
-    if(t==null){ if(now<lockUntil) e.preventDefault(); return; }
+    const now=performance.now(), gap=now-lastWheel; lastWheel=now;
+    if(!desk.matches||e.ctrlKey||Math.abs(e.deltaY)<Math.abs(e.deltaX)||scrollsInside(e.target)) return;
     e.preventDefault();
-    if(now<lockUntil) return;
-    if(now-jumpAt<1500&&gap<110) return; /* ignore trackpad momentum from the last swipe */
-    go(t);
+    const d=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1), dir=Math.sign(d); if(!dir) return;
+    if(now<lockUntil||(now-jumpAt<1500&&gap<110)) return; /* still moving, or trackpad momentum */
+    const base=raf?tgt:scrollY, t=cardTarget(dir,base);
+    if(t!=null){ lockUntil=now+850; jumpAt=now; glide(t,.085); return; }
+    glide(base+d,.1);
   },{passive:false});
   addEventListener('keydown',e=>{
     if(!desk.matches||e.altKey||e.ctrlKey||e.metaKey) return;
     const el=document.activeElement; if(el&&/INPUT|TEXTAREA|SELECT/.test(el.tagName)) return;
     const dir={ArrowDown:1,PageDown:1,' ':e.shiftKey?-1:1,ArrowUp:-1,PageUp:-1}[e.key]; if(!dir) return;
-    const t=target(dir); if(t==null) return;
-    e.preventDefault(); if(performance.now()<lockUntil) return; go(t);
+    const t=cardTarget(dir,raf?tgt:scrollY); if(t==null) return;
+    e.preventDefault(); if(performance.now()<lockUntil) return; lockUntil=performance.now()+850; glide(t,.085);
   });
+  /* --- phones: after a swipe settles, move exactly one card --- */
+  let touching=false,startY=0,startIdx=-1,settle=0;
+  function nearestIdx(y){const s=snaps(), vh=innerHeight; if(y<s[0]-vh*.5||y>s[s.length-1]+vh*.3) return -1; let k=0; s.forEach((v,i)=>{if(Math.abs(v-y)<Math.abs(s[k]-y)) k=i;}); return k;}
+  addEventListener('touchstart',()=>{ if(desk.matches) return; touching=true; cancelAnimationFrame(raf); raf=0; startY=scrollY; startIdx=nearestIdx(scrollY); },{passive:true});
+  addEventListener('touchend',()=>{ touching=false; arm(); },{passive:true});
+  addEventListener('scroll',()=>{ if(!desk.matches&&!touching&&!raf) arm(); },{passive:true});
+  function arm(){ clearTimeout(settle); settle=setTimeout(snapPhone,140); }
+  function snapPhone(){
+    if(desk.matches||touching||raf) return;
+    const s=snaps(), y=scrollY, moved=y-startY;
+    let idx;
+    if(startIdx<0){ idx=nearestIdx(y); if(idx<0) return; if(Math.abs(s[idx]-y)<3) return; }
+    else if(Math.abs(moved)<40) idx=startIdx;
+    else { idx=startIdx+Math.sign(moved); if(idx<0||idx>=s.length) return; }
+    startIdx=-1;
+    if(Math.abs(s[idx]-y)>2) glide(s[idx],.12);
+  }
 })();
 
 /* waitlist: nothing is sent from this preview */
