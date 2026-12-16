@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas party games</title>
+<meta name="claude:search" content="A host's guide page for Christmas party games, a summary tab of players, teams and winners, then one tab per game: Bring Me to Jerusalem, Letter Race, Hep Hep Hooray, Copy the Pose, Song Association, Same Answer and Hulaan Mo ang Sagot. Each tab has the rules, host tips, a card the host draws or reveals, timers and scoreboards, plus the full list of challenges, words or questions in Filipino and English. Festive pine green look, like a party game deck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e3b2c;--bg2:#0a2c21;--ink:#f6f1e7;--mute:#b9d0c4;--red:#d7263d;--gold:#f4c152;--card:#fffaf0;--cardink:#1c1a17}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark;--bg:#0a2c21;--bg2:#071f17}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--bg2);padding-bottom:0}
+header h1{font-size:clamp(32px,5vw,48px);font-weight:700}
+header p{color:var(--mute);margin:6px 0 18px}
+nav{display:flex;gap:6px;overflow-x:auto}
+nav a{flex:none;padding:12px 18px;border-radius:12px 12px 0 0;color:var(--mute);text-decoration:none;font:600 16px Fredoka,sans-serif;min-height:44px}
+nav a[aria-current=true]{background:var(--bg);color:var(--ink)}
+nav a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+nav span{flex:none;padding:12px 18px;color:#7f9f90;font:500 15px Fredoka,sans-serif;opacity:.7}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.title h2{font-size:clamp(32px,4.6vw,52px)}
+.title .sub{color:var(--gold);font:600 18px Fredoka,sans-serif;margin:8px 0 14px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.facts b{background:rgba(255,255,255,.08);border-radius:999px;padding:6px 12px;font-weight:600;font-size:14px}
+/* draw tool */
+.tool{background:var(--red);border-radius:22px;padding:clamp(16px,2.5vw,26px);box-shadow:0 14px 0 -6px rgba(0,0,0,.25)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+button{font:600 15px Fredoka,Nunito,sans-serif;border:0;border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer}
+.chips button{background:rgba(255,255,255,.16);color:#fff}
+.chips button[aria-pressed=true]{background:#fff;color:var(--red)}
+.tag{position:relative;background:var(--card);color:var(--cardink);border-radius:18px;padding:34px 22px 22px;min-height:230px;display:flex;flex-direction:column;justify-content:center}
+.tag::before{content:"";position:absolute;top:14px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--red);box-shadow:inset 0 0 0 4px var(--card),0 0 0 3px var(--gold)}
+.tag .meta{font:600 14px Fredoka,sans-serif;color:#8a6d2b;text-align:center}
+.tag .ch{font:700 clamp(26px,3.6vw,38px)/1.12 Fredoka,sans-serif;text-align:center;margin:8px 0 0;color:#0e3b2c}
+.tag .ch.idle{color:#7a7468;font-weight:600;font-size:22px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.go{background:var(--gold);color:#3b2a00;font-size:18px;padding:0 22px;flex:1 1 180px}
+.ghost{background:rgba(255,255,255,.16);color:#fff}
+.count{display:flex;align-items:center;gap:8px;color:#fff;font-weight:700;margin-left:auto}
+.count button{background:rgba(0,0,0,.2);color:#fff;width:44px;padding:0;font-size:22px}
+.count output{font:700 26px Fredoka,sans-serif;min-width:2ch;text-align:center}
+.left{font-size:13px;color:#ffe0e4;margin-top:10px}
+@media(prefers-reduced-motion:no-preference){.tag.pop{animation:pop .35s ease}@keyframes pop{0%{transform:scale(.94) rotate(-2deg)}100%{transform:none}}}
+/* rules */
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px)}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols h3{font-size:22px;color:var(--gold);margin-bottom:10px}
+ol.steps{margin:0;padding-left:22px}ol.steps li{margin-bottom:6px}
+.cols p{margin:0 0 10px}
+.sec2{background:var(--bg2)}
+/* list */
+.rounds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;margin-top:18px}
+.round{background:rgba(255,255,255,.05);border-radius:16px;padding:16px 18px}
+.round h3{font-size:19px;margin-bottom:8px}
+.round h3 small{display:block;font:600 13px Nunito,sans-serif;color:var(--mute);margin-top:4px}
+.round ol{margin:0;padding-left:30px}
+.round li{padding:3px 0}
+.round li.used{color:#7f9f90;text-decoration:line-through}
+.round li::marker{color:var(--gold);font-weight:700}
+.head2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:end}
+.head2 h2{font-size:clamp(26px,3.4vw,36px)}
+details{margin-top:22px;color:var(--mute)}
+summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:44px;display:flex;align-items:center}
+/* letter race */
+.game[hidden]{display:none}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 14px}
+.tiles i{font:700 clamp(20px,3vw,28px)/1 Fredoka,sans-serif;font-style:normal;width:clamp(30px,4.4vw,42px);aspect-ratio:1;display:grid;place-items:center;background:var(--card);color:#0e3b2c;border-radius:8px;box-shadow:0 4px 0 #c9b98f}
+.tiles i.on{background:var(--gold);color:#3b2a00;box-shadow:0 4px 0 #b48a2c}
+.big{margin:18px 0 6px}.big i{width:clamp(26px,7.6vw,60px);font-size:clamp(18px,4.6vw,40px)}
+.green{background:#1d6b4f}
+.green .chips button[aria-pressed=true]{color:#1d6b4f}
+.hint{text-align:center;color:#6a6458;font-size:15px;margin-top:8px}
+.ans{min-height:50px;margin-top:14px;display:flex;justify-content:center}
+.ans .tiles{margin:0}
+.lang{display:inline-block;font:600 12px Nunito,sans-serif;background:#efe6cf;color:#6b5321;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px;margin-top:14px}
+.team{background:rgba(0,0,0,.18);border-radius:12px;padding:8px;display:flex;align-items:center;gap:6px}
+.team input{flex:1;width:100%;font:600 16px Nunito,sans-serif;background:transparent;border:0;color:#fff;min-height:40px;padding:0 4px;border-radius:8px}
+.team input:focus-visible{outline:2px solid var(--gold)}
+.team output{font:700 22px Fredoka,sans-serif;color:#fff;min-width:2ch;text-align:center}
+.team button{background:var(--gold);color:#3b2a00;width:44px;padding:0;font-size:20px}
+.round li .w{font-weight:700;color:var(--gold)}
+.wl{list-style:none;margin:0;padding:0;display:grid;gap:2px}.wl button{background:transparent;color:var(--ink);text-align:left;width:100%;padding:6px 8px;min-height:40px;font:16px Nunito,sans-serif;border-radius:8px}.wl button:hover{background:rgba(255,255,255,.08)}
+.gold{background:var(--gold)}
+.gold .chips button{background:rgba(0,0,0,.1);color:#3b2a00}
+.gold .ghost{background:rgba(0,0,0,.12);color:#3b2a00}
+.gold .go{background:var(--red);color:#fff}
+.words{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px}
+.words b{font:700 clamp(24px,4vw,40px)/1.1 Fredoka,sans-serif;color:#0e3b2c;background:#f2ead4;border-radius:14px;padding:10px 16px}
+.words b small{display:block;font:600 14px/1.3 Nunito,sans-serif;margin-top:4px;opacity:.85}
+.words b:nth-child(2){background:#fbd9dd;color:#8c1426}
+.words b:nth-child(3){background:#f8e6b4;color:#5d4200}
+.chant{text-align:center;color:#6a6458;font-size:15px;margin-top:12px}
+.blue{background:#1d4f7a}
+.blue .chips button[aria-pressed=true]{color:#1d4f7a}
+.pose{background:var(--card);border-radius:18px;padding:12px;color:var(--cardink)}
+.pose figure{margin:0;position:relative;border-radius:12px;overflow:hidden;background:#e9e1cc;aspect-ratio:4/3;display:grid;place-items:center}
+.pose img{width:100%;height:100%;object-fit:contain;display:block}
+.pose .cover{position:absolute;inset:0;display:grid;place-items:center;background:#0e3b2c;color:var(--gold);font:700 clamp(28px,5vw,48px) Fredoka,sans-serif;text-align:center;padding:16px}
+.pose .cover[hidden]{display:none}
+.pose h3{font-size:22px;margin:12px 4px 2px;color:#0e3b2c}
+.pose p{margin:0 4px 4px;color:#5e584c;font-size:15px}
+.timer{font:700 34px Fredoka,sans-serif;color:#fff;min-width:3ch;text-align:center}
+.timer.low{color:var(--gold)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px;margin-top:18px}
+.gallery button{background:rgba(255,255,255,.05);color:var(--ink);padding:10px;border-radius:16px;text-align:left;display:block;height:auto}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
+.gallery b{display:block;font:600 17px Fredoka,sans-serif;margin-top:8px}
+.gallery small{color:var(--mute);font:14px Nunito,sans-serif}
+.purple{background:#8c1d3a}
+.purple .chips button[aria-pressed=true]{color:#8c1d3a}
+.turn{font:700 20px Fredoka,sans-serif;color:#fff}
+.wordbig{font:700 clamp(40px,7vw,72px)/1 Fredoka,sans-serif;color:#0e3b2c;text-align:center;margin-top:6px}
+.sumt{width:100%;border-collapse:collapse;margin-top:18px;background:rgba(255,255,255,.04);border-radius:16px;overflow:hidden}
+.sumt th,.sumt td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.1)}
+.sumt th{font:600 15px Fredoka,sans-serif;color:var(--gold);background:var(--bg2)}
+.sumt td a{color:var(--ink);font:600 18px Fredoka,sans-serif}
+.sumt td small{display:block;color:var(--mute);font-size:14px}
+.sumt .n{font:700 20px Fredoka,sans-serif}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid rgba(255,255,255,.15)}.stack td{display:flow-root;border:0;padding:4px 14px;padding-inline-start:calc(14px + 7.5em)}.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;color:var(--mute);font-size:14px}.stack td:first-child{padding-inline-start:14px}.stack td:first-child::before{display:none}}
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-top:20px}
+.tot div{background:var(--red);border-radius:16px;padding:16px 18px}
+.tot b{display:block;font:700 40px/1 Fredoka,sans-serif}
+.tot span{color:#ffe0e4}
+footer{color:#7f9f90;font-size:14px;text-align:center;padding:24px 16px 36px;background:var(--bg2)}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>Christmas party games</h1>
+    <p>Host cards for the night. One tab per game.</p>
+    <nav id="tabs" aria-label="Games"></nav>
+  </div>
+</header>
+
+
+<main class="game" id="game-summary">
+  <section class="band">
+    <div class="wrap">
+      <h2 style="font-size:clamp(30px,4.4vw,46px)">Game night at a glance</h2>
+      <p style="color:var(--mute);max-width:65ch">Seven games, about 105 minutes in all. Player and team counts are suggestions: adjust to your guest list. Tap a game to open its tab.</p>
+      <div class="scroll">
+      <table class="sumt stack">
+        <thead><tr><th>Game</th><th>Players needed</th><th>Teams</th><th>Winners</th><th>Prizes to prepare</th><th>Time and props</th></tr></thead>
+        <tbody id="sumbody"></tbody>
+      </table>
+      </div>
+      <div class="tot">
+        <div><b>7</b><span>games</span></div>
+        <div><b>32</b><span>winners in all: 1 + 11 + 1 + 7 + 5 + 5 + 2</span></div>
+        <div><b>32</b><span>prizes if every winner gets one (7 if each team shares one)</span></div>
+        <div><b>~105</b><span>minutes of games</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main class="game" id="game-bring-me-to-jerusalem" hidden>
+  <section class="band">
+    <div class="wrap hero">
+      <div class="title">
+        <h2>Bring Me to Jerusalem</h2>
+        <div class="sub">Musical chairs meets Bring Me</div>
+        <p>Players move around while the music plays. When it stops, the host calls out an item, a person or a challenge. Everyone races to bring it back. The last one in, or anyone who can't do it, is out. Keep going until one player is left standing.</p>
+        <div class="facts"><b>High-energy group game</b><b>Best after dinner</b><b>Last one standing wins a prize</b></div>
+      </div>
+      <div class="tool" aria-label="Challenge draw">
+        <div class="chips" id="chips"></div>
+        <div class="tag" id="tag"><div class="meta" id="meta">Stop the music, then draw</div><div class="ch idle" id="ch">Ready when you are</div></div>
+        <div class="row">
+          <button class="go" id="draw">Draw a challenge</button>
+          <button class="ghost" id="reset">Reset deck</button>
+        </div>
+        <div class="row">
+          <span class="left" id="left"></span>
+          <div class="count" aria-label="Players left">
+            <span>Players left</span>
+            <button id="minus" aria-label="One player out">−</button>
+            <output id="players">12</output>
+            <button id="plus" aria-label="Add a player">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sec2">
+    <div class="wrap cols">
+      <div>
+        <h3>How to play</h3>
+        <ol class="steps">
+          <li>Invite a group of guests to play.</li>
+          <li>Play music while players move around the playing area.</li>
+          <li>Stop the music and announce an item or challenge.</li>
+          <li>Players race to find it and bring it, or the person, to the host.</li>
+          <li>The last one back, or anyone who can't complete it, is out.</li>
+          <li>Continue until only one player remains.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Host tips</h3>
+        <p>Don't announce the next challenge until the music stops.</p>
+        <p>Mix easy items with funny, unexpected requests and people challenges. Make the later rounds progressively crazier: the surprises are what make it hilarious.</p>
+      </div>
+      <div>
+        <h3>Goal and prize</h3>
+        <p>Keep the energy high, get guests mingling and create funny moments.</p>
+        <p>The last remaining player wins a prize. Play it after dinner, when everyone needs an energy boost.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head2"><h2>All 50 challenges</h2><span style="color:var(--mute);font-size:14px">Crossed out once drawn</span></div>
+      <div class="rounds" id="rounds"></div>
+      <details>
+        <summary>Original wedding reception samples</summary>
+        <ul>
+          <li>Bring me a lipstick.</li>
+          <li>Bring me a wedding invitation.</li>
+          <li>Bring me someone wearing eyeglasses.</li>
+          <li>Bring me a man's necktie.</li>
+          <li>Bring me a selfie with the bride or groom.</li>
+          <li>Bring me someone who has been married for more than 20 years.</li>
+          <li>Bring me a couple who has been together for more than 10 years.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+</main>
+
+
+<main class="game" id="game-letter-race" hidden>
+  <section class="band">
+    <div class="wrap hero">
+      <div class="title">
+        <h2>Letter Race: CELEBRATION</h2>
+        <div class="sub">Team word race in Filipino and English</div>
+        <p>Each team gets the 11 letters of CELEBRATION, one card per letter. The host reads a clue. Teams rearrange their letters to spell the answer and hold it up. The first team with the correct word wins the point. The last clue uses every letter.</p>
+        <div class="tiles big" aria-label="The letters C E L E B R A T I O N"><i>C</i><i>E</i><i>L</i><i>E</i><i>B</i><i>R</i><i>A</i><i>T</i><i>I</i><i>O</i><i>N</i></div>
+        <div class="facts"><b>2 teams of 11</b><b>One point per word</b><b>Final word: 3 points</b></div>
+      </div>
+      <div class="tool green" aria-label="Clue cards">
+        <div class="chips" id="lchips"></div>
+        <div class="tag" id="ltag"><div class="meta" id="lmeta"></div><div class="ch" id="lch"></div><div class="hint" id="lhint"></div><div class="ans" id="lans"></div></div>
+        <div class="row">
+          <button class="ghost" id="lprev" aria-label="Previous clue">Back</button>
+          <button class="go" id="lshow">Show answer</button>
+          <button class="ghost" id="lnext">Next clue</button>
+        </div>
+        <div class="teams" id="teams"></div>
+        <div class="row"><button class="ghost" id="laddteam">Add team</button><button class="ghost" id="lresetsc">Reset scores</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sec2">
+    <div class="wrap cols">
+      <div>
+        <h3>How to play</h3>
+        <ol class="steps">
+          <li>Split guests into 2 teams of 11. Each player holds one letter card: C, E, L, E, B, R, A, T, I, O, N.</li>
+          <li>Read a clue. Teams form the answer using only their letters.</li>
+          <li>The first team to hold up the correct word scores a point.</li>
+          <li>Letters go back after every word, ready for the next clue.</li>
+          <li>Finish with the final clue: CELEBRATION, worth 3 points.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Setup</h3>
+        <p>Print or write the 11 letters big on bond paper or cardboard, one full set per team. Use a different colour per team so sets don't get mixed.</p>
+        <p>For extra fun, have each player hold one letter. Then the team has to line up in the right order.</p>
+      </div>
+      <div>
+        <h3>Host tips</h3>
+        <p>Read the Filipino clue first. Give the English hint only if no team gets it within 20 seconds.</p>
+        <p>Every answer uses each letter at most once, and E can be used twice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head2"><h2>All words and clues</h2><span style="color:var(--mute);font-size:14px">Every word checked against the letters of CELEBRATION</span></div>
+      <div class="rounds" id="lrounds"></div>
+    </div>
+  </section>
+</main>
+
+<main class="game" id="game-hep-hep-hooray" hidden>
+  <section class="band">
+    <div class="wrap hero">
+      <div class="title">
+        <h2>Hep Hep Hooray: Pasko twist</h2>
+        <div class="sub">Kids' tongue-twister game</div>
+        <p>The classic "Hep hep! Hooray!" chain, but the words change every round. Every word has an action. Kids take turns around the circle saying the round's words in order and doing each word's action, faster every lap. A wrong word, a wrong action or a pause means you're out. The last kid left wins.</p>
+        <div class="facts"><b>For kids</b><b>7 two-word and 7 three-word rounds</b><b>Faster every lap</b></div>
+      </div>
+      <div class="tool gold" aria-label="Round words">
+        <div class="tag" id="htag"><div class="meta" id="hmeta"></div><div class="words" id="hwords"></div><div class="chant" id="hchant"></div></div>
+        <div class="row">
+          <button class="ghost" id="hprev" aria-label="Previous round">Back</button>
+          <button class="go" id="hnext">Next round</button>
+          <button class="ghost" id="hrand">Surprise me</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sec2">
+    <div class="wrap cols">
+      <div>
+        <h3>How to play</h3>
+        <ol class="steps">
+          <li>Kids sit or stand in a circle.</li>
+          <li>The host shows or announces the round's words.</li>
+          <li>The first kid says the first word and does its action, the next kid does the second, and so on around the circle. Then it starts over.</li>
+          <li>Speed up each lap. A wrong word, a mix-up or a long pause means that kid is out.</li>
+          <li>Change the words every round. The last kid standing wins.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Classic way to start</h3>
+        <p>Warm up with the original: one kid says "Hep hep!", the next says "Hooray!". Once everyone has the rhythm, switch to the twister words.</p>
+      </div>
+      <div>
+        <h3>Host tips</h3>
+        <p>Clap a steady beat so everyone keeps the same pace, then clap faster.</p>
+        <p>Start with the two-word rounds. Save the three-word rounds for when only a few kids are left.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head2"><h2>All rounds</h2></div>
+      <div class="rounds" id="hrounds"></div>
+    </div>
+  </section>
+</main>
+
+<main class="game" id="game-copy-the-pose" hidden>
+  <section class="band">
+    <div class="wrap hero">
+      <div class="title">
+        <h2>Copy the Pose</h2>
+        <div class="sub">Team photo challenge</div>
+        <p>The host reveals a group pose. Each team races to copy it exactly, with the right number of people in the right spots, and freezes. The host judges which team is fastest and most accurate, and snaps a photo of every team for laughs later.</p>
+        <div class="facts"><b>7 per team</b><b>6 poses</b><b>Points for speed and accuracy</b></div>
+      </div>
+      <div class="tool blue" aria-label="Pose card">
+        <div class="chips" id="pchips"></div>
+        <div class="pose">
+          <figure><img id="pimg" alt=""><div class="cover" id="pcover">Pose ? is ready</div></figure>
+          <h3 id="pname"></h3>
+          <p id="pdesc"></p>
+        </div>
+        <div class="row">
+          <button class="go" id="preveal">Reveal pose</button>
+          <button class="ghost" id="ptime">Start 30s</button>
+          <span class="timer" id="pclock" aria-live="polite">30</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sec2">
+    <div class="wrap cols">
+      <div>
+        <h3>How to play</h3>
+        <ol class="steps">
+          <li>Split guests into teams of 7.</li>
+          <li>Pick a pose, then reveal it to everyone at once.</li>
+          <li>Start the timer. Teams copy the pose and freeze.</li>
+          <li>When time is up, judge each team and take their photo.</li>
+          <li>Most points after all the poses wins.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Scoring</h3>
+        <p>3 points for the first team to freeze in a correct pose. 2 points for the best copy. 1 point for every team that finishes in time.</p>
+        <p>When a pose needs fewer than 7 people, the team picks who poses and the rest act as the photographer and cheer squad.</p>
+      </div>
+      <div>
+        <h3>Host tips</h3>
+        <p>Project the page on a TV so all teams see the pose at the same time.</p>
+        <p>Save the human tower and the superhero squad for last. They get the biggest laughs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head2"><h2>All poses</h2><span style="color:var(--mute);font-size:14px">Tap one to load it on the card</span></div>
+      <div class="gallery" id="pgallery"></div>
+    </div>
+  </section>
+</main>
+
+<main class="game" id="game-song-association" hidden>
+  <section class="band">
+    <div class="wrap hero">
+      <div class="title">
+        <h2>Song Association</h2>
+        <div class="sub">Sing it or lose it</div>
+        <p>The host calls out a word. Teams take turns singing a line from a song that has that word in it. The same word keeps going back and forth until one team can't think of a new song in time. The other team wins the point, and the host calls a new word.</p>
+        <div class="facts"><b>5 per team</b><b>10 seconds per turn</b><b>OPM and English songs both count</b></div>
+      </div>
+      <div class="tool purple" aria-label="Word card">
+        <div class="chips" id="schips"></div>
+        <div class="tag" id="stag"><div class="meta" id="smeta"></div><div class="wordbig" id="sword"></div><div class="hint" id="sex"></div></div>
+        <div class="row">
+          <span class="turn" id="sturn"></span>
+          <span class="timer" id="sclock" aria-live="polite">10</span>
+        </div>
+        <div class="row">
+          <button class="go" id="ssang">Sang it! Next team</button>
+          <button class="ghost" id="sout">Can't think</button>
+          <button class="ghost" id="snext">New word</button>
+        </div>
+        <div class="teams" id="steams"></div>
+        <div class="row"><button class="ghost" id="saddteam">Add team</button><button class="ghost" id="sresetsc">Reset scores</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sec2">
+    <div class="wrap cols">
+      <div>
+        <h3>How to play</h3>
+        <ol class="steps">
+          <li>Split guests into teams of 5.</li>
+          <li>The host calls out a word.</li>
+          <li>Team 1 has 10 seconds to sing at least one line of a song with that word in it.</li>
+          <li>Then Team 2 sings a different song with the same word, and so on.</li>
+          <li>The first team that can't think of a song, repeats one or runs out of time loses. The other team gets the point.</li>
+          <li>Start a new word. The team with the most points wins.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>House rules</h3>
+        <p>The word must be sung, not just said. At least five words of the lyrics count as a line.</p>
+        <p>No repeating a song already used for that word. For words like Star / Bituin, either language counts.</p>
+      </div>
+      <div>
+        <h3>Host tips</h3>
+        <p>Start with easy words like Christmas and Love to warm everyone up, then try tricky ones like Buwan or Ulan.</p>
+        <p>With three or more teams, keep going until only one team is left on that word.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head2"><h2>All words</h2><span style="color:var(--mute);font-size:14px">Tap a word to put it on the card. Starter songs shown where they help.</span></div>
+      <div class="rounds" id="srounds"></div>
+    </div>
+  </section>
+</main>
+
+<main class="game" id="game-same-answer" hidden>
+  <section class="band">
+    <div class="wrap hero">
+      <div class="title">
+        <h2>Same Answer, Go!</h2>
+        <div class="sub">Couples game</div>
+        <p>The host reads a question. Partners face each other, wait for "3, 2, 1, Go!", and say their answer at the same time. If both say the same thing, the couple scores a point. The couple with the most matches wins.</p>
+        <div class="facts"><b>For couples</b><b>87 questions</b><b>1 point per match</b></div>
+      </div>
+      <div class="tool purple" aria-label="Question card">
+        <div class="chips" id="cchips"></div>
+        <div class="tag" id="ctag"><div class="meta" id="cmeta"></div><div class="ch" id="cq"></div><div class="wordbig" id="cgo" aria-live="polite"></div></div>
+        <div class="row">
+          <button class="ghost" id="cprev" aria-label="Previous question">Back</button>
+          <button class="go" id="cstart">3, 2, 1, Go!</button>
+          <button class="ghost" id="cnext">Next question</button>
+        </div>
+        <div class="teams" id="cteams"></div>
+        <div class="row"><button class="ghost" id="caddteam">Add couple</button><button class="ghost" id="cresetsc">Reset scores</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sec2">
+    <div class="wrap cols">
+      <div>
+        <h3>How to play</h3>
+        <ol class="steps">
+          <li>Couples stand facing each other, or back to back for extra fun.</li>
+          <li>The host reads a question.</li>
+          <li>On "3, 2, 1, Go!" both partners shout their answer at once.</li>
+          <li>Same answer: 1 point. Different answer: no point, and lots of laughs.</li>
+          <li>Play 10 questions per couple, or keep going until one couple reaches 5 points.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>House rules</h3>
+        <p>No talking, signals or eye-winking before Go.</p>
+        <p>Close answers count if the host says so, like "lechon" and "litson". Hesitating after Go means no point.</p>
+      </div>
+      <div>
+        <h3>Host tips</h3>
+        <p>Start with easy Christmas and food questions, then move to All about you two for the funniest moments.</p>
+        <p>For "who" questions, partners point at the person instead of saying a name.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head2"><h2>All questions</h2><span style="color:var(--mute);font-size:14px">Tap a question to put it on the card</span></div>
+      <div class="rounds" id="crounds"></div>
+    </div>
+  </section>
+</main>
+
+<main class="game" id="game-hulaan-mo" hidden>
+  <section class="band">
+    <div class="wrap hero">
+      <div class="title">
+        <h2>Hulaan Mo ang Sagot</h2>
+        <div class="sub">Read the judge's mind</div>
+        <p>The judge picks a category, like "A Noche Buena dish", and secretly writes one answer, like Hamon. Each team talks it over and writes the answer they think the judge chose. All teams reveal at the same time. Every team that matches the judge's answer scores a point. Change the judge every round.</p>
+        <div class="facts"><b>1 judge + teams of 5</b><b>77 categories</b><b>1 point per match</b></div>
+      </div>
+      <div class="tool green" aria-label="Category card">
+        <div class="chips" id="hmchips"></div>
+        <div class="tag" id="hmtag"><div class="meta" id="hmmeta"></div><div class="ch" id="hmq"></div><div class="hint" id="hmstep">Judge: write your answer secretly first.</div></div>
+        <div class="row">
+          <button class="ghost" id="hmprev" aria-label="Previous category">Back</button>
+          <button class="go" id="hmtime">Start 30s to guess</button>
+          <span class="timer" id="hmclock" aria-live="polite">30</span>
+          <button class="ghost" id="hmnext">Next category</button>
+        </div>
+        <div class="teams" id="hmteams"></div>
+        <div class="row"><button class="ghost" id="hmaddteam">Add team</button><button class="ghost" id="hmresetsc">Reset scores</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sec2">
+    <div class="wrap cols">
+      <div>
+        <h3>How to play</h3>
+        <ol class="steps">
+          <li>Pick one judge and split everyone else into teams.</li>
+          <li>Read the category out loud. The judge secretly writes one answer.</li>
+          <li>Start the timer. Each team agrees on one guess and writes it on a board or paper.</li>
+          <li>On "Reveal!", all teams and the judge show their answers at once.</li>
+          <li>Each team that matches the judge gets a point. A new judge takes the next round.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>House rules</h3>
+        <p>One answer per team. No changing after the timer ends.</p>
+        <p>The judge decides if a spelling or a close answer counts, like "Jolly Spaghetti" and "Spaghetti".</p>
+      </div>
+      <div>
+        <h3>Host tips</h3>
+        <p>Teams should think about the judge, not the most common answer. A tita judge and a teenager judge will pick very differently.</p>
+        <p>Need: one board or paper and marker per team, plus one for the judge.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head2"><h2>All categories</h2><span style="color:var(--mute);font-size:14px">Tap a category to put it on the card</span></div>
+      <div class="rounds" id="hmrounds"></div>
+    </div>
+  </section>
+</main>
+
+<footer>Merry Christmas!</footer>
+
+<script>
+{
+const R=[
+ {n:'Round 1',t:'Easy items',c:['Bring me a ₱20 bill.','Bring me a ballpen.','Bring me a handkerchief.','Bring me a coin.','Bring me a hair tie.','Bring me a comb.','Bring me a piece of candy.','Bring me a Christmas-themed accessory.','Bring me a tissue.','Bring me a receipt.']},
+ {n:'Round 2',t:'Funny challenges',c:['Bring me someone wearing mismatched socks.','Bring me a person with red lipstick.','Bring me someone wearing eyeglasses.','Bring me a person with the longest hair.','Bring me someone wearing a watch.','Bring me someone with more than three keys.','Bring me someone wearing Christmas colors.','Bring me someone with a funny selfie on their phone.','Bring me the biggest bag in the room.','Bring me someone who can do a Christmas dance.']},
+ {n:'Round 3',t:'Christmas edition',c:['Bring me a Santa Claus accessory.','Bring me a Christmas wrapper.','Bring me a Christmas greeting card.','Bring me a red ribbon.','Bring me a Christmas decoration.','Bring me a candy cane.','Bring me something that jingles.','Bring me something gold-colored.','Bring me a Christmas gift.','Bring me someone who can sing Jingle Bells.']},
+ {n:'Round 4',t:'People edition',c:['Bring me someone born in December.','Bring me someone whose birthday is closest to Christmas.','Bring me a couple.','Bring me someone who traveled the farthest to attend.','Bring me someone who has known the host for more than 10 years.','Bring me someone who can sing a high note.','Bring me someone who can dance.','Bring me someone wearing the same color as you.','Bring me someone who has never won a raffle.','Bring me someone who can say "Merry Christmas" in three languages.']},
+ {n:'Round 5',t:'Final showdown',c:['Bring me a shoe bigger than yours.','Bring me a phone with less than 10% battery.','Bring me a ₱100 bill.','Bring me a person with the same birth month as you.','Bring me a group of five people doing a Christmas pose.','Bring me someone who can imitate Santa Claus.','Bring me a person who can recite a Christmas song.','Bring me a family photo on your phone.','Bring me the person with the most Christmas spirit.','Bring me the host!']}
+];
+const games=[{id:'summary',name:'Summary'},{id:'bring-me-to-jerusalem',name:'Bring Me to Jerusalem'},{id:'letter-race',name:'Letter Race'},{id:'hep-hep-hooray',name:'Hep Hep Hooray'},{id:'copy-the-pose',name:'Copy the Pose'},{id:'song-association',name:'Song Association'},{id:'same-answer',name:'Same Answer'},{id:'hulaan-mo',name:'Hulaan Mo'}];
+const K='xmas-bmtj-v1';
+const esc=s=>s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+let S={used:[],round:0,players:12,last:null};
+try{Object.assign(S,JSON.parse(localStorage.getItem(K))||{})}catch(e){}
+const hot=window.claude?.hot;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+hot?.snapshot?.(()=>({S,L}));
+const $=id=>document.getElementById(id);
+
+
+const W=[
+ {n:'Round 1',t:'Easy words',c:[
+  ['TAO','Ako, ikaw, siya. Lahat tayo ay ___.','Person'],
+  ['INA','Ibang tawag kay Nanay.','Mother'],
+  ['ATE','Tawag sa nakatatandang kapatid na babae.','Older sister'],
+  ['TABO','Hindi mawawala sa banyo ng bawat Pilipino.','Water dipper'],
+  ['BATO','Matigas, makikita sa ilog. "___-___ pik!"','Stone'],
+  ['BOLA','Bilog na ginagamit sa basketball.','Ball'],
+  ['IBON','May pakpak at lumilipad.','Bird'],
+  ['RELO','Isinusuot sa pulso para malaman ang oras.','Watch']]},
+ {n:'Round 2',t:'Medium words',c:[
+  ['LIBRO','Binabasa at may mga pahina.','Book'],
+  ['TELA','Ginagamit ng mananahi sa paggawa ng damit.','Cloth'],
+  ['BOTE','Lalagyan ng softdrinks o tubig.','Bottle'],
+  ['ALON','Makikita sa dagat, sinasakyan ng surfer.','Wave'],
+  ['TREN','Sasakyang dumadaan sa riles, gaya ng LRT at MRT.','Train'],
+  ['BIRO','"Joke lang!" sa Filipino.','Joke'],
+  ['LEON','Hari ng kagubatan.','Lion'],
+  ['TALINO','Taglay ng taong matalino.','Intelligence']]},
+ {n:'Round 3',t:'Pasko edition',c:[
+  ['BELEN','Tagpo ng sabsaban nina Hesus, Maria at Jose.','Nativity scene'],
+  ['BALOT','Ginagawa sa regalo bago ibigay.','Wrap'],
+  ['LIBRE','"___ mo ako!" Kapag ikaw ang taya sa handa.','Free, your treat'],
+  ['TINOLA','Ulam na manok na may sabaw, luya at sayote.','Chicken ginger soup'],
+  ['BILAO','Bilog na lalagyan ng pansit o kakanin sa handaan.','Woven tray'],
+  ['TIRA','Natirang handa pagkatapos ng Noche Buena.','Leftovers'],
+  ['BALETE','Malaking puno na sinasabing tirahan ng kapre.','Banyan tree']]},
+ {n:'Round 4',t:'English bonus',c:[
+  ['TREE','Nilalagyan ng parol, ilaw at palamuti tuwing Pasko.','Christmas ___'],
+  ['CAROL','Kantang Pamasko na inaawit sa bahay-bahay.','Christmas song'],
+  ['NOEL','"The first ___", isang sikat na Christmas carol.','Another word for Christmas'],
+  ['OCEAN','Mas malaki pa sa dagat.','Huge body of water'],
+  ['BRACELET','Alahas na isinusuot sa pulso, magandang regalo.','Wrist jewelry'],
+  ['CREATION','Ang paglikha ng Diyos sa mundo.','Something made'],
+  ['ELECTION','Araw ng pagboto.','Voting day']]},
+ {n:'Final',t:'All 11 letters',c:[
+  ['CELEBRATION','Pagdiriwang sa wikang Ingles. Ito ang ginagawa natin ngayong gabi!','Party, festivity']]}
+];
+const FIL=new Set('TAO INA ATE TABO BATO BOLA IBON RELO LIBRO TELA BOTE ALON TREN BIRO LEON TALINO BELEN BALOT LIBRE TINOLA BILAO TIRA BALETE'.split(' '));
+const LK='xmas-letters-v1';
+let L={i:0,r:0,shown:false,teams:[['Team 1',0],['Team 2',0]]};
+try{Object.assign(L,JSON.parse(localStorage.getItem(LK))||{})}catch(e){}
+const lsave=()=>{try{localStorage.setItem(LK,JSON.stringify(L))}catch(e){}};
+const flat=()=>{const o=[];W.forEach((r,ri)=>r.c.forEach(c=>{if(L.r===0||L.r===ri+1)o.push([ri,c])}));return o};
+const tilesFor=w=>{const left=w.split('');return 'CELEBRATION'.split('').map(ch=>{const k=left.indexOf(ch);if(k>=0){left.splice(k,1);return `<i class="on">${ch}</i>`}return `<i>${ch}</i>`}).join('')};
+function lchips(){$('lchips').innerHTML=['All',...W.map(r=>r.n)].map((l,i)=>`<button data-r="${i}" aria-pressed="${L.r===i}">${l}</button>`).join('')}
+function lcard(anim){
+  const f=flat();if(L.i>=f.length)L.i=0;if(L.i<0)L.i=f.length-1;
+  const [ri,[w,q,h]]=f[L.i];
+  $('lmeta').textContent=`Clue ${L.i+1} of ${f.length} · ${W[ri].n}: ${W[ri].t} · ${w.length} letters`;
+  $('lch').textContent=q;$('lhint').textContent='English hint: '+h;
+  $('lans').innerHTML=L.shown?`<div class="tiles">${tilesFor(w)}</div>`:'';
+  $('lshow').textContent=L.shown?'Hide answer':'Show answer';
+  if(anim){const t=$('ltag');t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}
+}
+function lteams(){$('teams').innerHTML=L.teams.map((t,i)=>`<div class="team"><input id="tn${i}" value="${esc(t[0])}" aria-label="Team name"><output>${t[1]}</output><button data-t="${i}" aria-label="Add a point">+</button></div>`).join('')}
+function llist(){let k=0;$('lrounds').innerHTML=W.map(r=>`<div class="round"><h3>${r.n}<small>${r.t}</small></h3><ol start="${k+1}">${r.c.map(([w,q,h])=>{k++;return `<li><span class="w">${w}</span><span class="lang">${FIL.has(w)?'Filipino':'English'}</span><br>${esc(q)} <span style="color:var(--mute)">(${esc(h)})</span></li>`}).join('')}</ol></div>`).join('')}
+
+const H=[
+[['Pasko','Arms up, shout "Merry!"'],['Paksiw','Make a sour face']],
+[['Puto','Puff your cheeks'],['Pato','Flap your arms and quack']],
+[['Parol','Make a star shape'],['Pera','Rub your fingers together']],
+[['Kendi','Unwrap a candy'],['Kandila','Stand still, then blow']],
+[['Hamon','Pat your tummy'],['Hapon','Bow']],
+[['Regalo','Hug a box'],['Relo','Tap your wrist']],
+[['Ninong','Hold out your palm'],['Ninang','Blow a kiss']],
+[['Siopao','Round hands like a bun'],['Siomai','Pinch your fingers'],['Suman','Roll your arms']],
+[['Bibingka','Clap overhead'],['Bingo','Jump and shout "Bingo!"'],['Bunga','Pick fruit up high']],
+[['Lechon','Spin around'],['Leche flan','Wobble'],['Lolo','Walk bent with a cane']],
+[['Kakanin','Stir a pot'],['Kanin','Scoop rice'],['Kain','Chomp']],
+[['Santa','"Ho ho ho!"'],['Sando','Flex your muscles'],['Sandok','Ladle scoop']],
+[['Kanta','Sing "Laaa!"'],['Kandila','Blow out a candle'],['Kalabaw','Finger horns']],
+[['Tala','Twinkle your fingers'],['Tatay','Salute'],['Tambol','Drum the air']]];
+const HK='xmas-hep-v1';let Hi=0;try{Hi=+localStorage.getItem(HK)||0}catch(e){}
+function hcard(anim){
+  Hi=(Hi+H.length)%H.length;try{localStorage.setItem(HK,Hi)}catch(e){}
+  const w=H[Hi];$('hmeta').textContent=`Round ${Hi+1} of ${H.length} · ${w.length} words`;
+  $('hwords').innerHTML=w.map(([x,a])=>`<b>${x}<small>${esc(a)}</small></b>`).join('');
+  $('hchant').textContent='Say it and do it: '+w.map(x=>x[0]).join(', ')+', '+w[0][0]+'...';
+  if(anim){const t=$('htag');t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}
+}
+function hlist(){const li=w=>`<li>${w.map(([x,a])=>`<span class="w">${x}</span> <span style="color:var(--mute)">(${esc(a)})</span>`).join('<br>')}</li>`;$('hrounds').innerHTML=`<div class="round"><h3>Two-word rounds<small>Warm-up</small></h3><ol>${H.slice(0,7).map(li).join('')}</ol></div><div class="round"><h3>Three-word rounds<small>Harder</small></h3><ol start="8">${H.slice(7).map(li).join('')}</ol></div>`}
+const P=[
+ ['Human tower','6 people','Stack up in a line, each person resting their hands on the head of the person in front. The one in front sits on the floor.'],
+ ['Shades and tangled arms','5 people','Two kneel in front, three stand behind. Everyone stretches their arms across each other, and the middle person points both hands straight up.'],
+ ['Heart frame','5 people','Four people form a big heart with their arms around the one in the middle, who sits in front and makes a small heart with their hands.'],
+ ['Awkward class photo','4 people','Two lie on the floor, chin in hands. Two sit on their backs, looking serious. Glasses earn bonus points.'],
+ ['Big wingspan','7 people','The tallest stands in the middle with arms in a V, shouting. Everyone else crouches lower and lower on each side, arms out and pointing.'],
+ ['Superhero squad','5 people','The leader crouches in the middle with fists ready. Two stand behind with arms up, and two drop low on each end in a fighting stance.']];
+const PK='xmas-pose-v1';let Pi=0,Pshow=false,Ptimer=null,Pleft=30;try{Pi=+localStorage.getItem(PK)||0}catch(e){}
+function pcard(){
+  Pi=(Pi+P.length)%P.length;try{localStorage.setItem(PK,Pi)}catch(e){}
+  const [n,c,d]=P[Pi];
+  $('pchips').innerHTML=P.map((x,i)=>`<button data-p="${i}" aria-pressed="${i===Pi}">Pose ${i+1}</button>`).join('');
+  $('pimg').src=`poses/pose${Pi+1}.jpg`;$('pimg').alt=n;
+  $('pcover').textContent=`Pose ${Pi+1} is ready`;$('pcover').hidden=Pshow;
+  $('pname').textContent=Pshow?`${n} · ${c}`:`Pose ${Pi+1} · ${c}`;
+  $('pdesc').textContent=Pshow?d:'Get your team ready. Reveal when everyone is watching.';
+  $('preveal').textContent=Pshow?'Hide pose':'Reveal pose';
+}
+function pstop(){clearInterval(Ptimer);Ptimer=null;$('ptime').textContent='Start 30s'}
+function ptick(){$('pclock').textContent=Pleft;$('pclock').className='timer'+(Pleft<=5?' low':'');}
+function pgallery(){$('pgallery').innerHTML=P.map(([n,c],i)=>`<button data-p="${i}"><img src="poses/pose${i+1}.jpg" alt="${n}" loading="lazy"><b>${i+1}. ${n}</b><small>${c}</small></button>`).join('')}
+
+const SW=[{n:"Christmas",c:[["Pasko", "Ang Pasko ay Sumapit"], ["Christmas", "Last Christmas"], ["Santa", "Santa Claus Is Coming to Town"], ["Snow", "Let It Snow"], ["Bells", "Jingle Bells"], ["Star / Bituin", "Twinkle, Twinkle, Little Star"], ["Night / Gabi", "Silent Night"], ["Home", "I'll Be Home for Christmas"], ["Tree", "Rockin' Around the Christmas Tree"], ["Merry", "We Wish You a Merry Christmas"], ["Joy", "Joy to the World"], ["Holy", "O Holy Night"], ["Noel", "The First Noel"], ["White", "White Christmas"], ["Blue", "Blue Christmas"], ["Gift / Regalo", ""], ["Winter", ""], ["Angel", ""]]},{n:"Christian songs",c:[["Jesus / Hesus", ""], ["God / Diyos", ""], ["Lord / Panginoon", ""], ["Grace", "Amazing Grace"], ["Great", "How Great Thou Art"], ["Worship", "Here I Am to Worship"], ["Way", "Way Maker"], ["Goodness", "Goodness of God"], ["Hosanna", "Hosanna by Hillsong"], ["Light / Liwanag", "Shine, Jesus, Shine"], ["Praise / Papuri", ""], ["Glory", ""], ["Hallelujah", ""], ["Amen", ""], ["Faith / Pananampalataya", ""], ["Cross / Krus", ""], ["Spirit / Espiritu", ""], ["Savior / Tagapagligtas", ""], ["Heaven", ""], ["Blessed / Pagpapala", ""], ["Mercy / Awa", ""], ["Peace / Kapayapaan", ""], ["Name", ""], ["Power", ""], ["Rock", ""], ["Lamb", ""], ["Salamat / Thank you", ""]]},{n:"Love",c:[["Love", "Can't Help Falling in Love"], ["Mahal", ""], ["Puso", "Pusong Bato"], ["Ikaw", "Ikaw by Yeng Constantino"], ["Heart", "My Heart Will Go On"], ["Kiss", "Kiss Me"], ["Baby", "Baby by Justin Bieber"], ["Crazy", "Crazy in Love"], ["Sweet", "Sweet Child o' Mine"], ["Pag-ibig", ""], ["Halik", ""], ["Forever", ""], ["Darling", ""], ["Together", ""], ["Miss you", ""], ["Akin", ""]]},{n:"Feelings",c:[["Happy / Masaya", "Happy by Pharrell Williams"], ["Sorry", "Sorry by Justin Bieber"], ["Cry / Iyak", ""], ["Sad / Malungkot", ""], ["Smile / Ngiti", ""], ["Lonely", ""], ["Alone", ""], ["Tears / Luha", ""], ["Pain / Sakit", ""], ["Hope / Pag-asa", ""], ["Free", ""], ["Beautiful / Maganda", ""]]},{n:"Nature and sky",c:[["Rain / Ulan", "Set Fire to the Rain"], ["Moon / Buwan", "Fly Me to the Moon"], ["Sun / Araw", "Here Comes the Sun"], ["Fire / Apoy", "Girl on Fire"], ["Sky / Langit", ""], ["Ocean / Dagat", ""], ["River", ""], ["Wind / Hangin", ""], ["Flower / Bulaklak", ""], ["Rainbow", ""], ["Summer", ""], ["Mountain / Bundok", ""], ["Paradise", ""]]},{n:"Time",c:[["Tonight", ""], ["Yesterday", "Yesterday by The Beatles"], ["Tomorrow / Bukas", "Tomorrow from Annie"], ["Today / Ngayon", ""], ["Morning / Umaga", ""], ["Midnight", ""], ["Time / Oras", ""], ["Sunday", ""], ["Year / Taon", ""]]},{n:"People",c:[["Mama / Nanay", "Bohemian Rhapsody"], ["Queen", "Dancing Queen"], ["Lady", "Lady Marmalade"], ["Girl", ""], ["Boy", ""], ["Papa / Tatay", ""], ["Friend / Kaibigan", ""], ["King", ""], ["Man", ""]]},{n:"Body",c:[["Hand / Kamay", "I Want to Hold Your Hand"], ["Eyes / Mata", ""], ["Lips / Labi", ""], ["Face / Mukha", ""], ["Hair", ""], ["Body", ""], ["Feet / Paa", ""]]},{n:"Things and places",c:[["Dance / Sayaw", "Dancing Queen"], ["Money / Pera", "Money, Money, Money"], ["Party", "Party in the U.S.A."], ["Radio", "Video Killed the Radio Star"], ["Road / Daan", "Take Me Home, Country Roads"], ["Music", ""], ["Car", ""], ["Phone", ""], ["City", ""], ["Train", ""], ["Window", ""], ["Dream / Pangarap", ""]]},{n:"Colors and numbers",c:[["Yellow", "Yellow by Coldplay"], ["Red", ""], ["Black", ""], ["Gold", ""], ["Green", ""], ["One / Isa", ""], ["Two / Dalawa", ""], ["Three", ""], ["Hundred", ""], ["Million", ""]]},{n:"Filipino words",c:[["Tadhana", "Tadhana by Up Dharma Down"], ["Sana", ""], ["Tayo", ""], ["Bakit", ""], ["Paalam", ""], ["Kailan", ""], ["Saan", ""], ["Lagi", ""], ["Buhay", ""], ["Pangako", ""], ["Hiling", ""], ["Kasama", ""]]},{n:"Quick little words",c:[["Hello", "Hello by Adele"], ["Goodbye", ""], ["Yes", ""], ["No", ""], ["Stop", ""], ["Run", ""], ["Fly / Lipad", ""], ["Up", ""], ["Down", ""], ["Go", ""]]}];
+let SF=[];
+const sfill=()=>{SF=SW.filter((g,i)=>!SA.g||SA.g===i+1).flatMap(g=>g.c.map(c=>[g.n,...c]))};
+const SK='xmas-song-v1';
+let SA={i:0,g:0,turn:0,teams:[['Team 1',0],['Team 2',0]]};try{Object.assign(SA,JSON.parse(localStorage.getItem(SK))||{})}catch(e){}
+let Stimer=null,Sleft=10;
+const ssave=()=>{try{localStorage.setItem(SK,JSON.stringify(SA))}catch(e){}};
+function scard(anim){
+  sfill();SA.i=(SA.i+SF.length)%SF.length;SA.turn%=SA.teams.length;ssave();
+  const [g,w,ex]=SF[SA.i];
+  $('smeta').textContent=`Word ${SA.i+1} of ${SF.length} · ${g}`;$('sword').textContent=w;
+  $('sex').textContent=ex?'Starter song: '+ex:'';
+  $('sturn').textContent=`${SA.teams[SA.turn][0]}'s turn`;
+  if(anim){const t=$('stag');t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}
+}
+function sclock(){$('sclock').textContent=Sleft>0?Sleft:'Time!';$('sclock').className='timer'+(Sleft<=3?' low':'')}
+function srun(){clearInterval(Stimer);Sleft=10;sclock();Stimer=setInterval(()=>{Sleft--;sclock();if(Sleft<=0)clearInterval(Stimer)},1000)}
+function sstop(){clearInterval(Stimer);Sleft=10;sclock()}
+function steams(){$('steams').innerHTML=SA.teams.map((t,i)=>`<div class="team"><input id="sn${i}" value="${esc(t[0])}" aria-label="Team name"><output>${t[1]}</output><button data-t="${i}" aria-label="Add a point">+</button></div>`).join('')}
+function slist(){$('srounds').innerHTML=SW.map((g,gi)=>`<div class="round"><h3>${g.n}<small>${g.c.length} words</small></h3><ul class="wl">${g.c.map(([w,ex],ci)=>`<li><button data-g="${gi}" data-c="${ci}"><span class="w">${esc(w)}</span>${ex?` <span style="color:var(--mute)">(${esc(ex)})</span>`:''}</button></li>`).join('')}</ul></div>`).join('')}
+function schips(){$('schips').innerHTML=['All',...SW.map(g=>g.n)].map((l,i)=>`<button data-r="${i}" aria-pressed="${SA.g===i}">${l}</button>`).join('')}
+
+const CQ=[{"n": "Christmas", "c": ["A Christmas song everyone knows", "A color you see everywhere at Christmas", "Something you hang on a Christmas tree", "One of Santa's reindeer", "Something Santa carries", "A Christmas movie", "What you leave out for Santa", "The best part of Christmas Day", "A gift every Filipino tito gives", "Something in a Christmas stocking", "A word in \"Jingle Bells\"", "Something that lights up at Christmas", "What you wear to a Christmas party", "A Christmas character", "Something you do on Christmas Eve"]}, {"n": "Noche Buena and handaan", "c": ["The star of the Noche Buena table", "A dessert at every Filipino party", "A pasta dish at a Filipino party", "Something you dip in sauce", "A drink at a Christmas party", "Food you bring home from a party (pabalot)", "A kakanin after Simbang Gabi", "The first food you grab at a buffet", "What goes with hamon", "Something always left over after Noche Buena", "A fruit on the table for New Year", "A snack you bring to a reunion"]}, {"n": "Filipino culture", "c": ["Something every Filipino house has", "A Filipino superstition", "Something lola always says", "Something you see in a jeepney", "A Filipino word for a relative", "A popular Filipino TV host", "A fiesta tradition", "A Filipino game from childhood", "Something in a balikbayan box", "A place in the Philippines for vacation", "What Filipinos say when they're late", "A Filipino hand gesture or way of pointing", "Something sold by street vendors", "A Filipino snack from the sari-sari store", "A word only Filipinos understand", "Something Filipinos bring to the beach", "A Filipino Christmas tradition", "Something you do when visiting ninong and ninang", "A Filipino dance", "A famous Filipino singer"]}, {"n": "Pinoy food", "c": ["A Filipino breakfast (silog)", "A Filipino soup", "A Filipino street food", "A Filipino dish with coconut milk", "A Filipino sawsawan", "A merienda favorite", "A Filipino fast-food order", "Something you put on rice", "A Filipino fruit", "A Filipino dish that's sour"]}, {"n": "All about you two", "c": ["Where you had your first date", "Who said \"I love you\" first", "Who is more makulit", "Who takes longer to get ready", "Your partner's favorite food", "Who cooks better", "Who spends more money", "Who falls asleep first", "Your partner's favorite song", "Who is more jealous", "Your dream vacation together", "Who is the better driver", "What your partner does when angry", "Your partner's most-used app", "Who wakes up earlier", "Who says sorry first", "Your partner's favorite Christmas food", "Your partner's best feature"]}, {"n": "This or that", "c": ["Bibingka or puto bumbong?", "Hamon or lechon?", "Spaghetti or pancit?", "Christmas lights: white or colored?", "Simbang Gabi: 4 AM mass or evening anticipated mass?", "Gift: cash or wrapped gift?", "Beach or mountains?", "Coffee or hot chocolate?", "Morning person or night owl?", "Karaoke or dancing?", "Leche flan or buko pandan?", "Exchange gift: funny or useful?"]}];
+const CK='xmas-couple-v1';
+let C={i:0,g:0,teams:[['Couple 1',0],['Couple 2',0],['Couple 3',0]]};try{Object.assign(C,JSON.parse(localStorage.getItem(CK))||{})}catch(e){}
+let CF=[],Ctimer=null;
+const csave=()=>{try{localStorage.setItem(CK,JSON.stringify(C))}catch(e){}};
+function ccard(anim){
+  CF=CQ.filter((g,i)=>!C.g||C.g===i+1).flatMap(g=>g.c.map(q=>[g.n,q]));
+  C.i=(C.i+CF.length)%CF.length;csave();
+  $('cmeta').textContent=`Question ${C.i+1} of ${CF.length} · ${CF[C.i][0]}`;$('cq').textContent=CF[C.i][1];
+  if(anim){const t=$('ctag');t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}
+}
+function cstop(){clearInterval(Ctimer);Ctimer=null;$('cgo').textContent=''}
+function cchips(){$('cchips').innerHTML=['All',...CQ.map(g=>g.n)].map((l,i)=>`<button data-r="${i}" aria-pressed="${C.g===i}">${l}</button>`).join('')}
+function cteams(){$('cteams').innerHTML=C.teams.map((t,i)=>`<div class="team"><input id="cn${i}" value="${esc(t[0])}" aria-label="Couple name"><output>${t[1]}</output><button data-t="${i}" aria-label="Add a point">+</button></div>`).join('')}
+function clist(){$('crounds').innerHTML=CQ.map((g,gi)=>`<div class="round"><h3>${g.n}<small>${g.c.length} questions</small></h3><ul class="wl">${g.c.map((q,ci)=>`<li><button data-g="${gi}" data-c="${ci}">${esc(q)}</button></li>`).join('')}</ul></div>`).join('')}
+
+const SUM=[
+ ['bring-me-to-jerusalem','Bring Me to Jerusalem','Adults, all ages','8 to 15 players','No teams, everyone plays solo','1 winner','1 prize for the last one standing','15 min · music, speaker, a host table'],
+ ['letter-race','Letter Race','All ages','22 players','2 teams of 11 (one letter each)','11 winners (1 team of 11)','11 prizes, or 1 team prize to share','15 min · 2 sets of 11 letter cards'],
+ ['hep-hep-hooray','Hep Hep Hooray','Kids','6 to 15 kids','No teams, kids play solo','1 winner','1 kid prize (consolation candies for all)','10 min · none'],
+ ['copy-the-pose','Copy the Pose','All ages','7 per team (14 for 2 teams, 21 for 3)','Teams of 7','7 winners (1 team of 7)','7 prizes, or 1 team prize to share','10 to 15 min · phone camera, TV or screen'],
+ ['song-association','Song Association','Adults, teens','5 per team (10 for 2 teams, 15 for 3)','Teams of 5','5 winners (1 team of 5)','5 prizes, or 1 team prize to share','15 min · none'],
+ ['hulaan-mo','Hulaan Mo ang Sagot','All ages','1 judge + 5 per team (16 for 3 teams)','Teams of 5, plus a judge','5 winners (1 team of 5)','5 prizes, or 1 team prize to share','15 min · a board or paper and marker per team'],
+ ['same-answer','Same Answer, Go!','Couples','3 to 6 couples (6 to 12 players)','Each couple is a team','2 winners (1 couple)','2 prizes, or 1 couple prize','15 min · none']];
+function sumrows(){$('sumbody').innerHTML=SUM.map(([id,n,who,pl,t,w,pr,tp])=>`<tr><td data-l="Game"><a href="#${id}">${n}</a><small>${who}</small></td><td data-l="Players">${pl}</td><td data-l="Teams">${t}</td><td data-l="Winners" class="n">${w}</td><td data-l="Prizes">${pr}</td><td data-l="Time, props">${tp}</td></tr>`).join('')}
+
+const HQ=[{"n": "Christmas", "c": ["A Christmas song", "One of Santa's reindeer", "A Christmas tree decoration", "A Christmas movie", "A color of Christmas", "Something in a Christmas stocking", "A Christmas character", "Something that jingles or lights up", "A gift for your ninang", "Something you do on Christmas Day", "A word that rhymes with Pasko", "An exchange gift under ₱300"]}, {"n": "Noche Buena", "c": ["A Noche Buena dish", "A Filipino party dessert", "A drink at a Christmas party", "A kakanin", "Something on top of a leche flan or cake", "A fruit on the New Year table", "Food you take home as pabalot", "Something you put in a fruit salad", "A pancit dish", "A dish with ham or hamon"]}, {"n": "Pinoy life", "c": ["A Filipino fruit", "A Jollibee item", "A pasalubong", "A Pinoy teleserye", "A Filipino street food", "A sari-sari store snack", "A Filipino breakfast", "A Filipino soup", "A sawsawan", "A Filipino superstition", "Something in a balikbayan box", "A province in the Philippines", "A tourist spot in the Philippines", "A Filipino childhood game", "A Filipino celebrity", "A Filipino singer or band", "A mode of transport in the Philippines", "A Filipino word for a relative", "Something lola keeps in her bag", "A Filipino fiesta"]}, {"n": "Everyday things", "c": ["Something inside a gift box", "Something in your bag right now", "Something in the kitchen", "Something in the bathroom", "Something you bring to the beach", "An app on your phone", "A fast-food chain", "A brand of instant noodles", "A school supply", "Something red", "Something round", "Something that smells good"]}, {"n": "Fun and random", "c": ["An animal at the zoo", "A superhero", "A Disney character", "A sport", "A musical instrument", "A job or profession", "A country in Asia", "A flower", "A body part above the neck", "A dance craze", "A cartoon from the 90s", "A famous landmark in the world", "A color of the rainbow", "A day of the week", "A planet"]}, {"n": "Faith", "c": ["A book of the Bible", "A character from the Bible", "One of the Ten Commandments", "A Christmas church tradition", "A word in a prayer", "Someone at the Nativity scene", "A Christian worship song", "A church activity"]}];
+const MK='xmas-hulaan-v1';
+let M={i:0,g:0,teams:[['Team 1',0],['Team 2',0],['Team 3',0]]};try{Object.assign(M,JSON.parse(localStorage.getItem(MK))||{})}catch(e){}
+let MF=[],Mtimer=null,Mleft=30;
+const msave=()=>{try{localStorage.setItem(MK,JSON.stringify(M))}catch(e){}};
+function mcard(anim){
+  MF=HQ.filter((g,i)=>!M.g||M.g===i+1).flatMap(g=>g.c.map(q=>[g.n,q]));
+  M.i=(M.i+MF.length)%MF.length;msave();
+  $('hmmeta').textContent=`Category ${M.i+1} of ${MF.length} · ${MF[M.i][0]}`;$('hmq').textContent=MF[M.i][1];
+  if(anim){const t=$('hmtag');t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}
+}
+function mtick(){$('hmclock').textContent=Mleft>0?Mleft:'Reveal!';$('hmclock').className='timer'+(Mleft<=5?' low':'')}
+function mstop(){clearInterval(Mtimer);Mtimer=null;Mleft=30;mtick();$('hmtime').textContent='Start 30s to guess';$('hmstep').textContent='Judge: write your answer secretly first.'}
+function mchips(){$('hmchips').innerHTML=['All',...HQ.map(g=>g.n)].map((l,i)=>`<button data-r="${i}" aria-pressed="${M.g===i}">${l}</button>`).join('')}
+function mteams(){$('hmteams').innerHTML=M.teams.map((t,i)=>`<div class="team"><input id="mn${i}" value="${esc(t[0])}" aria-label="Team name"><output>${t[1]}</output><button data-t="${i}" aria-label="Add a point">+</button></div>`).join('')}
+function mlist(){$('hmrounds').innerHTML=HQ.map((g,gi)=>`<div class="round"><h3>${g.n}<small>${g.c.length} categories</small></h3><ul class="wl">${g.c.map((q,ci)=>`<li><button data-g="${gi}" data-c="${ci}">${esc(q)}</button></li>`).join('')}</ul></div>`).join('')}
+
+function tabs(){
+  let cur=location.hash.slice(1);if(!games.some(g=>g.id===cur))cur=games[0].id;
+  games.forEach(g=>{$('game-'+g.id).hidden=g.id!==cur});
+  $('tabs').innerHTML=games.map(g=>`<a href="#${g.id}" aria-current="${g.id===cur}">${esc(g.name)}</a>`).join('')+'';
+}
+function chips(){
+  $('chips').innerHTML=['All rounds',...R.map(r=>r.n)].map((l,i)=>`<button data-r="${i}" aria-pressed="${S.round===i}">${l}</button>`).join('');
+}
+function list(){
+  let k=0;
+  $('rounds').innerHTML=R.map(r=>`<div class="round"><h3>${r.n}<small>${r.t}</small></h3><ol start="${k+1}">${r.c.map(c=>{k++;return `<li class="${S.used.includes(k)?'used':''}">${esc(c)}</li>`}).join('')}</ol></div>`).join('');
+}
+function pool(){
+  const out=[];R.forEach((r,ri)=>r.c.forEach((c,ci)=>{const n=ri*10+ci+1;if((S.round===0||S.round===ri+1)&&!S.used.includes(n))out.push(n)}));return out;
+}
+function card(anim){
+  const left=pool().length;
+  $('left').textContent=`${left} card${left===1?'':'s'} left in this deck`;
+  $('players').textContent=S.players;
+  if(S.last){const ri=Math.floor((S.last-1)/10);$('meta').textContent=`#${S.last} · ${R[ri].n}: ${R[ri].t}`;$('ch').textContent=R[ri].c[(S.last-1)%10];$('ch').className='ch'}
+  else{$('meta').textContent='Stop the music, then draw';$('ch').textContent='Ready when you are';$('ch').className='ch idle'}
+  if(anim){const t=$('tag');t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}
+}
+function render(a){sumrows();tabs();chips();list();card(a);lchips();lcard();lteams();llist();hcard();hlist();pcard();pgallery();schips();scard();steams();slist();cchips();ccard();cteams();clist();mchips();mcard();mteams();mlist()}
+
+function start(d){
+  if(d&&d.S){Object.assign(S,d.S);if(d.L)Object.assign(L,d.L)}
+  render();
+  window.addEventListener('hashchange',tabs);
+  $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.round=+b.dataset.r;save();chips();card()});
+  $('draw').addEventListener('click',()=>{
+    const p=pool();
+    if(!p.length){$('meta').textContent='This deck is empty';$('ch').textContent='Pick another round or reset';$('ch').className='ch idle';return}
+    S.last=p[Math.floor(Math.random()*p.length)];S.used.push(S.last);save();list();card(true);
+  });
+  $('reset').addEventListener('click',()=>{S.used=[];S.last=null;save();list();card()});
+  $('minus').addEventListener('click',()=>{S.players=Math.max(0,S.players-1);save();card()});
+  $('plus').addEventListener('click',()=>{S.players++;save();card()});
+  $('lchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;L.r=+b.dataset.r;L.i=0;L.shown=false;lsave();lchips();lcard(true)});
+  $('lnext').addEventListener('click',()=>{L.i++;L.shown=false;lsave();lcard(true)});
+  $('lprev').addEventListener('click',()=>{L.i--;L.shown=false;lsave();lcard(true)});
+  $('lshow').addEventListener('click',()=>{L.shown=!L.shown;lsave();lcard()});
+  $('teams').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;L.teams[+b.dataset.t][1]++;lsave();lteams()});
+  $('teams').addEventListener('input',e=>{const i=+e.target.id.slice(2);L.teams[i][0]=e.target.value;lsave()});
+  $('laddteam').addEventListener('click',()=>{L.teams.push(['Team '+(L.teams.length+1),0]);lsave();lteams()});
+  $('lresetsc').addEventListener('click',()=>{L.teams.forEach(t=>t[1]=0);lsave();lteams()});
+  $('hnext').addEventListener('click',()=>{Hi++;hcard(true)});
+  $('hprev').addEventListener('click',()=>{Hi--;hcard(true)});
+  $('hrand').addEventListener('click',()=>{let n;do{n=Math.floor(Math.random()*H.length)}while(n===Hi);Hi=n;hcard(true)});
+  const pick=e=>{const b=e.target.closest('button[data-p]');if(!b)return;Pi=+b.dataset.p;Pshow=false;pstop();Pleft=30;ptick();pcard()};
+  $('pchips').addEventListener('click',pick);
+  $('pgallery').addEventListener('click',e=>{pick(e);if(e.target.closest('button[data-p]'))document.getElementById('game-copy-the-pose').scrollIntoView?.({behavior:'smooth'})});
+  $('preveal').addEventListener('click',()=>{Pshow=!Pshow;pcard()});
+  $('ptime').addEventListener('click',()=>{
+    if(Ptimer){pstop();Pleft=30;ptick();return}
+    if(!Pshow){Pshow=true;pcard()}
+    Pleft=30;ptick();$('ptime').textContent='Reset';
+    Ptimer=setInterval(()=>{Pleft--;ptick();if(Pleft<=0){pstop();$('pclock').textContent='Freeze!'}},1000);
+  });
+  $('ssang').addEventListener('click',()=>{SA.turn=(SA.turn+1)%SA.teams.length;ssave();scard();srun()});
+  $('sout').addEventListener('click',()=>{const w=(SA.turn+1)%SA.teams.length;if(SA.teams.length===2){SA.teams[w][1]++}SA.i++;SA.turn=w;ssave();sstop();steams();scard(true)});
+  $('snext').addEventListener('click',()=>{SA.i++;ssave();sstop();scard(true)});
+  $('steams').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SA.teams[+b.dataset.t][1]++;ssave();steams()});
+  $('steams').addEventListener('input',e=>{SA.teams[+e.target.id.slice(2)][0]=e.target.value;ssave();scard()});
+  $('saddteam').addEventListener('click',()=>{SA.teams.push(['Team '+(SA.teams.length+1),0]);ssave();steams()});
+  $('sresetsc').addEventListener('click',()=>{SA.teams.forEach(t=>t[1]=0);ssave();steams()});
+  $('schips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SA.g=+b.dataset.r;SA.i=0;ssave();sstop();schips();scard(true)});
+  $('srounds').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;const gi=+b.dataset.g,ci=+b.dataset.c;SA.g=gi+1;SA.i=ci;ssave();sstop();schips();scard(true);document.getElementById('game-song-association').scrollIntoView?.({behavior:'smooth'})});
+  $('cchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;C.g=+b.dataset.r;C.i=0;csave();cstop();cchips();ccard(true)});
+  $('cnext').addEventListener('click',()=>{C.i++;cstop();ccard(true)});
+  $('cprev').addEventListener('click',()=>{C.i--;cstop();ccard(true)});
+  $('cstart').addEventListener('click',()=>{cstop();let n=3;$('cgo').textContent=n;Ctimer=setInterval(()=>{n--;if(n>0)$('cgo').textContent=n;else{$('cgo').textContent='Go!';clearInterval(Ctimer);Ctimer=null}},800)});
+  $('cteams').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;C.teams[+b.dataset.t][1]++;csave();cteams()});
+  $('cteams').addEventListener('input',e=>{C.teams[+e.target.id.slice(2)][0]=e.target.value;csave()});
+  $('caddteam').addEventListener('click',()=>{C.teams.push(['Couple '+(C.teams.length+1),0]);csave();cteams()});
+  $('cresetsc').addEventListener('click',()=>{C.teams.forEach(t=>t[1]=0);csave();cteams()});
+  $('crounds').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;C.g=+b.dataset.g+1;C.i=+b.dataset.c;csave();cstop();cchips();ccard(true);document.getElementById('game-same-answer').scrollIntoView?.({behavior:'smooth'})});
+  $('hmchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;M.g=+b.dataset.r;M.i=0;msave();mstop();mchips();mcard(true)});
+  $('hmnext').addEventListener('click',()=>{M.i++;mstop();mcard(true)});
+  $('hmprev').addEventListener('click',()=>{M.i--;mstop();mcard(true)});
+  $('hmtime').addEventListener('click',()=>{if(Mtimer){mstop();return}Mleft=30;mtick();$('hmtime').textContent='Reset';$('hmstep').textContent='Teams: agree on one guess and write it down.';Mtimer=setInterval(()=>{Mleft--;mtick();if(Mleft<=0){clearInterval(Mtimer);Mtimer=null;$('hmtime').textContent='Start 30s to guess';$('hmstep').textContent='Everyone show your answers now!'}},1000)});
+  $('hmteams').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;M.teams[+b.dataset.t][1]++;msave();mteams()});
+  $('hmteams').addEventListener('input',e=>{M.teams[+e.target.id.slice(2)][0]=e.target.value;msave()});
+  $('hmaddteam').addEventListener('click',()=>{M.teams.push(['Team '+(M.teams.length+1),0]);msave();mteams()});
+  $('hmresetsc').addEventListener('click',()=>{M.teams.forEach(t=>t[1]=0);msave();mteams()});
+  $('hmrounds').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;M.g=+b.dataset.g+1;M.i=+b.dataset.c;msave();mstop();mchips();mcard(true);document.getElementById('game-hulaan-mo').scrollIntoView?.({behavior:'smooth'})});
+}
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
