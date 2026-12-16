@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christmas party games</title>
-<meta name="claude:search" content="A host's guide page for Christmas party games, a summary tab of players, teams and winners, then one tab per game: Bring Me to Jerusalem, Letter Race, Hep Hep Hooray, Copy the Pose, Song Association, Same Answer and Hulaan Mo ang Sagot. Each tab has the rules, host tips, a card the host draws or reveals, timers and scoreboards, plus the full list of challenges, words or questions in Filipino and English. Festive pine green look, like a party game deck.">
+<meta name="claude:search" content="A host's guide page for Christmas party games, a program flow tab with the order of the night, a summary tab of players, teams and winners, then one tab per game: Bring Me to Jerusalem, Letter Race, Hep Hep Hooray, Copy the Pose, Song Association, Same Answer and Hulaan Mo ang Sagot. Each tab has the rules, host tips, a card the host draws or reveals, timers and scoreboards, plus the full list of challenges, words or questions in Filipino and English. Festive pine green look, like a party game deck.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -130,6 +130,14 @@ summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:44px;display:
 .tot div{background:var(--red);border-radius:16px;padding:16px 18px}
 .tot b{display:block;font:700 40px/1 Fredoka,sans-serif}
 .tot span{color:#ffe0e4}
+.flow{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;max-width:820px}
+.flow li{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:rgba(255,255,255,.05);border-radius:14px;padding:12px 16px;min-height:60px}
+.flow .n{font:700 22px Fredoka,sans-serif;color:var(--gold);min-width:2ch}
+.flow b{font:600 19px Fredoka,sans-serif}
+.flow li.game{background:rgba(215,38,61,.18)}
+.flow li.raffle{background:rgba(244,193,82,.14)}
+.flow select{font:16px Nunito,sans-serif;min-height:44px;border-radius:10px;border:0;padding:0 10px;background:var(--card);color:var(--cardink);margin-left:auto}
+.flow a{color:var(--gold);font-weight:700}
 footer{color:#7f9f90;font-size:14px;text-align:center;padding:24px 16px 36px;background:var(--bg2)}
 </style>
 </head>
@@ -142,6 +150,16 @@ footer{color:#7f9f90;font-size:14px;text-align:center;padding:24px 16px 36px;bac
   </div>
 </header>
 
+
+<main class="game" id="game-program-flow" hidden>
+  <section class="band">
+    <div class="wrap">
+      <h2 style="font-size:clamp(30px,4.4vw,46px)">Program flow</h2>
+      <p style="color:var(--mute);max-width:65ch">The order of the night. Pick which game goes in each game slot. Your choices are saved on this device.</p>
+      <ol class="flow" id="flowlist"></ol>
+    </div>
+  </section>
+</main>
 
 <main class="game" id="game-summary">
   <section class="band">
@@ -592,7 +610,7 @@ const R=[
  {n:'Round 4',t:'People edition',c:['Bring me someone born in December.','Bring me someone whose birthday is closest to Christmas.','Bring me a couple.','Bring me someone who traveled the farthest to attend.','Bring me someone who has known the host for more than 10 years.','Bring me someone who can sing a high note.','Bring me someone who can dance.','Bring me someone wearing the same color as you.','Bring me someone who has never won a raffle.','Bring me someone who can say "Merry Christmas" in three languages.']},
  {n:'Round 5',t:'Final showdown',c:['Bring me a shoe bigger than yours.','Bring me a phone with less than 10% battery.','Bring me a ₱100 bill.','Bring me a person with the same birth month as you.','Bring me a group of five people doing a Christmas pose.','Bring me someone who can imitate Santa Claus.','Bring me a person who can recite a Christmas song.','Bring me a family photo on your phone.','Bring me the person with the most Christmas spirit.','Bring me the host!']}
 ];
-const games=[{id:'summary',name:'Summary'},{id:'bring-me-to-jerusalem',name:'Bring Me to Jerusalem'},{id:'letter-race',name:'Letter Race'},{id:'hep-hep-hooray',name:'Hep Hep Hooray'},{id:'copy-the-pose',name:'Copy the Pose'},{id:'song-association',name:'Song Association'},{id:'same-answer',name:'Same Answer'},{id:'hulaan-mo',name:'Hulaan Mo'}];
+const games=[{id:'program-flow',name:'Program Flow'},{id:'summary',name:'Summary'},{id:'bring-me-to-jerusalem',name:'Bring Me to Jerusalem'},{id:'letter-race',name:'Letter Race'},{id:'hep-hep-hooray',name:'Hep Hep Hooray'},{id:'copy-the-pose',name:'Copy the Pose'},{id:'song-association',name:'Song Association'},{id:'same-answer',name:'Same Answer'},{id:'hulaan-mo',name:'Hulaan Mo'}];
 const K='xmas-bmtj-v1';
 const esc=s=>s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 let S={used:[],round:0,players:12,last:null};
@@ -772,6 +790,16 @@ function mchips(){$('hmchips').innerHTML=['All',...HQ.map(g=>g.n)].map((l,i)=>`<
 function mteams(){$('hmteams').innerHTML=M.teams.map((t,i)=>`<div class="team"><input id="mn${i}" value="${esc(t[0])}" aria-label="Team name"><output>${t[1]}</output><button data-t="${i}" aria-label="Add a point">+</button></div>`).join('')}
 function mlist(){$('hmrounds').innerHTML=HQ.map((g,gi)=>`<div class="round"><h3>${g.n}<small>${g.c.length} categories</small></h3><ul class="wl">${g.c.map((q,ci)=>`<li><button data-g="${gi}" data-c="${ci}">${esc(q)}</button></li>`).join('')}</ul></div>`).join('')}
 
+const FLOW=[['Welcoming'],['Icebreaker: Game 1',1],['Game 2',2],['Game 3',3],['Dinner time / Open mic'],['Game 4',4],['Game 5',5],['Raffle draw (minor prize)','r'],['Game 6',6],['Raffle draw (major prize)','r'],['Game 7',7],['Exchange gift']];
+const FK='xmas-flow-v1';let FS={};try{FS=JSON.parse(localStorage.getItem(FK))||{}}catch(e){}
+function flow(){
+  const gl=games.filter(g=>!['summary','program-flow'].includes(g.id));
+  $('flowlist').innerHTML=FLOW.map(([t,k],i)=>{
+    if(typeof k==='number'){const cur=FS[k]??gl[k-1]?.id??'';
+      return `<li class="game"><span class="n">${i+1}</span><b>${t}</b><select id="fs${k}" data-k="${k}" aria-label="${t}"><option value="">Choose a game</option>${gl.map(g=>`<option value="${g.id}"${g.id===cur?' selected':''}>${esc(g.name)}</option>`).join('')}</select>${cur?`<a href="#${cur}">Open</a>`:''}</li>`}
+    return `<li class="${k==='r'?'raffle':''}"><span class="n">${i+1}</span><b>${t}</b></li>`}).join('');
+}
+
 function tabs(){
   let cur=location.hash.slice(1);if(!games.some(g=>g.id===cur))cur=games[0].id;
   games.forEach(g=>{$('game-'+g.id).hidden=g.id!==cur});
@@ -795,7 +823,7 @@ function card(anim){
   else{$('meta').textContent='Stop the music, then draw';$('ch').textContent='Ready when you are';$('ch').className='ch idle'}
   if(anim){const t=$('tag');t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}
 }
-function render(a){sumrows();tabs();chips();list();card(a);lchips();lcard();lteams();llist();hcard();hlist();pcard();pgallery();schips();scard();steams();slist();cchips();ccard();cteams();clist();mchips();mcard();mteams();mlist()}
+function render(a){sumrows();flow();tabs();chips();list();card(a);lchips();lcard();lteams();llist();hcard();hlist();pcard();pgallery();schips();scard();steams();slist();cchips();ccard();cteams();clist();mchips();mcard();mteams();mlist()}
 
 function start(d){
   if(d&&d.S){Object.assign(S,d.S);if(d.L)Object.assign(L,d.L)}
@@ -858,6 +886,7 @@ function start(d){
   $('hmaddteam').addEventListener('click',()=>{M.teams.push(['Team '+(M.teams.length+1),0]);msave();mteams()});
   $('hmresetsc').addEventListener('click',()=>{M.teams.forEach(t=>t[1]=0);msave();mteams()});
   $('hmrounds').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;M.g=+b.dataset.g+1;M.i=+b.dataset.c;msave();mstop();mchips();mcard(true);document.getElementById('game-hulaan-mo').scrollIntoView?.({behavior:'smooth'})});
+  $('flowlist').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;FS[k]=e.target.value;try{localStorage.setItem(FK,JSON.stringify(FS))}catch(x){}flow()});
 }
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
