@@ -154,6 +154,8 @@ nav .pill{min-height:40px;padding:0 18px;font-size:14px}
 .pimg img{width:100%;height:100%;object-fit:cover;display:block}
 .pimg .tag{position:absolute;left:16px;bottom:16px;font-size:12px;color:#fff;background:rgba(30,24,22,.55);padding:6px 12px;border-radius:999px;backdrop-filter:blur(6px)}
 .fend{height:0}
+@media(max-width:860px){html{scroll-snap-type:y proximity}.feats .panel{scroll-snap-align:start}}
+
 @media(max-width:860px){.panel{position:relative;top:auto;height:auto;min-height:0;padding:56px 0;border-radius:28px 28px 0 0}.panel .w{grid-template-columns:minmax(0,1fr);gap:28px}.pimg{height:420px;order:-1}.fintro{padding:80px 0 50px}.fend{height:40px}}
 
 /* phone frame with the app UI, same screens as the prototype */
@@ -614,6 +616,49 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 /* nav: clear over the hero video, solid after it */
 (()=>{const n=document.querySelector('nav'), h=document.querySelector('.hero'); if(!n||!h) return;
   const upd=()=>n.classList.toggle('clear', scrollY < h.offsetHeight-64); upd(); addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd);})();
+
+/* card stack: one scroll = one card (desktop), gentle snap on phones */
+(function(){
+  const stack=document.querySelector('.feats .stack'); if(!stack) return;
+  const panels=[...stack.querySelectorAll('.panel')];
+  const desk=matchMedia('(min-width:861px)');
+  const NAV=64;
+  function snaps(){
+    let y=stack.getBoundingClientRect().top+scrollY-NAV; const out=[];
+    for(const p of panels){out.push(Math.round(y)); y+=p.offsetHeight;}
+    return out;
+  }
+  function target(dir){
+    const s=snaps(), y=scrollY, vh=innerHeight, first=s[0], last=s[s.length-1];
+    if(dir>0){
+      if(y<first-vh*.6||y>=last-4) return null;
+      return s.find(v=>v>y+4);
+    } else {
+      if(y<=first+4||y>last+vh*.6) return null;
+      return [...s].reverse().find(v=>v<y-4);
+    }
+  }
+  let lockUntil=0,jumpAt=0,last=0;
+  function go(t){const now=performance.now(); lockUntil=now+800; jumpAt=now; scrollTo({top:t,behavior:'smooth'});}
+  addEventListener('wheel',e=>{
+    const now=performance.now(), gap=now-last; last=now;
+    if(!desk.matches||e.ctrlKey||Math.abs(e.deltaY)<Math.abs(e.deltaX)) return;
+    const dir=Math.sign(e.deltaY); if(!dir) return;
+    const t=target(dir);
+    if(t==null){ if(now<lockUntil) e.preventDefault(); return; }
+    e.preventDefault();
+    if(now<lockUntil) return;
+    if(now-jumpAt<1500&&gap<110) return; /* ignore trackpad momentum from the last swipe */
+    go(t);
+  },{passive:false});
+  addEventListener('keydown',e=>{
+    if(!desk.matches||e.altKey||e.ctrlKey||e.metaKey) return;
+    const el=document.activeElement; if(el&&/INPUT|TEXTAREA|SELECT/.test(el.tagName)) return;
+    const dir={ArrowDown:1,PageDown:1,' ':e.shiftKey?-1:1,ArrowUp:-1,PageUp:-1}[e.key]; if(!dir) return;
+    const t=target(dir); if(t==null) return;
+    e.preventDefault(); if(performance.now()<lockUntil) return; go(t);
+  });
+})();
 
 /* waitlist: nothing is sent from this preview */
 document.querySelectorAll('[data-wl]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault(); const em=f.querySelector('input').value.trim(); const d=document.createElement('p'); d.className='wl-done'; d.innerHTML=I.heart; d.append(' Thank you! We’ll write to '+em+' when Bible&Prayer launches.'); f.replaceWith(d);}));
