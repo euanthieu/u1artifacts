@@ -1,4 +1,5 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body><title>BibleNPrayer</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>BibleNPrayer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=DM+Mono:wght@500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
@@ -305,6 +306,17 @@ body.fs .fs-exit svg{width:12px;height:12px}
 
 .rec{display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:24px}
 .rec canvas{width:100%;height:56px}
+.rec.compact{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;border-radius:18px}
+.rec.compact .mic{width:54px;height:54px;flex:none}
+.rec.compact .mic > svg:not(.mic-ring){width:22px;height:22px}
+.rec.compact .mic-ring{left:-6px;top:-6px;width:66px;height:66px}
+.rec.compact .rc-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rec.compact .timer{font-size:17px;line-height:1.2}
+.rec.compact .note{text-align:left}
+.rec.compact canvas{height:24px}
+.rec.compact #ractions{width:100%}
+.fhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.fhead .opt{font-size:12px;color:var(--muted);font-weight:500}
 .mic{width:80px;height:80px;border-radius:50%;background:var(--espresso);color:#fff;display:grid;place-items:center;position:relative}
 .mic.live{animation:pulse 1.2s infinite}
 .mic > svg:not(.mic-ring){width:30px;height:30px}
@@ -447,6 +459,51 @@ body.fs .fs-exit svg{width:12px;height:12px}
 .feed .it:last-child{border:0}
 .feed .it .face{margin:0;border:0;width:30px;height:30px;flex:none}
 .feed small{display:block;color:var(--muted);font-size:11.5px}
+.post{gap:12px;padding:16px}
+.ph{display:flex;gap:10px;align-items:center}
+.ph .face{margin:0;border:0;width:38px;height:38px;font-size:13px;flex:none}
+.ph .face svg{width:17px;height:17px}
+.ph > div{flex:1;min-width:0;font-size:14px;line-height:1.3}
+.ph small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.pq{font-family:var(--f-word);font-size:19px;line-height:1.42;margin:0}
+.pref{display:block;font-family:var(--f-ui);font-size:12px;color:var(--muted);margin-top:6px}
+.pt{font-family:var(--f-word);font-size:21px;line-height:1.28;margin:0;font-weight:500}
+.ptag{align-self:flex-start;display:inline-flex;gap:5px;align-items:center;font-size:11.5px;font-weight:600;color:var(--muted);background:var(--bg);padding:4px 10px;border-radius:999px}
+.pa{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.pa .grow{flex:1}
+.pshare{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted);padding:9px 12px;border-radius:999px}
+.pshare svg{width:15px;height:15px}
+.pm{display:flex;gap:12px;align-items:center}
+.pm .ic{width:48px;height:48px;border-radius:15px;background:#E7EEE5;color:var(--good);display:grid;place-items:center;flex:none}
+.pm .ic svg{width:22px;height:22px}
+.pm b{font-size:16px;line-height:1.3}
+.post .panel{border:0;padding:0;background:none;border-radius:0}
+.post .hscroll{margin:0 -16px;padding:0 16px}
+.faces{display:flex;padding-left:8px}
+.feed-chips{flex:none;position:sticky;top:-1px;z-index:3;margin:0 -20px;padding:8px 20px;background:linear-gradient(var(--bg) 80%,transparent)}
+.today-hd{display:flex;flex-direction:column;gap:10px}
+.today-hd h2{font-size:22px;margin:0}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--good)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--good);animation:fl 1.6s infinite}
+.today-stats{font-size:13px;color:var(--muted);margin-top:-6px}
+.today-stats b{color:var(--ink);font-weight:600}
+.votd-slim{display:flex;align-items:center;gap:12px;background:var(--espresso);color:#fff;border-radius:18px;padding:10px 10px 10px 14px;text-align:left;width:100%}
+.votd-slim .t{flex:1;min-width:0}
+.votd-slim .t small{display:block;font-size:10.5px;opacity:.7;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.votd-slim .t span{display:block;font-family:var(--f-word);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.votd-slim .pl{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:none}
+.pq-btn{display:block;width:100%;text-align:left;border-radius:12px;margin:-4px;padding:4px;width:calc(100% + 8px)}
+.pq-btn:active{background:var(--bg)}
+.pref .go{color:var(--espresso);font-weight:600;white-space:nowrap}
+.pshare.go{color:var(--espresso)}
+@keyframes flash{0%,60%{box-shadow:0 0 0 3px var(--warm, #C9875E)}100%{box-shadow:0 0 0 0 transparent}}
+.flash{animation:flash 2.2s ease-out}
+.feed-end{text-align:center;color:var(--muted);font-size:13px;padding:4px 0}
+.feed-load{display:flex;justify-content:center;gap:6px;padding:6px 0}
+.feed-load i{width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.4;animation:fl 1s infinite}
+.feed-load i:nth-child(2){animation-delay:.15s}.feed-load i:nth-child(3){animation-delay:.3s}
+@keyframes fl{50%{opacity:1}}
+.thank-q{font-family:var(--serif, Georgia, serif);font-size:18px;line-height:1.45;margin:0;padding:14px 16px;border-radius:14px;background:var(--sand, #F3EBE2)}
 .vis{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--muted)}
 .vis.pub{background:rgba(78,138,92,.14);color:var(--good)}
 .rm-btn{font-size:12px;font-weight:600;color:#A0503C;padding:6px 10px;border-radius:999px;border:1px solid rgba(160,80,60,.3)}
@@ -466,6 +523,17 @@ textarea.field{resize:none;line-height:1.45;display:block}
 .lang-tag{position:absolute;right:-5px;bottom:-3px;font-size:9px;font-weight:700;letter-spacing:.02em;background:var(--espresso);color:#fff;padding:1px 4px;border-radius:6px;border:1.5px solid var(--bg);line-height:1.25}
 .reasons .opt{display:flex;align-items:center;gap:12px;min-width:0}
 .reasons .opt small{display:block;color:var(--muted);font-size:12px;font-weight:500}
+.dd{position:relative;display:flex;flex-direction:column;gap:6px}
+.dd-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px 12px 16px;text-align:left;font-weight:500}
+.dd-btn.open{border-color:var(--espresso);box-shadow:inset 0 0 0 1px var(--espresso)}
+.dd-btn .chev{display:grid;place-items:center;color:var(--muted);transform:rotate(90deg);transition:transform .15s}
+.dd-btn.open .chev{transform:rotate(-90deg)}
+.dd-list{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(30,24,22,.12);max-height:280px;overflow-y:auto}
+.dd-list button{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 10px;border-radius:12px;text-align:left;font-weight:500}
+.dd-list button.on{background:var(--bg)}
+.dd-list .opt{display:flex;align-items:center;gap:12px;min-width:0}
+.dd-list .opt small,.dd-btn .opt small{display:block;color:var(--muted);font-size:12px;font-weight:500}
+.dd-btn .opt{display:flex;align-items:center;gap:12px;min-width:0}
 /* 3: chapters you have read */
 .rd{display:flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:#3D6A48;margin-top:1px}
 .chgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
@@ -490,6 +558,159 @@ textarea.field{resize:none;line-height:1.45;display:block}
 .voice.resp .wave-mini{height:16px}
 .voice.resp .wave-mini i{background:#D8C5B5}
 .voice.resp .wave-mini.on i{background:var(--espresso)}
+/* ---- log in / sign up ---- */
+.welcome{overflow-y:auto;scrollbar-width:none}
+.welcome::-webkit-scrollbar{display:none}
+.welcome.w-form h1{padding-top:64px;font-size:36px!important}
+.auth-form{gap:12px}
+.auth-top{display:flex;align-items:flex-start;gap:12px}
+.auth-top h2{font-size:22px;letter-spacing:-.02em}
+.auth-top .circle-btn{flex:none;width:36px;height:36px}
+.auth-fields{display:flex;flex-direction:column;gap:10px;margin:0}
+.flabel{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.flabel .field{padding:12px 14px;font-size:15px;font-weight:400}
+.flabel .field:focus{outline:none;border-color:var(--espresso);box-shadow:inset 0 0 0 1px var(--espresso)}
+.pw-wrap{position:relative;display:block}
+.pw-wrap .field{padding-right:64px}
+.pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:12.5px;font-weight:600;color:var(--espresso);padding:8px 10px;border-radius:999px}
+.auth-link{font-size:13px;font-weight:600;color:var(--espresso)}
+.auth-err{font-size:12.5px;color:#A0503C;font-weight:500;margin:0}
+.auth-err:empty{display:none}
+.auth-switch{text-align:center;font-size:13px;color:var(--muted);margin-top:2px}
+.avatar{cursor:pointer}
+/* ---- onboarding ---- */
+.onb{position:absolute;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;animation:fade .25s}
+.onb-art{position:relative;flex:none;height:44%;border-radius:0 0 40px 40px;overflow:hidden;isolation:isolate;display:grid;place-items:center}
+.onb-art > svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.onb-art::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,14,12,.05),rgba(20,14,12,.28))}
+.onb-art.short{height:26%}
+.onb-badge{width:92px;height:92px;border-radius:30px;background:rgba(255,255,255,.92);color:var(--espresso);display:grid;place-items:center;box-shadow:0 18px 40px rgba(30,24,22,.25);animation:up .35s ease-out}
+.onb-badge svg{width:42px;height:42px}
+.onb-art.short .onb-badge{width:68px;height:68px;border-radius:22px}
+.onb-art.short .onb-badge svg{width:30px;height:30px}
+.onb-nav{position:absolute;top:54px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:center}
+.onb-skip{background:rgba(30,24,22,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px}
+.onb-nav .circle-btn{width:38px;height:38px;background:rgba(255,255,255,.9);border:0}
+.onb-body{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:26px 24px 30px;display:flex;flex-direction:column;gap:12px}
+.onb-body::-webkit-scrollbar{display:none}
+.onb-step{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.app .onb-body h1{font-size:30px;line-height:1.08;letter-spacing:-.03em}
+.onb-body > p{color:var(--muted);font-size:15px;line-height:1.5}
+.onb-points{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:13.5px;color:var(--muted)}
+.onb-points li{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start}
+.onb-points li svg{color:var(--good);margin-top:2px}
+.onb-points b{color:var(--ink)}
+.onb-foot{margin-top:auto;display:flex;flex-direction:column;gap:14px;padding-top:12px}
+.onb-dots{display:flex;gap:6px;justify-content:center}
+.onb-dots button{width:8px;height:8px;border-radius:4px;background:#D5CEC8;transition:width .2s}
+.onb-dots button.on{width:24px;background:var(--espresso)}
+.onb-pick{display:flex;flex-wrap:wrap;gap:8px}
+.onb-pick .chip{display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 8px}
+.onb-pick .chip .flag{width:20px;height:20px}
+.onb-pick .chip small{opacity:.7;font-size:11px}
+/* onboarding v2: before sign-in, real app cards */
+.onb-top{flex:none;min-height:96px;padding:56px 18px 4px;display:flex;align-items:center;gap:12px}
+.onb-top .circle-btn{width:36px;height:36px;flex:none}
+.onb-prog{flex:1;display:flex;gap:5px}
+.onb-prog i{flex:1;height:4px;border-radius:2px;background:#DDD6D0;transition:background .2s}
+.onb-prog i.on{background:var(--espresso)}
+.onb-login{font-size:13px;font-weight:600;color:var(--espresso);white-space:nowrap;padding:6px 2px}
+.onb .onb-body{padding:10px 20px 24px;gap:12px}
+.app .onb .onb-body h1{font-size:26px}
+.onb .onb-body > p{font-size:14.5px;margin-top:-4px}
+.onb-prev{position:relative;background:var(--ground);border-radius:24px;padding:30px 10px 10px;display:flex;flex-direction:column;gap:8px;animation:up .3s ease-out}
+.onb-tag{position:absolute;top:9px;left:14px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.onb-prev .vt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:16px}
+.onb-prev .req{gap:10px;padding:14px}
+.onb-q{display:flex;flex-direction:column;gap:8px}
+.onb-q b{font-size:15px}
+.onb-q .chips{flex-wrap:wrap;overflow:visible}
+.sug-box{display:flex;flex-direction:column;gap:8px;padding-bottom:12px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.sug-box .next-cta{padding:10px 10px 10px 14px;border-radius:18px}
+.sug-box .next-cta b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sug-box .next-cta .go{width:36px;height:36px}
+/* onboarding v3: the landing page look (photo on top, dark brown and peach below) */
+#app:has(.onb2) .sbar{color:#fff}
+.onb2{background:#1E1816;color:#F5EDE4}
+.ob-photo{position:relative;flex:none;height:50%;background:#2A211D center/cover no-repeat;transition:height .25s}
+.ob-photo.short{height:38%}
+.ob-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,12,.55) 0%,rgba(20,14,12,0) 26%,rgba(30,24,22,0) 58%,#1E1816 100%)}
+.ob-top{position:absolute;z-index:2;top:54px;left:18px;right:18px;display:flex;align-items:center;gap:12px}
+.onb2 .onb-prog i{background:rgba(255,255,255,.3)}
+.onb2 .onb-prog i.on{background:#F3C9A2}
+.ob-skip{color:#fff;font-weight:600;font-size:13px;background:rgba(30,24,22,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:7px 13px;border-radius:999px}
+.ob-round{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(30,24,22,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center}
+.ob-cap{position:absolute;z-index:2;left:16px;bottom:16px;font-size:11.5px;color:rgba(245,237,228,.88);background:rgba(30,24,22,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:5px 10px;border-radius:999px}
+.ob-rec{position:absolute;z-index:2;right:20px;top:46%;transform:translateY(-50%);width:146px;background:rgba(255,255,255,.84);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:18px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink);box-shadow:0 14px 34px rgba(0,0,0,.3);animation:fade .5s}
+.ob-rec b{font-size:17px;font-weight:600}
+.ob-mic{width:34px;height:34px;border-radius:50%;background:var(--espresso);color:#fff;display:grid;place-items:center;animation:pulse 1.2s infinite}
+.ob-mic svg{width:16px;height:16px}
+.ob-rec .wave-mini{flex:none;width:100%;height:16px;justify-content:center}
+.ob-rec .wave-mini i{background:var(--espresso)}
+.ob-rec small{font-size:10px;color:var(--muted)}
+.ob-body{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:4px 24px 24px;display:flex;flex-direction:column;gap:14px}
+.ob-body::-webkit-scrollbar{display:none}
+.ob-kick{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;align-self:flex-start}
+.ob-ic{width:24px;height:24px;border-radius:7px;background:#F3C9A2;color:#3D312C;display:grid;place-items:center}
+.ob-ic svg{width:13px;height:13px}
+.app .onb2 h1{font-size:32px;line-height:1.04;font-weight:700;letter-spacing:-.035em;color:#F5EDE4;animation:up .35s ease-out}
+.onb2 h1 em{font-family:var(--f-word);font-style:italic;font-weight:400;color:#F3C9A2;letter-spacing:-.01em}
+.ob-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:1.5;color:rgba(245,237,228,.68)}
+.ob-list li{position:relative;padding-left:14px}
+.ob-list li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:#F3C9A2}
+.ob-q{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
+.ob-q b{font-size:15px}
+.ob-q span{font-size:12px;color:rgba(245,237,228,.6);margin-top:-4px}
+.ob-q .chips{flex-wrap:wrap;overflow:visible}
+.onb2 .chip{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:rgba(245,237,228,.88)}
+.onb2 .chip.on{background:#F3C9A2;border-color:#F3C9A2;color:#2B2421}
+.ob-foot{margin-top:auto;display:flex;flex-direction:column;align-items:stretch;gap:4px;padding-top:6px}
+.ob-btn{height:50px;border-radius:999px;background:#F3C9A2;color:#2B2421;font-weight:700;font-size:15px;transition:transform .12s}
+.ob-btn:active{transform:scale(.97)}
+.ob-link{font-size:13px;font-weight:600;color:rgba(245,237,228,.75);padding:8px}
+/* onboarding motion: slow photo zoom, text slides in from the swipe direction, live cards float in */
+.ob-photo{overflow:hidden}
+.ob-img{position:absolute;inset:0;background:center/cover no-repeat;animation:obKb 14s ease-out both;will-change:transform}
+@keyframes obKb{from{transform:scale(1.16) translateX(calc(var(--dx,1)*16px))}to{transform:scale(1.02)}}
+.app .onb2 .ob-body > *{animation:obIn .6s cubic-bezier(.2,.75,.2,1) both}
+.app .onb2 .ob-body > :nth-child(2){animation-delay:.08s}
+.app .onb2 .ob-body > :nth-child(3){animation-delay:.16s}
+.app .onb2 .ob-body > :nth-child(4){animation-delay:.24s}
+.app .onb2 .ob-body > :nth-child(5){animation-delay:.32s}
+.ob-list li{animation:obIn .6s cubic-bezier(.2,.75,.2,1) both}
+.ob-list li:nth-child(1){animation-delay:.2s}.ob-list li:nth-child(2){animation-delay:.3s}
+@keyframes obIn{from{opacity:0;transform:translateX(calc(var(--dx,1)*28px))}}
+.onb2 .onb-prog i{position:relative;overflow:hidden}
+.onb2 .onb-prog i.cur::after{content:"";position:absolute;inset:0;background:#F3C9A2;transform-origin:left;animation:obFill .8s ease-out both}
+@keyframes obFill{from{transform:scaleX(0)}}
+.ob-cap{animation:obUp .6s .4s both}
+@keyframes obUp{from{opacity:0;transform:translateY(10px)}}
+.ob-rec{top:26%;transform:none}
+.ob-float{animation:obPop .6s .35s cubic-bezier(.2,.8,.25,1.2) both,obBob 4.5s 1s ease-in-out infinite}
+@keyframes obPop{from{opacity:0;transform:translateY(14px) scale(.92)}}
+@keyframes obBob{50%{transform:translateY(-7px)}}
+.ob-rec .wave-mini i{animation:obWv 1s ease-in-out infinite}
+.ob-rec .wave-mini i:nth-child(3n){animation-delay:-.33s}.ob-rec .wave-mini i:nth-child(3n+1){animation-delay:-.66s}
+@keyframes obWv{50%{transform:scaleY(.35)}}
+.ob-fl{position:absolute;z-index:2;right:16px;bottom:52px}
+.ob-now,.ob-pr{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);border-radius:16px;padding:7px 12px 7px 7px;box-shadow:0 12px 30px rgba(0,0,0,.28);font-size:12px;line-height:1.25}
+.ob-now b,.ob-pr b{font-size:12.5px;font-weight:600}
+.ob-now small,.ob-pr small{display:block;font-size:10.5px;color:var(--muted)}
+.ob-eq{width:30px;height:30px;border-radius:50%;background:var(--espresso);display:flex;gap:2px;align-items:center;justify-content:center;flex:none}
+.ob-eq i{width:3px;height:12px;border-radius:2px;background:#fff;animation:obWv .9s ease-in-out infinite}
+.ob-eq i:nth-child(2){animation-delay:-.3s}.ob-eq i:nth-child(3){animation-delay:-.6s}
+.ob-heart{width:28px;height:28px;border-radius:50%;background:var(--warm);color:#fff;display:grid;place-items:center;flex:none}
+.ob-heart svg{width:13px;height:13px}
+.ob-prays{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.ob-pr{animation:obSlide .55s cubic-bezier(.2,.8,.25,1.15) both}
+@keyframes obSlide{from{opacity:0;transform:translateX(40px) scale(.95)}}
+.onb2 .chip{transition:background .2s,color .2s,border-color .2s}
+.onb2 .chip.on{animation:obPopChip .28s}
+@keyframes obPopChip{50%{transform:scale(1.07)}}
+.ob-btn{position:relative;overflow:hidden}
+.ob-btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:obShine 3.5s 1.2s ease-in-out infinite}
+@keyframes obShine{0%,60%{left:-60%}100%{left:130%}}
+.onb2{touch-action:pan-y;user-select:none;-webkit-user-select:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -696,7 +917,7 @@ const PRAYERS_TEXT = [
 const REASONS = ['Not the Bible verse','Cursing or insults','Sexual content','Politics or ads','Other'];
 const CAP = 100;
 function freshState(){ return {
-  tab:'today', points:1240, askedToday:1, cbView:'books', lang:'English', country:'Philippines', welcome:true, bibleView:'books', book:'Genesis', owned:[], read:seedRead(), sel:null, font:1,
+  tab:'today', feedK:'all', feedN:8, feedBusy:false, authView:null, user:null, onboard:0, ob:[], obGo:null, points:1240, askedToday:1, cbView:'books', lang:'English', country:'Philippines', welcome:true, bibleView:'books', book:'Genesis', owned:[], read:seedRead(), sel:null, font:1,
   verses: seedVerses(), myGen:null, downloaded:{Matthew:true}, reported:{}, reportPick:null, playing:null, prayTab:'wall',
   queue:[
     {id:'q1', ref:'Genesis 1:7', v:6, who:6, reports:5, reasons:{'Not the Bible verse':3,'Cursing or insults':2}, status:null},
@@ -709,7 +930,7 @@ function freshState(){ return {
     {id:'r1', title:'Healing for my 6-year-old daughter', who:'Anonymous', place:'Davao, Philippines', country:'Philippines', lang:'English', cat:'Health', day:1, total:23, hoursLeft:18, count:23, said:'Please pray for my daughter Ana. She has had a high fever for five days and the doctors are running tests. I am scared.', prayers:[0,1,2,3,4,5,6], age:2},
     {id:'r2', type:'text', title:'Job interview on Friday', who:'Joshua R.', place:'Cebu, Philippines', country:'Philippines', lang:'English', cat:'Work', day:2, total:88, hoursLeft:9, count:41, said:'I have a job interview this Friday. My family depends on it. Pray for calm and wisdom.', prayers:[2,4,6], age:5},
     {id:'r3', title:'Father in surgery tomorrow', who:'Anonymous', place:'Seoul, Korea', country:'Korea', lang:'Korean', cat:'Health', day:1, total:100, hoursLeft:22, count:100, said:'My father has heart surgery tomorrow morning. Please pray for the surgeons and for his recovery.', prayers:[1,3,5,7,0,2], age:1},
-    {id:'r4', title:'Bar exam in 10 days', who:'Anonymous', place:'Manila, Philippines', country:'Philippines', lang:'Tagalog', cat:'Exams', day:6, total:512, hoursLeft:4, count:67, said:'My bar exam is in 10 days. I post this every day until the exam. Pray for focus, memory and peace.', prayers:[0,5,3], age:9},
+    {id:'r4', type:'both', title:'Bar exam in 10 days', who:'Anonymous', place:'Manila, Philippines', country:'Philippines', lang:'Tagalog', cat:'Exams', day:6, total:512, hoursLeft:4, count:67, said:'My bar exam is in 10 days. I post this every day until the exam. Pray for focus, memory and peace.', prayers:[0,5,3], age:9},
     {id:'r5', type:'text', title:'Reconciliation with my brother', who:'Grace L.', place:'Singapore', country:'Singapore', lang:'English', cat:'Family', day:12, total:640, hoursLeft:15, count:18, said:'My brother and I have not spoken in three years. Pray that God softens both our hearts.', prayers:[6,2], age:4},
     /* meeting 5: circle requests use the same cards, seen only by that circle's members */
     {id:'cr1', circle:'c1', title:'Strength for Pastor Ben this Sunday', who:'Pastor Ben', place:'Manila', country:'Philippines', lang:'English', cat:'Faith', day:1, total:14, hoursLeft:16, count:14, said:'Please pray for me as I preach this Sunday. I have lost my voice a little this week.', prayers:[0,3,7,2], age:3},
@@ -828,14 +1049,18 @@ const navHTML = () => TABS.filter(t=>!t[3]).map(([k,l,ic])=>`<button data-tab="$
 /* revision 1: the top-right button is now country + language (it was Points) */
 function topBar(title){
   const c=regionOf(S.country);
-  return `<div class="top"><span class="avatar">JD</span><span class="ttl">${esc(title)}</span><button class="circle-btn region-btn" data-act="region" aria-label="Country: ${esc(c.n)}. Language: ${esc(S.lang)}. Change">${`<span class="flag">${c.flag}</span>`}<span class="lang-tag" aria-hidden="true">${LCODE[S.lang]||''}</span></button></div>`;
+  return `<div class="top"><button class="avatar" data-act="account" aria-label="Your account">${esc(userInit())}</button><span class="ttl">${esc(title)}</span><button class="circle-btn region-btn" data-act="region" aria-label="Country: ${esc(c.n)}. Language: ${esc(S.lang)}. Change">${`<span class="flag">${c.flag}</span>`}<span class="lang-tag" aria-hidden="true">${LCODE[S.lang]||''}</span></button></div>`;
 }
 function regionHTML(){
+  const R=REGIONS.find(c=>c.n===S.country)||REGIONS[0], L=langOf(S.lang)||LANGS[0], o=S.regOpen;
+  const dd=(k,label,cur,list)=>`<div class="dd"><b>${label}</b>
+      <button class="dd-btn ${o===k?'open':''}" data-act="regdd" data-k="${k}" aria-expanded="${o===k}" aria-haspopup="listbox">${cur}<span class="chev">${I.chev}</span></button>
+      ${o===k?`<div class="dd-list" role="listbox">${list}</div>`:''}</div>`;
+  const countries=REGIONS.map(c=>{const on=S.country===c.n; return `<button role="option" class="${on?'on':''}" data-country="${esc(c.n)}" aria-selected="${on}"><span class="opt"><span class="flag">${c.flag}</span>${esc(c.n)}</span>${on?sz(I.check,18):''}</button>`;}).join('');
+  const langs=LANGS.map(l=>{const on=S.lang===l.n; return `<button role="option" class="${on?'on':''}" data-setlang="${esc(l.n)}" aria-selected="${on}"><span class="opt"><span>${esc(l.n)}<small>Bible: ${esc(l.tr)}</small></span></span>${on?sz(I.check,18):''}</button>`;}).join('');
   return `<div class="sheet-head"><div><span class="kicker">Used across the whole app</span><h2 style="font-size:24px;margin-top:4px">Country and language</h2></div>${closeBtn}</div>
-    <div class="stack" style="gap:8px"><b>Country or region</b>
-      <div class="reasons">${REGIONS.map(c=>{const on=S.country===c.n; return `<button class="${on?'on':''}" data-country="${esc(c.n)}" aria-pressed="${on}"><span class="opt"><span class="flag">${c.flag}</span>${esc(c.n)}</span>${on?sz(I.check,18):''}</button>`;}).join('')}</div></div>
-    <div class="stack" style="gap:8px"><b>Language</b>
-      <div class="reasons">${LANGS.map(l=>{const on=S.lang===l.n; return `<button class="${on?'on':''}" data-setlang="${esc(l.n)}" aria-pressed="${on}"><span class="opt"><span>${esc(l.n)}<small>Bible: ${esc(l.tr)}</small></span></span>${on?sz(I.check,18):''}</button>`;}).join('')}</div></div>
+    ${dd('country','Country or region',`<span class="opt"><span class="flag">${R.flag}</span>${esc(R.n)}</span>`,countries)}
+    ${dd('lang','Language',`<span class="opt"><span>${esc(L.n)}<small>Bible: ${esc(L.tr)}</small></span></span>`,langs)}
     <p class="muted small">Your country never changes your language. Someone in the Philippines can read in Korean. The language also picks the Bible translation.</p>
     <button class="btn btn-dark btn-block" data-act="close">Done</button>`;
 }
@@ -848,41 +1073,111 @@ function langRace(){
     <p class="muted small">When every verse has a voice, that Bible is finished and a new round starts from Genesis 1:1.</p>
   </section>`;
 }
-function vToday(){
-  const nv = nextOpen();
-  const wall = S.requests.filter(r=>!r.circle && !S.prayed[r.id] && r.count<CAP).length;
-  const lv = level();
-  return `${topBar('BibleNPrayer')}
-  <button class="photo feature" data-act="votd" style="text-align:left">
-    ${scene('lake',7)}
-    <div class="between"><span class="pill">Verse of the day</span><span class="pill light">${I.play} Listen</span></div>
-    <div><blockquote>${esc(VOTD)}</blockquote><p class="cap">Psalm 23:1 · Read by Kim Ji-hoon, Seoul</p></div>
-  </button>
-  <section class="stack">
-    <div class="between"><h2>Today’s journey</h2><span class="link">3 steps</span></div>
-    <div class="hscroll">
-      <button class="tile" data-act="next"><div class="photo">${scene('dawn',3)}<span class="pill light">${sz(I.mic,13)} 1 min</span></div>
-        <h3>Read a verse</h3><p>${S.myGen===null&&nv>=0?`Genesis 1:${nv+1} is next in line for a voice.`:'You read Genesis. Exodus is next for you.'}</p></button>
-      <button class="tile" data-tab="pray"><div class="photo">${scene('meadow',5)}<span class="pill light">${wall} open</span></div>
-        <h3>Pray for someone</h3><p>Send a 20-second voice prayer to a stranger.</p></button>
-      <button class="tile" data-act="mine"><div class="photo">${scene('dusk',9)}<span class="pill light">${I.heart} ${mineNew()} new</span></div>
-        <h3>Prayers for you</h3><p>${mineNew()?`${mineNew()} new voices across your ${mainMine().length} requests.`:`Listen to everyone praying for your ${mainMine().length} requests.`}</p></button>
-    </div>
-  </section>
-  <section class="panel level">
-    <span class="lv">Level ${lv.L[0]}</span><h2>${esc(lv.L[1])}</h2>
-    <div class="steps">${LEVELS.map((l,i)=>`${i?'<span class="ln"></span>':''}<span class="s ${l[0]<lv.L[0]?'done':''} ${l[0]===lv.L[0]?'cur':''}">${l[0]}</span>`).join('')}</div>
-    <div class="level-stats"><div>Books you voiced<br><b class="tnum">${lv.v} of 66</b></div><div>To next level<br><b class="tnum">${lv.toNext} books</b></div></div>
-  </section>
-  ${langRace()}
-  <section class="panel">
-    <div class="between"><h2>Church race</h2><span class="muted small">This month</span></div>
+/* ---------- Home feed (after meeting 5): Home is one scrolling feed of posts. Pray / Play and Share on each post. ---------- */
+const FEED_KINDS = [['all','All'],['voice','Voices'],['req','Prayer requests'],['me','For you'],['mile','Milestones']];
+const FEED_STEP = 6;
+const agoTxt = m => m<1?'now':m<60?`${m}m ago`:m<1440?`${Math.round(m/60)}h ago`:`${Math.round(m/1440)}d ago`;
+const shareBtn = t => `<button class="pshare" data-act="fshare" data-t="${esc(t)}">${I.share} Share</button>`;
+const sysFace = (ic,bg) => `<span class="face" style="background:${bg}">${ic}</span>`;
+const pFace = w => w===null ? sysFace(I.pray,'#B9A58F') : `<span class="face" style="background:${person(w).c}">${esc(w===-1?'JD':initials(person(w).name))}</span>`;
+const postHead = (face, who, verb, sub) => `<div class="ph">${face}<div><b>${who}</b> <span class="muted">${verb}</span><small>${sub}</small></div></div>`;
+function versePost(i, m){
+  const v=S.verses[i]; if(!v) return null; const p=person(v.who), L=langOf(S.lang);
+  return {k:'voice', m, html:`${postHead(pFace(v.who), esc(v.who===-1?'You':p.name), 'read a verse', `${esc(p.place)} · ${agoTxt(m)}`)}
+    <button class="pq-btn" data-act="fbible" data-v="${i}" aria-label="Open Genesis 1:${i+1} in the Bible"><p class="pq">“${esc(GEN1[i])}”<span class="pref">Genesis 1:${i+1} · ${esc(S.lang)} · ${esc(L?L.tr:'')}</span></p></button>
+    <div class="voice" data-key="g1-${i}"><button class="icon-btn play" data-act="vquick" data-sc="g1" data-v="${i}" aria-label="Play Genesis 1:${i+1}">${I.play}</button>
+      <div style="flex:none;width:92px"><div class="nm">${esc(p.name.split(' ')[0])}’s voice</div><div class="sub">0:${String(v.secs).padStart(2,'0')}</div></div>${waveMini(i+5,18)}</div>
+    <div class="pa"><button class="pshare go" data-act="fbible" data-v="${i}">${I.book} Open Genesis 1 ${I.chev}</button><span class="grow"></span>${shareBtn(`Genesis 1:${i+1}`)}</div>`};
+}
+function reqPost(id, m){
+  const r=S.requests.find(x=>x.id===id); if(!r) return null;
+  const anon=r.who==='Anonymous', w=anon?null:PEOPLE.findIndex(p=>p.name.startsWith(r.who.split(' ')[0]));
+  const done=!!S.prayed[r.id], full=r.count>=CAP, n=r.count+(done?1:0);
+  return {k:'req', m, html:`${postHead(pFace(w<0?null:w), esc(r.who), 'asked for prayer', `${esc(r.place)} · Day ${r.day||1} · ${agoTxt(m)}`)}
+    <h3 class="pt">${esc(r.title)}</h3>
+    ${reqBody(r,false,true)}
+    <span class="muted small tnum">${n} of ${CAP} prayed today · ${r.hoursLeft}h left</span>
+    <div class="pa">${done?'<span class="top-pill ok">Prayed today</span>':full?`<button class="btn btn-white btn-sm" data-req="${r.id}">Full · listen</button>`:`<button class="btn btn-dark btn-sm" data-req="${r.id}">${sz(I.mic,15)} Pray</button>`}<button class="pshare go" data-act="fwall" data-r="${r.id}">On the wall ${I.chev}</button><span class="grow"></span>${shareBtn(r.title)}</div>`};
+}
+function feedPosts(){
+  const L=[], lv=level(), nv=nextOpen(), wall=S.requests.filter(r=>!r.circle && !S.prayed[r.id] && r.count<CAP).length;
+  const m1=S.myReqs.find(m=>m.id==='m1'), m3=S.myReqs.find(m=>m.id==='m3');
+  const add = x => { if(x) L.push(x); };
+  if(S.myGen!==null) add(versePost(S.myGen,0));
+  if(m1 && m1.newCount) add({k:'me', m:20, html:`${postHead(sysFace(I.heart,'var(--espresso)'),'For you','',agoTxt(20))}
+    <div class="pm"><div class="faces">${m1.ppl.slice(0,4).map(w=>`<span class="face" style="background:${person(w).c}">${esc(initials(person(w).name))}</span>`).join('')}</div>
+      <b>${m1.newCount} new voice prayers for “${esc(m1.title)}”</b></div>
+    <div class="pa"><button class="btn btn-dark btn-sm" data-act="wmine" data-wm="m1">${I.play} Listen</button></div>`});
+  add(versePost(10,9));
+  add(reqPost('r2',15));
+  add(versePost(8,27));
+  add(reqPost('r4',38));
+  add(versePost(7,52));
+  add({k:'me', m:64, html:`${postHead(sysFace(I.gift,'#C9875E'),'A thank-you for you','',`Anonymous, Seoul · ${agoTxt(64)}`)}
+    <p class="muted small" style="margin:0">God answered “Father in surgery tomorrow”, a request you prayed for.</p>
+    <blockquote class="thank-q">“Thank you all for praying. The surgery went well and my father is home. God is good.”</blockquote>
+    <span class="ptag">${sz(I.gift,12)} Love gift +12 points</span>`});
+  add({k:'mile', m:90, html:`${postHead(sysFace(I.star,'var(--good)'),'Language race','',agoTxt(90))}${langRace()}<div class="pa"><span class="grow"></span>${shareBtn('Language race')}</div>`});
+  add(reqPost('r5',130));
+  add({k:'voice', m:180, html:`${postHead(pFace(1),'Kim Ji-hoon','read the verse of the day',`Seoul · ${agoTxt(180)}`)}
+    <p class="pq">“${esc(VOTD)}”<span class="pref">Psalm 23:1</span></p>
+    <div class="pa"><button class="btn btn-dark btn-sm" data-act="votd">${I.play} Play</button><span class="grow"></span>${shareBtn('Psalm 23:1')}</div>`});
+  if(m3 && m3.newCount) add({k:'me', m:200, html:`${postHead(sysFace(I.heart,'var(--espresso)'),'For you','',agoTxt(200))}
+    <div class="pm"><div class="faces">${m3.ppl.slice(0,3).map(w=>`<span class="face" style="background:${person(w).c}">${esc(initials(person(w).name))}</span>`).join('')}</div>
+      <b>${m3.newCount} new voice prayer for “${esc(m3.title)}” · Day ${m3.day}</b></div>
+    <div class="pa"><button class="btn btn-dark btn-sm" data-act="wmine" data-wm="m3">${I.play} Listen</button></div>`});
+  add(versePost(5,260));
+  add({k:'mile', m:300, html:`${postHead(sysFace(I.star,'var(--good)'),'Church race','This month',agoTxt(300))}
     <div class="lb">
       <div class="lb-row"><span class="n">1</span><span>Onnuri Church, Seoul</span><b class="tnum">2,318</b></div>
       <div class="lb-row me"><span class="n">2</span><span>Davao Victory Church<span class="you">You</span></span><b class="tnum">${(1204+(S.myGen!==null?1:0)).toLocaleString()}</b></div>
       <div class="lb-row"><span class="n">3</span><span>Baguio Cathedral</span><b class="tnum">987</b></div>
-    </div>
+    </div><div class="pa"><span class="grow"></span>${shareBtn('Church race')}</div>`});
+  add(reqPost('r1',340));
+  add(versePost(4,400));
+  add(versePost(3,610));
+  const c1=S.circles.find(c=>c.id==='c1');
+  if(c1) add({k:'mile', m:1440, html:`${postHead(sysFace(I.circles,'var(--good)'),esc(c1.name),'your circle',agoTxt(1440))}
+    <div class="pm"><span class="ic">${I.check}</span><b>Our Bible was finished for the ${c1.finished===3?'3rd':c1.finished+'th'} time. Round ${c1.finished+1} has begun.</b></div>
+    <div class="pa"><button class="btn btn-white btn-sm" data-act="wcircle" data-wc="c1">Open circle</button><span class="grow"></span>${shareBtn(c1.name)}</div>`});
+  add(versePost(2,1600));
+  add({k:'mile', m:2880, html:`${postHead(sysFace(I.levels,'var(--good)'),'You','reached a new level',agoTxt(2880))}
+    <section class="panel level"><span class="lv">Level ${lv.L[0]}</span><h2>${esc(lv.L[1])}</h2>
+    <div class="steps">${LEVELS.map((l,i)=>`${i?'<span class="ln"></span>':''}<span class="s ${l[0]<lv.L[0]?'done':''} ${l[0]===lv.L[0]?'cur':''}">${l[0]}</span>`).join('')}</div>
+    <div class="level-stats"><div>Books you voiced<br><b class="tnum">${lv.v} of 66</b></div><div>To next level<br><b class="tnum">${lv.toNext} books</b></div></div></section>
+    <div class="pa"><span class="grow"></span>${shareBtn('My level')}</div>`});
+  add(versePost(1,3100));
+  add(versePost(0,4300));
+  return L.sort((a,b)=>a.m-b.m);
+}
+function feedHTML(){
+  const all=feedPosts(), list=S.feedK==='all'?all:all.filter(x=>x.k===S.feedK), shown=list.slice(0,S.feedN), more=list.length>shown.length;
+  return `<div class="chips feed-chips">${FEED_KINDS.map(([v,l])=>`<button class="chip ${S.feedK===v?'on':''}" data-act="feedf" data-k="${v}">${l}</button>`).join('')}</div>
+    ${shown.map(x=>`<article class="panel post">${x.html}</article>`).join('')}
+    ${more?`<div class="feed-load" id="feedmore" aria-label="Loading more"><i></i><i></i><i></i></div>`:`<p class="feed-end">You’re all caught up ${I.check}</p>`}`;
+}
+/* the phone frame is scaled on the page, so convert on-screen distance back to scroll distance */
+function scrollToEl(el, gap){ const sc=$('#screen'), r=sc.getBoundingClientRect(), k=(r.height/sc.clientHeight)||1;
+  sc.scrollTop=Math.max(0, sc.scrollTop + (el.getBoundingClientRect().top - r.top)/k - gap); }
+function feedMore(){
+  if(S.tab!=='today' || S.feedBusy || !$('#feedmore')) return;
+  const sc=$('#screen'); if(sc.scrollTop+sc.clientHeight < sc.scrollHeight-260) return;
+  S.feedBusy=true;
+  setTimeout(()=>{ S.feedBusy=false; if(S.tab!=='today') return; const st=sc.scrollTop; S.feedN+=FEED_STEP; render(); sc.scrollTop=st; }, 650);
+}
+const wnThanksHTML = () => `<div class="sheet-head"><div><span class="kicker">God answered · Father in surgery tomorrow</span><h2 style="font-size:24px;margin-top:4px">A thank-you for you</h2></div>${closeBtn}</div>
+    <blockquote class="thank-q">“Thank you all for praying. The surgery went well and my father is home. God is good.”</blockquote>
+    <p class="muted small">From Anonymous, Seoul. They sent this to all 100 people who prayed.</p>
+    <div class="free-note">${sz(I.gift,17)}<span><b>Love gift: +12 points.</b> You prayed 2 days, so you got 2 shares. It’s already in your balance.</span></div>
+    <button class="btn btn-dark btn-block" data-act="close">Amen</button>`;
+function vToday(){
+  return `${topBar('BibleNPrayer')}
+  <section class="today-hd">
+    <div class="between"><h2>Happening today</h2><span class="live"><i></i>Live</span></div>
+    <p class="today-stats"><b class="tnum">${(128+(S.myGen!==null?1:0)).toLocaleString()}</b> voices · <b class="tnum">${S.requests.filter(r=>!r.circle).length+37}</b> prayer requests · <b class="tnum">1,204</b> prayers</p>
+    <button class="votd-slim" data-act="votd"><div class="t"><small>Verse of the day · Psalm 23:1</small><span>${esc(VOTD)}</span></div><span class="pl">${I.play}</span></button>
   </section>
+  ${feedHTML()}
   <button class="btn btn-white btn-block" data-tab="admin">${sz(I.shield,17)} Admin: report queue <span class="badge">${openReports()}</span></button>
   <p class="proto">Prototype with example data. In the real app the admin queue is a separate dashboard. Points and payments are not real.</p>`;
 }
@@ -972,19 +1267,20 @@ function praySeg(){
   return `<div class="seg"><button class="${S.prayTab==='wall'?'on':''}" data-pt="wall">Wall</button><button class="${S.prayTab==='mine'?'on':''}" data-pt="mine">For me ${nn?`<span class="badge">${nn}</span>`:''}</button><button class="${S.prayTab==='history'?'on':''}" data-pt="history">History</button></div>`;
 }
 function reqBody(r, big, primary){
-  if(r.type==='text') return `<div class="req-text ${big?'big':''}"><span class="tag">${sz(I.edit,12)} Prayer request</span>${esc(r.said)}</div>`;
-  return `<div class="voice ${big||primary?'':'sm'}" data-key="req-${r.id}"><button class="icon-btn play" data-act="playreq" data-r="${r.id}" aria-label="Play their request">${I.play}</button>
-      <div style="flex:none;width:106px"><div class="nm">Prayer request</div><div class="sub">Voice · 0:${String(12+r.title.length%15).padStart(2,'0')}</div></div>${waveMini(r.title.length,big?20:14)}</div>`;
+  const txt = `<div class="req-text ${big?'big':''}"><span class="tag">${sz(I.edit,12)} Prayer request</span>${esc(r.said)}</div>`;
+  if(r.type==='text') return txt;
+  return (r.type==='both'?`<div class="stack" style="gap:8px">`:'')+`<div class="voice ${big||primary?'':'sm'}" data-key="req-${r.id}"><button class="icon-btn play" data-act="playreq" data-r="${r.id}" aria-label="Play their request">${I.play}</button>
+      <div style="flex:none;width:106px"><div class="nm">Prayer request</div><div class="sub">Voice · 0:${String(12+r.title.length%15).padStart(2,'0')}</div></div>${waveMini(r.title.length,big?20:14)}</div>`+(r.type==='both'?txt+'</div>':'');
 }
 const STAR = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>';
-const nFilters = () => ['cat','country','lang'].filter(k=>S.wf[k]!=='All').length;
+const nFilters = () => ['country','lang'].filter(k=>S.wf[k]!=='All').length;
 function wallItems(){
   const f=S.wf, q=f.q.trim().toLowerCase();
   const sc=CS();
   let list=S.requests.filter(r=> inScope(r,sc) &&
-    (!q || (r.title+' '+r.said+' '+r.place+' '+(r.cat||'')).toLowerCase().includes(q)) &&
+    (!q || (r.title+' '+r.said+' '+r.place).toLowerCase().includes(q)) &&
     (!f.notToday || !S.prayed[r.id]) && (!f.favOnly || S.favs[r.id]) &&
-    (f.cat==='All' || r.cat===f.cat) && (f.country==='All' || r.country===f.country) && (f.lang==='All' || r.lang===f.lang));
+    (f.country==='All' || r.country===f.country) && (f.lang==='All' || r.lang===f.lang));
   list.sort(f.sort==='ending' ? (a,b)=>a.hoursLeft-b.hoursLeft : (a,b)=>(a.age||0)-(b.age||0));
   return list;
 }
@@ -995,7 +1291,7 @@ function wallCard(r){
   const done=S.prayed[r.id], full=r.count>=CAP, n=Math.min(CAP,prayCount(r)), shown=r.prayers.slice(0,3), fav=S.favs[r.id];
   return `<article class="req">
       <div class="between" style="align-items:flex-start;gap:8px">
-        <button class="req-top" data-req="${r.id}" style="flex:1"><div class="stack" style="gap:4px"><h3>${esc(r.title)}</h3><div class="row" style="gap:8px"><span class="rcat">${esc(r.cat||'Other')}</span><span class="dayp">Day ${r.day||1}</span></div><span class="who">${esc(r.who)} · ${esc(r.place)}</span></div></button>
+        <button class="req-top" data-req="${r.id}" style="flex:1"><div class="stack" style="gap:4px"><h3>${esc(r.title)}</h3><div class="row" style="gap:8px"><span class="dayp">Day ${r.day||1}</span></div><span class="who">${esc(r.who)} · ${esc(r.place)}</span></div></button>
         <div class="stack" style="gap:4px;align-items:center"><div class="ring" style="--p:${(r.hoursLeft/24).toFixed(2)}" title="${r.hoursLeft} hours left"><span class="tnum">${r.hoursLeft}h</span></div>
         <button class="star ${fav?'on':''}" data-act="fav" data-r="${r.id}" aria-pressed="${fav?'true':'false'}" aria-label="${fav?'Remove from saved':'Save this request'}">${STAR}</button></div></div>
       ${reqBody(r,false,true)}
@@ -1043,7 +1339,7 @@ function vMine(){
   ${list.map(m=>`<article class="mreq">
     <button class="mreq-main" data-mine="${m.id}" aria-label="Open ${esc(m.title)}">
       <div class="between" style="align-items:flex-start"><div class="stack" style="gap:4px;min-width:0"><div class="row" style="gap:6px"><span class="dayp">Day ${m.day}</span><span class="muted small">since ${esc(m.since)}</span></div><h3>${esc(m.title)}</h3>
-        <span class="who">${m.type==='text'?sz(I.edit,11)+' Text':sz(I.mic,11)+' Voice'} · ${m.anon?'Anonymous':'Your name'}</span></div>
+        <span class="who">${m.type==='text'?sz(I.edit,11)+' Text':m.type==='both'?sz(I.mic,11)+' Voice + text':sz(I.mic,11)+' Voice'} · ${m.anon?'Anonymous':'Your name'}</span></div>
         ${m.status==='ended'?'<span class="cap full">Ended</span>':`<div class="ring" style="--p:${(m.hoursLeft/24).toFixed(2)}" title="${m.hoursLeft} hours left"><span class="tnum">${m.hoursLeft}h</span></div>`}</div>
       <div class="row" style="flex-wrap:wrap"><div class="faces">${m.ppl.slice(0,4).map(face).join('')}</div><span class="cap tnum">${m.count} / ${CAP} today</span><span class="muted small tnum">${m.total.toLocaleString()} total</span>${m.newCount?`<span class="badge">${m.newCount} new</span>`:''}</div>
     </button>
@@ -1061,7 +1357,7 @@ function vMineOne(m){
     <div class="between"><span class="pill">${m.anon?'Posted anonymously':'Posted with your name'}</span><span class="pill light">${m.status==='ended'?'Ended':`${m.hoursLeft}h left`}</span></div>
     <div><h2 style="color:#fff">${esc(m.title)}</h2><div class="row" style="margin-top:6px;align-items:baseline"><span class="big-num tnum">${m.count}</span><span style="opacity:.85">prayed today · ${m.total.toLocaleString()} over ${m.day} day${m.day>1?'s':''}</span></div></div>
   </section>
-  ${m.type==='text'?`<div class="req-text big"><span class="tag">${sz(I.edit,12)} Your prayer request</span>${esc(m.said)}</div>`:''}
+  ${m.type==='text'||m.type==='both'?`<div class="req-text big"><span class="tag">${sz(I.edit,12)} Your prayer request</span>${esc(m.said)}</div>`:''}
   ${m.status==='ended'?decidePanel(m):`<div class="row"><button class="btn btn-dark" style="flex:1" data-act="playall" data-m="${m.id}" ${m.count?'':'disabled'}>${I.play} Play all</button>
     <button class="btn btn-white" style="flex:1" data-act="manswered" data-m="${m.id}">God answered</button></div>
   <p class="keep-note">Today’s voices are kept for ${m.hoursLeft} more hours. Then you can continue to Day ${m.day+1}, mark it answered, or cancel. <button class="link" data-act="mcancel" data-m="${m.id}" style="display:inline">Cancel request</button></p>`}
@@ -1300,17 +1596,137 @@ function openJoin(){
   });
 }
 const VIEW = {today:vToday, bible:vBible, pray:vPray, circles:vCircles, points:vPoints, admin:vAdmin};
-const welcomeHTML = () => `<div class="welcome">${scene('lake',21)}
-    <div><h1>Read the Word together</h1><p class="tag">One verse, one voice. Prayer you can hear.</p></div>
-    <div class="auth">
-      <button class="btn btn-dark btn-block" data-act="enter">Create new account</button>
-      <button class="btn btn-plain btn-block" data-act="enter">I already have an account</button>
-      <div class="or">Sign up with</div>
-      <div class="socials"><button data-act="enter" aria-label="Continue with Apple">${I.apple}</button><button data-act="enter" aria-label="Continue with Google">${I.google}</button><button data-act="enter" aria-label="Continue with Facebook">${I.fb}</button></div>
+/* ---------- log in / sign up (prototype: any valid-looking email or mobile and a 6+ character password works; nothing is stored) ---------- */
+const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+const isPhone = v => /^\+?[0-9][0-9\s-]{8,}$/.test(v);
+const userInit = () => S.user ? initials(S.user.name).toUpperCase() : 'JD';
+const nameFrom = id => isEmail(id) ? id.split('@')[0].split(/[._-]+/).filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ') || 'Friend' : 'Friend';
+const socialsHTML = () => `<div class="socials"><button data-act="social" data-p="Apple" aria-label="Continue with Apple">${I.apple}</button><button data-act="social" data-p="Google" aria-label="Continue with Google">${I.google}</button><button data-act="social" data-p="Facebook" aria-label="Continue with Facebook">${I.fb}</button></div>`;
+function authFormHTML(){
+  const login = S.authView==='login';
+  return `<div class="auth auth-form">
+    <div class="auth-top"><button class="circle-btn" data-act="authback" aria-label="Back">${I.back}</button><div><h2>${login?'Welcome back':'Create your account'}</h2><span class="muted small">${login?'Log in to keep reading and praying.':'Free, and it only takes a minute.'}</span></div></div>
+    <form class="auth-fields" id="authform" novalidate>
+      ${login?'':`<label class="flabel">Name<input class="field" id="aname" autocomplete="name" maxlength="40" placeholder="Your name"></label>`}
+      <label class="flabel">Email or mobile number<input class="field" id="aid" autocomplete="username" inputmode="email" placeholder="you@email.com or 0917 123 4567"></label>
+      <label class="flabel">Password<span class="pw-wrap"><input class="field" id="apass" type="password" autocomplete="${login?'current-password':'new-password'}" placeholder="${login?'Your password':'At least 6 characters'}"><button type="button" class="pw-eye" data-act="pweye" aria-label="Show password">Show</button></span></label>
+      ${login?`<button type="button" class="auth-link" data-act="forgot" style="align-self:flex-end">Forgot password?</button>`:''}
+      <p class="auth-err" id="aerr" role="alert"></p>
+      <button type="submit" class="btn btn-dark btn-block" id="asubmit" disabled>${login?'Log in':'Create account'}</button>
+    </form>
+    <div class="or">or continue with</div>
+    ${socialsHTML()}
+    <p class="auth-switch">${login?'New here?':'Already have an account?'} <button class="auth-link" data-act="${login?'gosignup':'gologin'}">${login?'Create an account':'Log in'}</button></p>
+  </div>`;
+}
+/* ---------- onboarding: the first thing a new visitor sees, before sign-in.
+   Three screens with the app's real cards (tap to play), one question, then suggestions on the sign-in screen. ---------- */
+const OB_Q = [['listen','Listen to the Bible'],['read','Read verses aloud'],['ask','Ask for prayer'],['pray','Pray for others'],['church','Join my church or group']];
+const OB_TIP = 'You can do this after you create your free account.';
+/* the four sections of the Bible&Prayer landing page, one per screen; photos are copied from that page into img/ */
+const ONB = [
+  {img:'img/ob-listen.jpg', k:'Listen', ic:I.play, h:'Hear the Bible in', em:'your generation’s voices', cap:'Genesis 1, read by 13 people',
+   b:['Each of the 31,102 verses is read by a different person, so a chapter becomes a choir of accents.','Press play on the bus, at the gym or before sleep. The first 7 verses of every chapter are free.']},
+  {img:'img/ob-pray.jpg', k:'Pray', ic:I.mic, h:'Ask for prayer', em:'with your voice', cap:'20-second voice prayers',
+   b:['Exams, family, a big decision: record a voice message, write it out, or both. Anonymous if you like.','Up to 100 people a day pray back with 20-second voice prayers you can replay.']},
+  {img:'img/ob-read.jpg', k:'Read aloud', ic:I.book, h:'Give one verse', em:'your voice', cap:'Genesis 1:12 is next in line', rec:true,
+   b:['The app hands you the next verse nobody has read yet, one in each of the 66 books.','Record, listen back and re-record as often as you like. Every accent belongs.']},
+  {img:'img/ob-circle.jpg', k:'Circles', ic:I.circles, h:'Read and pray', em:'together', cap:'A circle’s own Bible', q:true,
+   b:['Your youth group, campus fellowship, barkada or Bible study gets a circle of its own.','Finish the whole Bible together, with your own members-only prayer wall.']},
+];
+function onboardHTML(){
+  const i=Math.max(0,Math.min(ONB.length-1,S.onboard)), o=ONB[i], last=i===ONB.length-1, sel=S.ob||[], nv=nextOpen();
+  const q = o.q ? `<div class="ob-q"><b>What brings you here?</b><span>Pick any. We’ll suggest where to start.</span>
+      <div class="chips">${OB_Q.map(([v,l])=>`<button class="chip sm ${sel.includes(v)?'on':''}" data-act="obq" data-v="${v}" aria-pressed="${sel.includes(v)}">${l}</button>`).join('')}</div></div>` : '';
+  const fl = i===0 ? `<div class="ob-fl ob-float ob-now" aria-hidden="true"><span class="ob-eq"><i></i><i></i><i></i></span><div><b>Genesis 1:3</b><small>Grace Lim · Singapore</small></div></div>`
+    : i===1 ? `<div class="ob-fl ob-prays" aria-hidden="true">${[['Kim Ji-hoon','Seoul','0:20'],['Pastor Ben','Manila','0:18'],['Grace Lim','Singapore','0:21']].map(([n,p,t],k)=>`<div class="ob-pr" style="animation-delay:${(.5+k*.8).toFixed(1)}s"><span class="ob-heart">${I.heart}</span><div><b>${n} prayed</b><small>${p} · voice ${t}</small></div></div>`).join('')}</div>`
+    : o.q ? `<div class="ob-fl ob-float ob-now" aria-hidden="true"><span class="ob-heart" style="background:var(--good)">${sz(I.check,14)}</span><div><b>Bible finished 3×</b><small>Davao Victory Church</small></div></div>` : '';
+  return `<div class="onb onb2" style="--dx:${S.obDir||1}" role="dialog" aria-modal="true" aria-label="Welcome to BibleNPrayer, ${i+1} of ${ONB.length}">
+    <div class="ob-photo ${o.q?'short':''}"><div class="ob-img" style="background-image:url('${o.img}')"></div>
+      <div class="ob-top">${i?`<button class="ob-round" data-act="obback" aria-label="Back">${I.back}</button>`:''}<div class="onb-prog" aria-hidden="true">${ONB.map((_,k)=>`<i class="${k<i?'on':k===i?'cur':''}"></i>`).join('')}</div><button class="ob-skip" data-act="obskip">Skip</button></div>
+      ${fl}${o.rec?`<div class="ob-rec ob-float" aria-hidden="true"><b class="tnum">0:13</b><span class="ob-mic">${I.mic}</span>${waveMini(7,22)}<small>Recording… Genesis 1:${nv>=0?nv+1:12}</small></div>`:''}
+      <span class="ob-cap">${esc(o.rec&&nv>=0?`Genesis 1:${nv+1} is next in line`:o.cap)}</span>
+    </div>
+    <div class="ob-body">
+      <span class="ob-kick"><span class="ob-ic">${o.ic}</span>${esc(o.k)}</span>
+      <h1>${esc(o.h)} <em>${esc(o.em)}</em></h1>
+      <ul class="ob-list">${o.b.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+      ${q}
+      <div class="ob-foot"><button class="ob-btn" data-act="${last?'obdone':'obnext'}">${last?(sel.length?'See my suggestions':'Continue'):'Next'}</button>
+        ${i===0?'<button class="ob-link" data-act="oblogin">I already have an account</button>':''}</div>
     </div></div>`;
+}
+function obSuggest(){
+  const o=S.ob||[], L=[], nv=nextOpen();
+  if(o.includes('read')) L.push({g:'verse', ic:sz(I.mic,18), k:'Your first verse', b:nv>=0?`Read Genesis 1:${nv+1}`:'Read a verse in Exodus', s:'Open and waiting for a voice'});
+  if(o.includes('ask')) L.push({g:'ask', ic:I.plus, k:'Ask for prayer', b:'Post your first request', s:'Voice, text or both · anonymous if you like'});
+  if(o.includes('pray')){ const r=S.requests.find(x=>!x.circle && x.count<CAP); if(r) L.push({g:'pray', r:r.id, ic:I.pray, k:'Someone needs your voice', b:r.title, s:`${r.who} · ${r.place}`}); }
+  if(o.includes('church')) L.push({g:'find', ic:I.circles, k:'Find your circle', b:'Search churches and groups', s:'Or join with a 6-letter code'});
+  if(o.includes('listen') || !L.length) L.push({g:'listen', ic:I.play, k:'Start listening', b:'Psalm 23:1 · verse of the day', s:'Read by Kim Ji-hoon, Seoul'});
+  return L.slice(0,2);
+}
+function obSugHTML(){
+  if(!S.ob || !S.ob.length) return '';
+  return `<div class="sug-box"><span class="kicker">Suggested for you</span>${obSuggest().map((s,k)=>`<button class="next-cta ${k?'calm':''}" data-act="obpick" data-g="${s.g}"><div style="min-width:0"><span class="k">${esc(s.k)}</span><b>${esc(s.b)}</b><span class="k" style="display:block">${esc(s.s)}</span></div><span class="go">${s.ic}</span></button>`).join('')}
+    <p class="muted small" style="text-align:center">Create your free account to start here.</p></div>`;
+}
+/* after sign-up: take the person straight to their first suggested step */
+function obStart(g){
+  const s=obSuggest().find(x=>x.g===g)||{};
+  if(g==='verse'){ S.tab='bible'; S.bibleView='chapter'; S.book='Genesis'; }
+  else if(g==='ask'||g==='pray'){ S.tab='pray'; S.prayTab='wall'; }
+  else if(g==='find'){ S.tab='circles'; S.circleView='find'; S.circleOpen=null; }
+  else S.tab='today';
+  S.obGo=null; render(); $('#screen').scrollTop=0;
+  setTimeout(()=>{
+    if(g==='verse'){ const nv=nextOpen(); if(nv>=0) openVerse(nv); }
+    else if(g==='ask') openNewRequest();
+    else if(g==='pray' && s.r) openRequest(s.r);
+    else if(g==='listen') playQueue([{text:VOTD, voice:1, label:'Psalm 23:1', sub:'Read by Kim Ji-hoon · Seoul'}]);
+  }, 450);
+}
+const welcomeHTML = () => S.onboard!=null ? onboardHTML() : `<div class="welcome ${S.authView||(S.ob&&S.ob.length)?'w-form':''}">${scene('lake',21)}
+    <div><h1>Read the Word together</h1><p class="tag">One verse, one voice. Prayer you can hear.</p></div>
+    ${S.authView ? authFormHTML() : `<div class="auth">${obSugHTML()}
+      <button class="btn btn-dark btn-block" data-act="gosignup">Create new account</button>
+      <button class="btn btn-plain btn-block" data-act="gologin">I already have an account</button>
+      <div class="or">Sign up with</div>
+      ${socialsHTML()}
+      <button class="auth-link" data-act="obrestart" style="align-self:center;margin-top:8px">See how it works</button>
+    </div>`}</div>`;
+function authCheck(){
+  const id=$('#aid'), pw=$('#apass'), nm=$('#aname'), b=$('#asubmit'); if(!id||!b) return;
+  b.disabled = !(id.value.trim() && pw.value && (!nm || nm.value.trim()));
+  $('#aerr').textContent='';
+}
+function doAuth(){
+  const login=S.authView==='login', id=$('#aid').value.trim(), pw=$('#apass').value, nm=$('#aname'), err=$('#aerr'), b=$('#asubmit');
+  if(!isEmail(id) && !isPhone(id)){ err.textContent='Enter a valid email or mobile number.'; return; }
+  if(pw.length<6){ err.textContent = login ? 'That password is too short. Try again.' : 'Use at least 6 characters for your password.'; return; }
+  const name = nm ? nm.value.trim() : nameFrom(id);
+  b.disabled=true; b.textContent = login ? 'Logging in…' : 'Creating account…';
+  setTimeout(()=>{ S.user={name, id}; S.authView=null; S.welcome=false;
+    const g = !login && (S.obGo || (S.ob&&S.ob.length ? obSuggest()[0].g : null));
+    if(g) obStart(g); else render();
+    toast(login ? `Welcome back, ${name.split(' ')[0]}` : `Welcome, ${name.split(' ')[0]}! ${g?'Here’s your first step.':'Your account is ready.'}`); }, 700);
+}
+function accountHTML(){
+  const u=S.user||{name:'Juan Dela Cruz', id:'juan@example.com'};
+  return `<div class="sheet-head"><div class="row" style="gap:14px"><span class="avatar" style="width:56px;height:56px;font-size:18px;cursor:default">${esc(initials(u.name).toUpperCase())}</span><div><span class="kicker">Your account</span><h2 style="font-size:22px;margin-top:2px">${esc(u.name)}</h2><span class="muted small">${esc(u.id)}${u.via?` · ${esc(u.via)}`:''}</span></div></div>${closeBtn}</div>
+    <button class="btn btn-white btn-block" data-act="region">Country and language</button>
+    <button class="btn btn-dark btn-block" data-act="logout">${sz(I.door,18)} Log out</button>
+    <p class="proto">Prototype: no real account is created and no password is saved.</p>`;
+}
 
 /* ---------- sheet contents ---------- */
 const closeBtn = `<button class="close" data-act="close" aria-label="Close">${I.x}</button>`;
+function recorderCompactHTML(max, label){
+  return `<div class="rec compact"><button class="mic" id="micbtn" aria-label="${esc(label)}">
+      <svg class="mic-ring" viewBox="0 0 102 102"><circle cx="51" cy="51" r="48" fill="none" stroke="#E6E1DC" stroke-width="4"/><circle id="ringfg" cx="51" cy="51" r="48" fill="none" stroke="#3D312C" stroke-width="4" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6"/></svg>
+      ${I.mic}</button>
+    <div class="rc-mid"><div class="timer tnum" id="rtime">0:00</div><canvas id="wave" aria-hidden="true"></canvas><div class="note" id="rnote">${esc(label)} · up to ${max} seconds</div></div>
+    <div class="row" id="ractions" hidden><button class="btn btn-white btn-sm" id="rplay">${I.play} Listen back</button><button class="btn btn-white btn-sm" id="rredo">Record again</button></div></div>`;
+}
 function recorderHTML(max, label){
   return `<div class="rec"><canvas id="wave" aria-hidden="true"></canvas><div class="timer tnum" id="rtime">0:00</div>
     <button class="mic" id="micbtn" aria-label="${esc(label)}">
@@ -1378,7 +1794,7 @@ function reportHTML(i){
 function requestHTML(id){
   const r=S.requests.find(x=>x.id===id), done=S.prayed[id], full=r.count>=CAP, n=Math.min(CAP,prayCount(r));
   const voices = r.prayers.slice(0,4);
-  return `<div class="sheet-head"><div class="stack" style="gap:4px"><h2 style="font-size:24px">${esc(r.title)}</h2><div class="row" style="gap:8px;flex-wrap:wrap"><span class="rcat">${esc(r.cat||'Other')}</span><span class="dayp">Day ${r.day||1}</span><span class="muted small">${r.hoursLeft} hours left</span></div><span class="who">${esc(r.who)} · ${esc(r.place)}</span></div>${closeBtn}</div>
+  return `<div class="sheet-head"><div class="stack" style="gap:4px"><h2 style="font-size:24px">${esc(r.title)}</h2><div class="row" style="gap:8px;flex-wrap:wrap"><span class="dayp">Day ${r.day||1}</span><span class="muted small">${r.hoursLeft} hours left</span></div><span class="who">${esc(r.who)} · ${esc(r.place)}</span></div>${closeBtn}</div>
     ${reqBody(r,true)}
     <div class="between"><h2>Today’s prayers</h2><span class="cap tnum ${full?'full':''}">${n} / ${CAP}</span></div>
     ${(r.day||1)>1?`<p class="muted small" style="margin-top:-10px">${r.total.toLocaleString()} prayers over ${r.day} days.</p>`:''}
@@ -1396,11 +1812,9 @@ const dayLimitHTML = () => `<div class="sheet-head"><div><span class="kicker">As
     <button class="btn btn-dark btn-block" data-act="close">OK</button>`;
 const newReqHTML = () => { const c=CS()?circ(CS()):null; return `<div class="sheet-head"><div><span class="kicker">${c?`Ask ${esc(c.name)}`:`Ask for prayer · ${S.askedToday+1} of ${MAXDAY} today`}</span><h2 style="font-size:24px;margin-top:4px">What can we pray for?</h2></div>${closeBtn}</div>
     <input class="field" id="rtitle" maxlength="60" placeholder="Short title, e.g. Healing for my mother">
-    <div class="stack" style="gap:8px"><b>Category</b><div class="chips" id="rcat">${CATS.map((c,i)=>`<button class="chip sm ${i===0?'on':''}" data-rcat="${c}">${c}</button>`).join('')}</div></div>
-    <div class="stack" style="gap:8px"><b>How do you want to share it?</b>
-      <div class="seg" id="rmode" role="group" aria-label="Request type"><button class="on" data-mode="voice" aria-pressed="true">${sz(I.mic,15)} Voice</button><button data-mode="text" aria-pressed="false">${sz(I.edit,15)} Text</button></div></div>
-    <div id="rvoice">${recorderHTML(60,'Tell us in your own voice')}</div>
-    <div id="rtextw" hidden><textarea class="field" id="rtext" rows="5" maxlength="400" placeholder="Write what you would like people to pray for. Strangers will answer with their voice."></textarea><p class="muted small" style="text-align:right;margin-top:4px"><span id="rcount">0</span> / 400</p></div>
+    <p class="muted small" style="margin:-4px 0 0">Add your voice, a written request, or both.</p>
+    <div class="stack" style="gap:8px" id="rvoice"><div class="fhead"><b>${sz(I.mic,14)} Your voice</b><span class="opt">Optional</span></div>${recorderCompactHTML(60,'Tap to record')}</div>
+    <div class="stack" style="gap:8px" id="rtextw"><div class="fhead"><b>${sz(I.edit,14)} Written request</b><span class="opt">Optional</span></div><textarea class="field" id="rtext" rows="4" maxlength="400" placeholder="Tell people more about what to pray for."></textarea><p class="muted small" style="text-align:right;margin-top:-4px"><span id="rcount">0</span> / 400</p></div>
     <div class="toggle"><div><b>Post anonymously</b><div class="muted small">Only your city is shown</div></div><button class="sw on" id="anon" aria-label="Post anonymously" aria-pressed="true"></button></div>
     ${c?`<div class="free-note">${sz(I.check,16)}<span><b>Only members of ${esc(c.name)} see it.</b> It doesn’t count toward your ${MAXDAY} a day.</span></div>`:''}
     <p class="muted small">Day 1 is live for 24 hours with up to ${CAP} voice prayers. Then you can continue to Day 2, mark it answered, or cancel.</p>
@@ -1408,7 +1822,7 @@ const newReqHTML = () => { const c=CS()?circ(CS()):null; return `<div class="she
 function filterHTML(){
   const f=S.wf, row=(k,label,opts)=>`<div class="stack" style="gap:8px"><b>${label}</b><div class="chips" style="flex-wrap:wrap">${['All',...opts].map(o=>`<button class="chip sm ${f[k]===o?'on':''}" data-ff="${k}" data-v="${o}">${o==='All'?'Any':o}</button>`).join('')}</div></div>`;
   return `<div class="sheet-head"><div><span class="kicker">Prayer wall</span><h2 style="font-size:24px;margin-top:4px">Filters</h2></div>${closeBtn}</div>
-    ${row('cat','Category',CATS)}${row('country','Country',COUNTRIES)}${row('lang','Language',RLANGS)}
+    ${row('country','Country',COUNTRIES)}${row('lang','Language',RLANGS)}
     <div class="row"><button class="btn btn-white" style="flex:1" data-act="wclear">Clear</button><button class="btn btn-dark" style="flex:1" data-act="close">Show ${wallItems().length} request${wallItems().length===1?'':'s'}</button></div>`;
 }
 const CANCEL_REASONS=['No longer needed','Posted by mistake','I’d rather keep it private','Other'];
@@ -1578,22 +1992,17 @@ function openNewRequest(){
     <div class="stack" style="gap:6px">${mainMine().map(m=>`<div class="between voice" style="padding:12px 14px"><b>${esc(m.title)}</b><span class="dayp">Day ${m.day}</span></div>`).join('')}</div>
     <button class="btn btn-dark btn-block" data-act="close">OK</button>`); return; }
   openSheet(newReqHTML(), sheet=>{
-    const post=sheet.querySelector('#post'), ti=sheet.querySelector('#rtitle'), an=sheet.querySelector('#anon'), tx=sheet.querySelector('#rtext'); let ok=false, mode='voice', cat=CATS[0];
-    const upd=()=>post.disabled=!(ti.value.trim() && (mode==='voice'?ok:tx.value.trim().length>0));
+    const post=sheet.querySelector('#post'), ti=sheet.querySelector('#rtitle'), an=sheet.querySelector('#anon'), tx=sheet.querySelector('#rtext'); let ok=false;
+    const upd=()=>post.disabled=!(ti.value.trim() && (ok || tx.value.trim().length>0));
     ti.addEventListener('input',upd);
     tx.addEventListener('input',()=>{ sheet.querySelector('#rcount').textContent=tx.value.length; upd(); });
-    sheet.querySelectorAll('[data-rcat]').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); cat=b.dataset.rcat; sheet.querySelectorAll('[data-rcat]').forEach(x=>x.classList.toggle('on',x===b)); }));
-    sheet.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); mode=b.dataset.mode;
-      sheet.querySelectorAll('[data-mode]').forEach(x=>{ const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); });
-      if(mode==='text') rec.cancel();
-      sheet.querySelector('#rvoice').hidden = mode!=='voice'; sheet.querySelector('#rtextw').hidden = mode!=='text'; upd(); }));
     an.addEventListener('click',e=>{e.stopPropagation(); an.classList.toggle('on'); an.setAttribute('aria-pressed',an.classList.contains('on'));});
-    mountRecorder(sheet,60,'Tell us in your own voice',s=>{ok=s!==null; upd();});
+    mountRecorder(sheet,60,'Tap to record',s=>{ok=s!==null; upd();});
     post.addEventListener('click',e=>{ e.stopPropagation(); rec.cancel();
-      const id='n'+Date.now();
+      const id='n'+Date.now(), txt=tx.value.trim(), mode = ok&&txt ? 'both' : ok ? 'voice' : 'text';
       const cx=sc?{circle:sc}:{};
-      S.requests.unshift({id, ...cx, type:mode, title:ti.value.trim(), who:an.classList.contains('on')?'Anonymous':'Joel', place:'Davao, Philippines', country:'Philippines', lang:'English', cat, day:1, total:0, hoursLeft:24, count:0, said:mode==='text'?tx.value.trim():ti.value.trim(), prayers:[], age:0});
-      S.myReqs.push({id:'m'+Date.now(), ...cx, wall:id, type:mode, title:ti.value.trim(), anon:an.classList.contains('on'), said:tx.value.trim(), day:1, total:0, people:0, count:0, newCount:0, hoursLeft:24, status:'open', ppl:[], sc:'lake', since:'Today'});
+      S.requests.unshift({id, ...cx, type:mode, title:ti.value.trim(), who:an.classList.contains('on')?'Anonymous':'Joel', place:'Davao, Philippines', country:'Philippines', lang:'English', day:1, total:0, hoursLeft:24, count:0, said:txt||ti.value.trim(), prayers:[], age:0});
+      S.myReqs.push({id:'m'+Date.now(), ...cx, wall:id, type:mode, title:ti.value.trim(), anon:an.classList.contains('on'), said:txt, day:1, total:0, people:0, count:0, newCount:0, hoursLeft:24, status:'open', ppl:[], sc:'lake', since:'Today'});
       if(!sc) S.askedToday++;
       S.prayTab='wall';
       sheet.innerHTML=`<div class="grab"></div>`+successHTML('Request posted', sc?`Everyone in ${circ(sc).name} can now pray for you. You will hear each prayer under “For me”.`:`Day 1 is live for 24 hours with up to 100 voice prayers. You have ${MAXDAY-S.askedToday} of ${MAXDAY} requests left today.`);
@@ -1632,9 +2041,19 @@ const OFF = {welcome:false};
 const PFRESH = () => ({myReqs:freshState().myReqs, history:freshState().history, requests:freshState().requests, wf:freshState().wf, mineOpen:null, askedToday:1});
 const CFRESH = () => ({circles:seedCircles(), circleOpen:null, circleView:'list', cbView:'books', cf:{q:'',lang:'All',country:'All'}});
 const DEMOS = {
-  welcome:{t:'Welcome', d:'Sign up over a lake at dawn', set(){ Object.assign(S,freshState()); }},
-  home:   {t:'Home', d:'Journey, level by books, language race', set(){ Object.assign(S,OFF,{tab:'today'}); }},
-  region: {t:'Country and language', d:'Replaces Points at the top right', set(){ Object.assign(S,OFF,{tab:'today'}); }, sheet:{html:regionHTML, open:()=>openSheet(regionHTML())}},
+  onboard:{t:'Onboarding 1: listen', d:'First screen of the app, before sign-in', set(){ Object.assign(S,freshState()); }},
+  onb2:   {t:'Onboarding 2: pray', d:'Ask for prayer with your voice', set(){ Object.assign(S,freshState(),{onboard:1}); }},
+  onbread:{t:'Onboarding 3: read aloud', d:'Give one verse your voice', set(){ Object.assign(S,freshState(),{onboard:2}); }},
+  onb3:   {t:'Onboarding 4: circles', d:'Asks what brings you here', set(){ Object.assign(S,freshState(),{onboard:3,ob:['read','pray']}); }},
+  welcomesug:{t:'Sign in with suggestions', d:'Where to start, from your answers', set(){ Object.assign(S,freshState(),{onboard:null,ob:['read','pray']}); }},
+  welcome:{t:'Welcome', d:'Sign up over a lake at dawn', set(){ Object.assign(S,freshState(),{onboard:null}); }},
+  login:  {t:'Log in', d:'Email or mobile and password, or Apple, Google, Facebook', set(){ Object.assign(S,freshState(),{onboard:null,authView:'login'}); }},
+  signup: {t:'Sign up', d:'Name, email or mobile, password', set(){ Object.assign(S,freshState(),{onboard:null,authView:'signup'}); }},
+  account:{t:'Your account', d:'Tap your photo at the top left to log out', set(){ Object.assign(S,OFF,{tab:'today',user:{name:'Juan Dela Cruz', id:'juan@example.com'}}); }, sheet:{html:accountHTML, open:()=>openSheet(accountHTML())}},
+  home:   {t:'Home feed', d:'Happening today: voices and prayer requests first', set(){ Object.assign(S,OFF,{tab:'today',feedK:'all',feedN:8},PFRESH()); }},
+  feedreq:{t:'Feed: prayer requests', d:'Pray right from the post', set(){ Object.assign(S,OFF,{tab:'today',feedK:'req',feedN:8},PFRESH()); }},
+  feedme: {t:'Feed: for you', d:'Prayers for you, thank-yous, love gifts', set(){ Object.assign(S,OFF,{tab:'today',feedK:'me',feedN:8},PFRESH()); }},
+  region: {t:'Country and language', d:'Replaces Points at the top right', set(){ Object.assign(S,OFF,{tab:'today'}); }, sheet:{html:regionHTML, open:()=>{ S.regOpen=null; openSheet(regionHTML()); }}},
   books:  {t:'Bible books', d:'No language chips; chapters you read', set(){ Object.assign(S,OFF,{tab:'bible',bibleView:'books'}); }},
   chapters:{t:'Genesis chapters', d:'Read chapters in green', set(){ Object.assign(S,OFF,{tab:'bible',bibleView:'chapters',book:'Genesis'}); }},
   chapter:{t:'Genesis 1', d:'Verses with a voice tinted; mark as read', set(){ Object.assign(S,OFF,{tab:'bible',bibleView:'chapter',book:'Genesis'}); }},
@@ -1643,10 +2062,10 @@ const DEMOS = {
   report: {t:'Report a recording', d:'Not the verse, cursing, sexual, politics', set(){ Object.assign(S,OFF,{tab:'bible',bibleView:'chapter',reportPick:0}); }, sheet:{html:()=>verseHTML(6), open:()=>{ S.reportPick=0; openSheet(verseHTML(6)); }}},
   admin:  {t:'Admin report queue', d:'Report counter; admin removes or keeps', set(){ Object.assign(S,OFF,{tab:'admin'}); }},
   wall:   {t:'Prayer wall', d:'Day N, search, saved, not prayed today', set(){ Object.assign(S,OFF,{tab:'pray',prayTab:'wall'},PFRESH()); }},
-  filters:{t:'Filters', d:'Category, country, language', set(){ Object.assign(S,OFF,{tab:'pray',prayTab:'wall'},PFRESH()); S.wf.cat='Exams'; }, sheet:{html:filterHTML, open:()=>openSheet(filterHTML())}},
+  filters:{t:'Filters', d:'Country, language', set(){ Object.assign(S,OFF,{tab:'pray',prayTab:'wall'},PFRESH()); S.wf.country='Philippines'; }, sheet:{html:filterHTML, open:()=>openSheet(filterHTML())}},
   pray:   {t:'Pray for someone', d:'Once a day per request', set(){ Object.assign(S,OFF,{tab:'pray',prayTab:'wall'},PFRESH()); }, sheet:{html:()=>requestHTML('r4'), open:()=>openRequest('r4')}},
   full:   {t:'A full day', d:'100 prayers today: listen only', set(){ Object.assign(S,OFF,{tab:'pray',prayTab:'wall'},PFRESH()); }, sheet:{html:()=>requestHTML('r3'), open:()=>openRequest('r3')}},
-  ask:    {t:'Ask for prayer', d:'Category, voice or text, anonymous', set(){ Object.assign(S,OFF,{tab:'pray',prayTab:'wall'},PFRESH()); S.myReqs=S.myReqs.slice(0,2); }, sheet:{html:newReqHTML, open:openNewRequest}},
+  ask:    {t:'Ask for prayer', d:'Title, then voice and/or text, anonymous', set(){ Object.assign(S,OFF,{tab:'pray',prayTab:'wall'},PFRESH()); S.myReqs=S.myReqs.slice(0,2); }, sheet:{html:newReqHTML, open:openNewRequest}},
   mine:   {t:'Your requests', d:'Day N; an ended day asks what next', set(){ Object.assign(S,OFF,{tab:'pray',prayTab:'mine'},PFRESH()); }},
   decide: {t:'Day ended', d:'Continue, God answered or cancel', set(){ Object.assign(S,OFF,{tab:'pray',prayTab:'mine'},PFRESH(),{mineOpen:'m2'}); }},
   cancel: {t:'Cancel a request', d:'Optional reason, moves to History', set(){ Object.assign(S,OFF,{tab:'pray',prayTab:'mine'},PFRESH(),{mineOpen:'m2'}); }, sheet:{html:()=>cancelHTML(myReq('m2'),0), open:()=>openSheet(cancelHTML(myReq('m2'),0))}},
@@ -1691,7 +2110,7 @@ $('#changes').innerHTML = [
   [I.gift,'Love gift: more days, bigger share.','Each day you prayed is one share. The app keeps 10% as an offering fee.'],
   [I.circles,'Circles, public or private.','Any group makes a circle with a name, language and place. Public ones are listed and open; private ones need a link and code. Circles race by Bibles finished, not by size.'],
 ].map(([ic,b,t])=>`<li><span>${ic}</span><span><b>${b}</b> ${t}</span></li>`).join('');
-const TRY1=[['welcome','Start over'],['home','Home'],['region','Country and language'],['books','Bible books'],['chapters','Chapters'],['chapter','Genesis 1'],['paywall','Buy the book'],['record','Read the next verse'],['report','Report'],['admin','Admin queue']];
+const TRY1=[['onboard','Start over'],['onb2','Onboarding: pray'],['onbread','Onboarding: read aloud'],['onb3','Onboarding: circles + question'],['welcomesug','Suggestions + sign in'],['login','Log in'],['signup','Sign up'],['account','Account and log out'],['home','Home feed'],['feedreq','Feed: requests'],['feedme','Feed: for you'],['region','Country and language'],['books','Bible books'],['chapters','Chapters'],['chapter','Genesis 1'],['paywall','Buy the book'],['record','Read the next verse'],['report','Report'],['admin','Admin queue']];
 const TRY2=[['wall','Prayer wall'],['filters','Filters'],['pray','Pray for someone'],['full','Full day'],['ask','Ask for prayer'],['mine','Your requests'],['decide','Day ended'],['cancel','Cancel'],['history','History'],['gift','Thank-you + love gift'],['daylimit','5 a day'],['points','Points (hidden)']];
 $('#try1').innerHTML = TRY1.map(([k,l])=>`<button class="try-b" data-demo="${k}">${l}</button>`).join('');
 $('#try2').innerHTML = TRY2.map(([k,l])=>`<button class="try-b" data-demo="${k}">${l}</button>`).join('');
@@ -1705,11 +2124,11 @@ const MEET = [
   ['Report → admin removes','done','Cursing, sexual content, politics or the wrong text can be reported. The admin queue shows a report counter. No AI checking, because of token costs.','admin'],
   ['Choose language, 66 books, download per book','done','Language is chosen from the country and language button at the top right. A round counter per language, and 10 points per book download.','books'],
   ['One main translation per language','part','English shows the <b>NIV</b>. <b>Still to do:</b> a license from Biblica, and the most-used translation for each other language.','books'],
-  ['Prayer requests by voice or text','done','A short title and a category, then your voice or a written request. Prayers back are always voice only.','ask'],
+  ['Prayer requests by voice or text','done','A short title, then <b>your voice, a written request, or both</b> as two separate fields (no toggle). <b>No categories</b> since Dec 9. Prayers back are always voice only.','ask'],
   ['24 hours, up to 100 prayers per day','done','<b>Meeting 4:</b> each Day of a request is live for 24 hours with up to 100 voice prayers. Then the voices are removed to save data.','full'],
   ['Continue, God answered or cancel','done','<b>Meeting 4:</b> after 24 hours the owner chooses. Continue starts Day 2, Day 3… so everyone sees how many days it has been prayed for. Replaces “Pray again”.','decide'],
   ['Pray once a day per request','done','<b>Meeting 4:</b> you can pray for the same request once each day it continues, for example every day for 10 days before a bar exam.','pray'],
-  ['Filter, search and favorites','done','<b>Whiteboard:</b> search, Newest / Ending soon, ★ Saved, Not prayed today, plus filters for category, country and language.','filters'],
+  ['Filter, search and favorites','done','<b>Whiteboard:</b> search, Newest / Ending soon, ★ Saved, Not prayed today, plus filters for country and language. Categories were removed on Dec 9.','filters'],
   ['Love gift: more days, bigger share','done','<b>Meeting 4:</b> a donation (offering) split by days prayed, with fractions of a point allowed. Replaces “split evenly”.','gift'],
   ['10% app fee on love gifts','done','<b>Meeting 4:</b> the love gift is also a revenue source. 10% was chosen (the meeting said 10–20%).','gift'],
   ['Your requests (up to 3)','done','Each card shows the Day, today’s count out of 100, the total, faces and a play button.','mine'],
@@ -1724,6 +2143,7 @@ const MEET = [
   ['5 prayer requests a day','done','<b>Meeting 5:</b> the Ask button shows how many you used today; at 5 a friendly sheet says new requests open at midnight. The 3-open-at-once rule stays.','daylimit'],
   ['God answered → thank everyone','done','<b>Meeting 5:</b> marking a request answered opens one sheet: a thank-you message sent right away to everyone who prayed, then an optional love gift.','gift'],
   ['Love gift: type any amount','done','<b>Meeting 5:</b> quick picks (None, 100, 300, 500, 1,000) plus a field for any amount. Explained in 3 steps, with what points are.','gift'],
+  ['Home is a feed','done','<b>After meeting 5:</b> Home is <b>Happening today</b>: live counts and a slim verse-of-the-day bar, then one feed of big posts: new voices and prayer requests first, plus prayers for you, thank-yous and milestones (your level and the races). Each post has Play or Pray and Share. Older posts load as you scroll; chips filter by kind.','home'],
   ['“Prayer request” label','done','<b>Meeting 5:</b> “Their request” and “Written request” now both read “Prayer request”.','wall'],
   ['Real recording and upload','part','Recording works when the file is opened in a normal browser. <b>Still to do:</b> upload and streaming on our existing backend.',null],
   ['Dating, events, pilgrimages, marketplace','todo','Future ideas from the first meeting.',null],
@@ -1784,6 +2204,15 @@ const DECISIONS = [
     'When God answers, the person <b>thanks everyone who prayed</b>, right away; intercessors forget who they prayed for.',
     'Love gift is <b>optional, not fixed</b>: quick picks plus <b>type your own amount</b>, explained more clearly. <span class="chg">changed</span>',
     'Circles get the <b>same Bible and Prayers screens</b> as the main app, for members only. <span class="chg">changed</span>']],
+  ['Home feed','Dec 9 · our answers',[
+    '<b>Home becomes a feed</b>: verse of the day on top, then posts you scroll through. <span class="chg">new</span>',
+    '<b>Big post cards</b>: who, where and when, then the verse or the prayer request with its voice.',
+    'On each post: <b>Play or Pray</b> right there, and <b>Share</b> to Messenger, Facebook or a link.',
+    'Your level and the races become <b>posts in the feed</b>.',
+    'One feed with <b>filter chips</b>: All, For you, Prayer requests, Voices, Milestones. No unread marks.',
+    '<b>Happening today</b>: the verse of the day is a slim bar and Today’s journey left the feed, so voices and prayer requests show right away. <span class="chg">changed</span>',
+    '<b>Prayer request categories removed</b>: not on Ask, the feed, the wall or filters. Just a title and your voice or text. <span class="chg">changed</span>',
+    'Voice and text are <b>two separate fields</b>, not a toggle. Fill either or both; cards show both when given. <span class="chg">changed</span>']],
   ['Still open','to decide',[
     'What exactly the circle dashboard shows, and who can post updates.',
     'Circle requests now follow the same 24-hour Day and 100-prayer cap as the wall. Confirm, or lift the cap inside circles.',
@@ -1812,11 +2241,11 @@ document.addEventListener('click', e=>{
   const d=el.dataset;
   if(d.demo){ demo(d.demo); if(d.scroll) $('#fit').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'}); return; }
   if(!el.closest('#app')) return;
-  if(d.tab){ closeSheet(); if(d.tab==='circles' && S.tab==='circles'){ S.circleOpen=null; S.circleView='list'; } S.tab=d.tab; S.mineOpen=null; render(); $('#screen').scrollTop=0; return; }
+  if(d.tab){ closeSheet(); if(d.tab==='circles' && S.tab==='circles'){ S.circleOpen=null; S.circleView='list'; } S.tab=d.tab; S.mineOpen=null; if(d.tab==='today'){ S.feedK='all'; S.feedN=8; } render(); $('#screen').scrollTop=0; return; }
   if(d.font){ S.font=+d.font; const st=$('#screen').scrollTop; render(); $('#screen').scrollTop=st; return; }
   if(d.rpick){ e.stopPropagation(); S.reportPick=+d.rpick; $('#layer .sheet').innerHTML='<div class="grab"></div>'+verseHTML(+d.v); return; }
   if(d.country||d.setlang){ e.stopPropagation();
-    if(d.country) S.country=d.country; else S.lang=d.setlang;
+    if(d.country) S.country=d.country; else S.lang=d.setlang; S.regOpen=null;
     const sh=$('#layer .sheet'), st=sh?sh.scrollTop:0; render();
     if(sh){ sh.innerHTML='<div class="grab"></div>'+regionHTML(); sh.scrollTop=st; }
     if(d.setlang) toast(`${d.setlang} everywhere · Bible: ${langOf(d.setlang).tr}`); return; }
@@ -1835,6 +2264,25 @@ document.addEventListener('click', e=>{
   if(d.dl){ if(S.points<10){ toast('Not enough points'); return; } S.points-=10; S.downloaded=S.downloaded||{}; S.downloaded[d.dl]=true; S.activity.unshift({t:`Downloaded ${d.dl}`, s:'Audio Bible book', a:-10}); render(); toast(`${d.dl} saved for offline listening`); return; }
   switch(d.act){
     case 'enter': S.welcome=false; render(); break;
+    case 'gologin': S.authView='login'; render(); setTimeout(()=>{ const f=$('#aid'); if(f) f.focus(); },50); break;
+    case 'gosignup': S.authView='signup'; render(); setTimeout(()=>{ const f=$('#aname'); if(f) f.focus(); },50); break;
+    case 'authback': S.authView=null; render(); break;
+    case 'pweye': { const f=$('#apass'), show=f.type==='password'; f.type=show?'text':'password'; el.textContent=show?'Hide':'Show'; el.setAttribute('aria-label', show?'Hide password':'Show password'); break; }
+    case 'forgot': { const id=$('#aid').value.trim(); if(!isEmail(id) && !isPhone(id)){ $('#aerr').textContent='Enter your email or mobile number first, then tap Forgot password.'; $('#aid').focus(); break; } toast(`Reset link sent to ${id} (demo)`); break; }
+    case 'social': { const p=d.p; S.user={name:'Juan Dela Cruz', id:'juan@example.com', via:`Signed in with ${p}`}; S.welcome=false; S.authView=null; const g=S.obGo || (S.ob&&S.ob.length ? obSuggest()[0].g : null); if(g) obStart(g); else render(); toast(`Signed in with ${p} (demo)`); break; }
+    case 'account': openSheet(accountHTML()); break;
+    case 'obnext': stopAudio(); S.obDir=1; S.onboard=Math.min(ONB.length-1,(S.onboard||0)+1); render(); break;
+    case 'obback': stopAudio(); S.obDir=-1; S.onboard=Math.max(0,(S.onboard||0)-1); render(); break;
+    case 'obskip': stopAudio(); S.onboard=null; S.authView=null; render(); break;
+    case 'obq': { e.stopPropagation(); const a=S.ob||[]; S.ob=a.includes(d.v)?a.filter(x=>x!==d.v):[...a,d.v];
+        const on=S.ob.includes(d.v); el.classList.toggle('on',on); el.setAttribute('aria-pressed',on);
+        const btn=document.querySelector('#welcome .ob-btn'); if(btn) btn.textContent=S.ob.length?'See my suggestions':'Continue'; break; }
+    case 'obtip': e.stopPropagation(); toast(d.t||OB_TIP); break;
+    case 'obdone': stopAudio(); S.onboard=null; S.authView=null; render(); break;
+    case 'obpick': S.obGo=d.g; S.authView='signup'; render(); setTimeout(()=>{ const f=$('#aname'); if(f) f.focus(); },50); break;
+    case 'obrestart': S.onboard=0; S.authView=null; render(); break;
+    case 'oblogin': stopAudio(); S.onboard=null; S.authView='login'; render(); setTimeout(()=>{ const f=$('#aid'); if(f) f.focus(); },50); break;
+    case 'logout': { closeSheet(); stopAudio(); const n=S.user?S.user.name.split(' ')[0]:''; S.user=null; S.welcome=true; S.onboard=null; S.authView='login'; render(); toast(n?`Logged out. See you soon, ${n}.`:'Logged out'); break; }
     case 'close': if(e.target===el || el.tagName==='BUTTON') closeSheet(); break;
     case 'next': { S.tab='bible'; S.bibleView='chapter'; render();
         if(S.myGen!==null){ toast('One verse per book: Exodus is next (prototype shows Genesis only)'); break; }
@@ -1854,7 +2302,8 @@ document.addEventListener('click', e=>{
         render(); break; }
     case 'books': S[bvKey()]='books'; render(); break;
     case 'chapters': S[bvKey()]='chapters'; S.book='Genesis'; render(); $('#screen').scrollTop=0; break;
-    case 'region': openSheet(regionHTML()); break;
+    case 'region': S.regOpen=null; openSheet(regionHTML()); break;
+    case 'regdd': { e.stopPropagation(); S.regOpen = S.regOpen===d.k ? null : d.k; const sh=$('#layer .sheet'), st=sh.scrollTop; sh.innerHTML='<div class="grab"></div>'+regionHTML(); sh.scrollTop=st; break; }
     case 'markread': { const l=readList('Genesis').filter(k=>k!==1); S.read.Genesis=[1,...l].sort((a,b)=>a-b); const st=$('#screen').scrollTop; render(); $('#screen').scrollTop=st; toast('Genesis 1 marked as read'); break; }
     case 'unread': { S.read.Genesis=readList('Genesis').filter(k=>k!==1); const st=$('#screen').scrollTop; render(); $('#screen').scrollTop=st; toast('Genesis 1 is unread again'); break; }
     case 'mine': S.tab='pray'; S.prayTab='mine'; S.mineOpen=null; render(); $('#screen').scrollTop=0; break;
@@ -1891,6 +2340,17 @@ document.addEventListener('click', e=>{
     case 'adm-keep': { const q=S.queue.find(x=>x.id===d.q); q.status='kept'; render(); toast(`${q.ref} kept`); break; }
     case 'playadm': { const q=S.queue.find(x=>x.id===d.q); playQueue([{text: q.v!==null?GEN1[q.v]:'This is a stand-in for the reported recording.', voice:Math.max(0,q.who), label:`Reported: ${q.ref}`, sub:`Read by ${person(q.who).name}`, key:`adm-${q.id}`}]); break; }
     case 'stop': stopAudio(); break;
+    case 'fbible': { const i=+d.v; stopAudio(); S.tab='bible'; S.bibleView='chapter'; S.book='Genesis'; S.mineOpen=null; render();
+        const sc=$('#screen'), el=sc.querySelector(`.verse[data-key="g1-${i}"]`);
+        if(el){ S.sel=`g1-${i}`; markPlaying(); scrollToEl(el,140); el.classList.add('flash'); } else sc.scrollTop=0; break; }
+    case 'fwall': { S.tab='pray'; S.prayTab='wall'; S.mineOpen=null; Object.assign(S.wf,{q:'',country:'All',lang:'All',notToday:false,favOnly:false}); render();
+        const sc=$('#screen'), el=sc.querySelector(`[data-req="${d.r}"]`)?.closest('article');
+        if(el){ scrollToEl(el,90); el.classList.add('flash'); } else sc.scrollTop=0; break; }
+    case 'feedf': { const sc=$('#screen'), chips=$('.feed-chips'), top=chips?chips.offsetTop:0; S.feedK=d.k; S.feedN=8; render(); if(sc.scrollTop>top) sc.scrollTop=top; break; }
+    case 'fshare': { const t=d.t||'BibleNPrayer'; try{ navigator.clipboard && navigator.clipboard.writeText(location.href).catch(()=>{}); }catch(_){} toast(`Share “${t}”: Messenger, Facebook or copy link (demo)`); break; }
+    case 'wmine': closeSheet(); S.tab='pray'; S.prayTab='mine'; S.mineOpen=d.wm; render(); $('#screen').scrollTop=0; break;
+    case 'wthanks': openSheet(wnThanksHTML()); break;
+    case 'wcircle': closeSheet(); S.tab='circles'; S.circleView='list'; S.circleOpen=d.wc; S.circleTab='updates'; S.cbView='books'; S.prayTab='wall'; S.mineOpen=null; render(); $('#screen').scrollTop=0; break;
     case 'votd': playQueue([{text:VOTD, voice:1, label:'Psalm 23:1', sub:'Read by Kim Ji-hoon · Seoul'}]); break;
     case 'playch': playChapter(0); break;
     case 'paywall': openSheet(paywallHTML()); break;
@@ -1906,7 +2366,18 @@ document.addEventListener('click', e=>{
     case 'playall': { const m=myReq(d.m); m.newCount=0; render(); playQueue(minePrayers(m,false)); break; }
   }
 });
+document.addEventListener('submit',e=>{ if(e.target.id==='authform'){ e.preventDefault(); doAuth(); } });
+/* onboarding: swipe left or right between screens, and a recording timer that keeps counting */
+let obX=null;
+document.addEventListener('pointerdown',e=>{ obX = (e.target.closest && e.target.closest('.onb2')) ? e.clientX : null; });
+document.addEventListener('pointerup',e=>{
+  if(obX===null || S.onboard==null) return; const dx=e.clientX-obX; obX=null; if(Math.abs(dx)<50) return;
+  const n=S.onboard+(dx<0?1:-1); if(n<0 || n>ONB.length-1) return;
+  stopAudio(); S.obDir=dx<0?1:-1; S.onboard=n; render();
+});
+setInterval(()=>{ const t=document.querySelector('#welcome .ob-rec b'); if(!t) return; const s=((+t.dataset.s||13)+1)%60; t.dataset.s=s; t.textContent='0:'+String(s).padStart(2,'0'); },1000);
 document.addEventListener('input',e=>{
+  if(e.target.closest && e.target.closest('#authform')) authCheck();
   if(e.target.id==='wsearch'){ S.wf.q=e.target.value; const l=$('#wall-list'); if(l) l.innerHTML=wallList(); markPlaying(); }
   if(e.target.id==='csearch'){ S.cf.q=e.target.value; const pos=e.target.selectionStart; render(); const n=$('#csearch'); if(n){ n.focus(); n.setSelectionRange(pos,pos); } }
 });
@@ -1937,6 +2408,8 @@ function fitPhone(){ if(document.body.classList.contains('fs')){ phone.style.tra
   phone.style.transform=`scale(${sc})`; fit.style.width=414*sc+'px'; fit.style.height=868*sc+'px'; }
 addEventListener('resize',fitPhone); fitPhone();
 render();
+$('#screen').addEventListener('scroll', feedMore, {passive:true});
 </script>
+
 
 </body></html>
