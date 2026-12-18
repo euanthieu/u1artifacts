@@ -627,6 +627,13 @@ p{margin:0}
 .mk.lk.dot{width:var(--ds,14px);height:var(--ds,14px);min-height:0;padding:0;border:0;border-radius:50%;background:var(--k);box-shadow:0 0 0 2px #fff,0 0 12px 2px var(--k)}
 .mk.lk.dot>*{display:none!important}.mk.lk.dot.lie::after{display:none}
 .lk-mini{display:none}
+#att-prev{flex-wrap:wrap}.pvc-l{margin-left:6px;color:var(--pm);font-style:italic}
+.pvc{display:flex;gap:8px;align-items:flex-start;width:100%;padding:6px;border-radius:10px;background:rgba(29,53,87,.06)}
+.pvc img,.pvc-n{flex:none;width:72px;height:48px;border-radius:6px;object-fit:cover;background:#dfe7ec;display:flex;align-items:center;justify-content:center}
+.pvc-t{min-width:0;display:flex;flex-direction:column;gap:2px}.pvc-t b{font-size:12px;line-height:1.25;color:var(--pf);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pvc-t small{display:inline-flex;align-items:center;gap:4px;font-size:10.5px}.pvc-t em{font-style:normal;font-size:10.5px;line-height:1.3;color:var(--pm);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pvx{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:#fff;border:1px solid rgba(29,53,87,.12)}.pvx img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#dfe7ec}
+.pvx-b{display:flex;flex-direction:column;gap:5px;padding:9px 11px 11px;color:#1D3557}.pvx-b small{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#4A5A66}.pvx-b b{font-size:14px;line-height:1.3}.pvx-b p{margin:0;font-size:12px;line-height:1.4;color:#334a5c;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.pvx-b .rp-open{align-self:flex-start}
 .coach{position:fixed;inset:0;z-index:10050;pointer-events:none;opacity:0;transition:opacity .25s}.coach.in{opacity:1}
 .coach-f{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 2px #fff;animation:cfp 1.4s ease-in-out infinite}
 @keyframes cfp{0%,100%{transform:scale(1)}45%{transform:scale(.72);background:rgba(15,139,141,.75)}}
@@ -1678,13 +1685,24 @@ const thumbText=n=>n.t.replace(/[“”".:]/g,"").split(/\s+/).slice(0,4).join("
 const CPH=new Set(["manila-0","manila-1","manila-2","manila-3","manila-4","manila-5","manila-m0","manila-m1","manila-m2","manila-m3","manila-m4","manila-m5","manila-m6","manila-m7","manila-m8","manila-ot"]);
 const RPH={"A photo from the scene that tells a different story":"r-eye","Residents back it with their own photos":"r-res","Says the outlet is pushing one side":"r-opi","Adds the figures the first report left out":"r-wire","Goes through the claims one by one":"r-fact","Data that supports the main claim":"r-study"};
 const claimPic=n=>CPH.has(n.id)?n.id:(n.sid==="manila"&&RPH[n.t])||"";
-function thumbBg(n){const r=seeded(n.id+"th"),st=byId[n.sid];
+// link previews: the u1artifacts site has /api/preview; on claude.ai the page cannot reach other sites, so it falls back to the link itself
+const PV={},PVAPI=/claude\.ai$|claudeusercontent\.com$|claude\.site$/.test(location.hostname)||location.protocol==="file:"?null:"/api/preview";
+function pvGet(url,cb){url=(url||"").trim();if(!PVAPI||!/^https?:\/\/[^\s/]+\.[^\s]+/i.test(url))return null;if(PV[url]){if(PV[url].st==="load"&&cb)PV[url].cbs.push(cb);return PV[url]}
+  const e=PV[url]={st:"load",cbs:cb?[cb]:[]};const ctl=new AbortController();setTimeout(()=>ctl.abort(),9000);
+  fetch(PVAPI+"?url="+encodeURIComponent(url),{signal:ctl.signal}).then(r=>r.json()).then(j=>{Object.assign(e,j&&j.ok?{st:"ok",...j}:{st:"err"})}).catch(()=>{e.st="err"}).finally(()=>{const c=e.cbs;e.cbs=[];c.forEach(f=>f(e))});return e}
+const pvApply=(n,p)=>{if(!p||p.st!=="ok")return;n.real=true;n.t=p.title;n.desc=p.desc;n.img=p.image;n.outlet=(p.author||p.site||n.outlet).replace(/^@/,"")};
+function pvHtml(url){url=(url||"").trim();if(!url)return "The preview shows here";const k=kindOf(url),host=esc(url.replace(/^https?:\/\/(www\.)?/i,"").split("/")[0]),p=PV[url];
+  if(p&&p.st==="ok")return `<span class="pvc">${p.image?`<img src="${esc(p.image)}" alt="" referrerpolicy="no-referrer" loading="lazy">`:`<i class="pvc-n">${platIcon(k,22)}</i>`}<span class="pvc-t"><b>${esc(p.title)}</b><small>${platIcon(k,12)}${esc(p.author||p.site||host)}</small>${p.desc?`<em>${esc(p.desc)}</em>`:""}</span></span>`;
+  if(p&&p.st==="load")return `${platIcon(k,16)}<b>${KINDS[k]}</b> · ${host}<span class="pvc-l">Loading preview…</span>`;
+  return `${platIcon(k,16)}<b>${KINDS[k]}</b> · ${host}${p&&p.st==="err"?`<span class="pvc-l">No preview for this link</span>`:""}`}
+function thumbBg(n){if(n.img)return `background-image:url("${String(n.img).replace(/["\\()]/g,c=>encodeURIComponent(c))}");background-position:50% 50%;background-size:cover`;const r=seeded(n.id+"th"),st=byId[n.sid];
   const cp=claimPic(n);if(cp)return `background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.5)),url('photos/c/${cp}.jpg');background-position:50% 50%;background-size:cover`;
   if(st&&st.photo&&r()<.4)return `background-image:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.65)),url('${photoOf(st)}');background-position:${Math.round(r()*100)}% ${Math.round(r()*100)}%`;
   const h=n.side==="for"?200+r()*60:r()*40+(r()<.5?0:330),h2=h+30+r()*40;
   return `background-image:radial-gradient(120% 90% at ${Math.round(r()*100)}% 0%,hsl(${h.toFixed(0)} 70% 52% / .9),transparent 60%),linear-gradient(135deg,hsl(${h2.toFixed(0)} 55% 30%),hsl(${(h+180).toFixed(0)} 35% 14%))`}
 const vdur=n=>{const r=seeded(n.id+"d");return isVid(n)?`${n.k==="tt"?0:1+Math.floor(r()*9)}:${String(Math.floor(r()*60)).padStart(2,"0")}`:""};
-function postText(n,st){const tag="#"+(st.title.split(/\s+/).find(w=>w.length>5)||"News").replace(/\W/g,"");
+function postText(n,st){if(n.real){const t=n.desc&&n.desc!==n.t?`${n.t}. ${n.desc}`:n.t;return [t.length>220?t.slice(0,218)+"…":t,n.outlet?"@"+n.outlet.replace(/\s+/g,""):""]}
+  const tag="#"+(st.title.split(/\s+/).find(w=>w.length>5)||"News").replace(/\W/g,"");
   if(n.k==="news")return [`${n.t}.`,st.sum,"Reporters spoke to people at the scene and to officials, who gave different accounts of what happened. More details are expected later today."];
   if(isVid(n))return [`${n.t}. ${n.eye?"Filmed on the scene this morning.":"From our channel."} ${n.side==="for"?"The other side of the story.":"Watch to the end."}`,`${tag} #${st.cc}`];
   return [`${n.t}. ${n.side==="for"?"Sharing so people see the other side.":"Share this before it gets taken down."}`,`${tag} #${st.city.replace(/\W/g,"")}`]}
@@ -1941,7 +1959,7 @@ const coachTry=(n=0)=>{if(COACHED&&!n||view()!=="open"||S.tab!=="evidence"||S.ls
   coachEl.hidden=false;requestAnimationFrame(()=>coachEl.classList.add("in"));setTimeout(coachHide,5200)},1400)};
 document.addEventListener("pointerdown",()=>{if(!coachEl.hidden)coachHide()},true);
 const rsCenter=()=>{const sc=mainEl.querySelector(".rs-sc"),b=sc&&sc.querySelector('[aria-pressed="true"]');if(b)sc.scrollLeft=b.offsetLeft-sc.clientWidth/2+b.offsetWidth/2};const hpStop=()=>{clearInterval(HPLAY);HPLAY=null};
-function rResults(s){const st=byId[s.story],Lr=s.hlayer==="claims"?"claims":"votes",agg=histCountries(st,s.hcyc,Lr),ccs=Object.keys(agg);
+function rResults(s){const st=byId[s.story],Lr=["claims","voices"].includes(s.hlayer)?s.hlayer:"votes",agg=histCountries(st,s.hcyc,Lr),ccs=Object.keys(agg);
   const col=k=>Lr==="votes"?STC[k]:Lr==="voices"?EMOH[k]:(k==="for"?"#0F8B8D":"#E63946"),name=k=>Lr==="votes"?STW[k]:Lr==="voices"?k:SIDEW[k];
   resPaint(st,agg,col);
   const sum=o=>Object.values(o).reduce((a,b)=>a+b,0),sort=o=>Object.entries(o).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]),pc=(v,t)=>Math.round(v/(t||1)*100)+"%";
@@ -1964,13 +1982,12 @@ function rResults(s){const st=byId[s.story],Lr=s.hlayer==="claims"?"claims":"vot
   const vrow=Lr==="voices"?(VC.length?`<div class="rs-vh"><b>Hear the voices</b><span>${VC.length} of ${clipsOf(st.id).filter(c=>!sel||c.cc===sel).length} · 20 s each</span></div><div class="rs-v">${VC.map(({c,i})=>{const id=st.id+i,on=S.playing===id;return `<button class="rv${on?" on":""}" data-play="${id}" style="--k:${EMOH[c.emo]||"#8C969E"};--d:${c.dur}s" aria-label="${on?"Stop":"Play"} a ${c.emo.toLowerCase()} voice from ${esc(COUNTRIES[c.cc]?.[0]||c.cc)}"><span class="rv-p">${ic(on?"pause":"play",11,2.6)}</span><span class="rv-t"><b style="color:${EMOH[c.emo]||"inherit"}">${eIcon(c.emo,11)}${c.emo}</b><small>${c.cc} · 0:${String(c.dur).padStart(2,"0")}</small><span class="rv-c">${esc(c.cap||"")}</span></span>${on?`<span class="rv-bar"><i></i></span>`:""}</button>`}).join("")}</div>`:`<small class="note">No voices from ${sel?esc(COUNTRIES[sel][0]):"here"} in this cycle.</small>`):"";
   return `<section class="hp rs" aria-label="Results">
     <div class="hp-top rs-top glass"><button class="rb" data-lens="evidence" aria-label="Back to the claims">${ic("back",16,2.2)}</button><div class="hp-t"><span class="mono">Results · ${esc(st.city)}, ${st.cc}</span><b>${esc(st.title)}</b></div>
-      <div class="seg2 rs-seg" role="tablist" aria-label="Show results for">${[["votes","Votes"],["claims","Claims"]].map(([k,l])=>`<button role="tab" data-hlayer="${k}" aria-pressed="${Lr===k}">${l}</button>`).join("")}</div></div>
+      <div class="seg2 rs-seg" role="tablist" aria-label="Show results for">${[["votes","Votes"],["claims","Claims"],["voices","Voices"]].map(([k,l])=>`<button role="tab" data-hlayer="${k}" aria-pressed="${Lr===k}">${l}</button>`).join("")}</div></div>
     ${s.rmin?`<div class="rs-card rs-min glass"><button class="rs-grab" data-act="rmin" aria-label="Show full results" aria-expanded="false"><i></i></button>
       <button class="rs-mrow" data-act="rmin" aria-label="Show full results"><span class="rs-md">${donut(E,col,name,40,6,"")}</span><span class="rs-mt"><b style="color:${col(top[0])}">${pc(top[1],T)} ${esc(String(name(top[0])||""))}</b><small>${sel?esc(COUNTRIES[sel][0]):"All countries"} · ${cycLabel(s.hcyc)} · ${fmtN(T)} ${unit}</small></span><span class="rs-mx">${ic("up",14,2.4)}</span></button>
       ${Lr!=="claims"?`<div class="rs-msd"><span class="r-sdb"><i style="width:${(sd.for/sdT*100).toFixed(1)}%;background:#0F8B8D"></i><i style="width:${(sd.against/sdT*100).toFixed(1)}%;background:#E63946"></i></span><span class="r-sdt"><b style="color:#0F8B8D">Support ${pc(sd.for,sdT)}</b><b style="color:#E63946">Against ${pc(sd.against,sdT)}</b></span></div>`:""}</div>`:`
     <div class="rs-card glass"><button class="rs-grab" data-act="rmin" aria-label="Minimize results" aria-expanded="true"><i></i></button><div class="rs-h"><span class="mono">${sel?`${esc(COUNTRIES[sel][0])}`:"All countries"} · ${cycLabel(s.hcyc)}</span><span>${fmtN(T)} ${unit}${sel?`<button class="x" data-hcc="${sel}" aria-label="Show all countries">${ic("x",12,2.4)}</button>`:""}<button class="x rs-i${s.rinfo?" on":""}" data-act="rinfo" aria-label="What the globe colours mean" aria-pressed="${!!s.rinfo}">${ic("info",13,2.2)}</button></span></div>
       <div class="rs-main"><div class="dn-w">${big}</div><div class="rs-leg">${legend}</div></div>${sides}
-      ${vrow}
       ${scrub}
       <div class="rs-cc" aria-label="Results by country">${chips}</div>
       ${s.rinfo?`<small class="note rs-note">Globe colour = each country's top result · stronger = more ${unit}</small>`:""}</div>`}</section>`}
@@ -2185,7 +2202,7 @@ function rDock(s){const st=byId[s.story];const lenses=[["evidence","Mind map","b
     if(s.attaching&&s.atTo===s.story&&!s.hopen){const k=s.url.trim()?kindOf(s.url):null,host=s.url.replace(/^https?:\/\/(www\.)?/i,"").split("/")[0];
       return `<div class="dock"><div class="addbar addf glass"><div class="addf-r"><button class="x" data-act="attachclose" aria-label="Cancel">${ic("x",14,2.4)}</button><div class="seg2 addf-s" role="group" aria-label="Which side the claim takes"><button class="ag" data-side="against" aria-pressed="${s.side==="against"}">Against</button><button class="sp" data-side="for" aria-pressed="${s.side==="for"}">Support</button></div></div>
         <div class="addf-r"><label class="sr" for="att-url">Link to a news article, YouTube, TikTok, Facebook or X post</label><input class="in" id="att-url" type="url" value="${esc(s.url)}" placeholder="${s.side?"Paste a news, YouTube, TikTok, Facebook or X link":"Pick Against or Support first"}"><button class="go addf-go" data-act="attach" data-need="side" ${s.url.trim()&&s.side?"":"disabled"}>Submit</button></div>
-        <span id="att-prev">${k?`${platIcon(k,16)}<b>${KINDS[k]}</b> · ${esc(host)}`:"The preview shows here"}</span></div></div>`}
+        <span id="att-prev">${pvHtml(S.url)}</span></div></div>`}
     return `<div class="dock"><div class="addbar"><button class="resb glass" data-lens="history" aria-label="See the results" ${s.lsel?"hidden":""}><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="4"/><circle cx="12" cy="12" r="8.5" fill="none" stroke="#0F8B8D" stroke-width="4" stroke-dasharray="32 54" transform="rotate(-90 12 12)"/><circle cx="12" cy="12" r="8.5" fill="none" stroke="#E63946" stroke-width="4" stroke-dasharray="14 54" stroke-dashoffset="-33" transform="rotate(-90 12 12)"/></svg>Results</button><button class="addc go" data-act="addclaim" aria-label="Add a claim to this headline" ${s.lsel?"hidden":""}>${ic("plus",16,2.6)}Claim</button></div></div>`}
   return `<div class="dock">${rDockCtx(st,s)}${claim?"":`<nav class="lensbar glass" role="tablist" aria-label="What the globe shows">${lenses.map(([k,l,i])=>`<button role="tab" data-lens="${k}" aria-selected="${s.tab===k}">${ic(i,15)}${l}</button>`).join("")}</nav>`}</div>`}
 function rDockCtx(st,s){
@@ -2214,7 +2231,7 @@ function rDockCtx(st,s){
   const mix=c=>{const h=histCycle(st,c);return Lr==="votes"?[h.tv,STATS]:Lr==="voices"?[h.te,EL]:[{against:h.against,for:h.support},SIDES2]};
   const tvs=vTot(H.tv),tes=eTot(H.te);
   return `<div class="dk glass dk-hist"><div class="src-t"><b>${cycLabel(s.hcyc)}</b><span>${H.nodes.length} claims · ${tvs} votes · ${tes} voices</span></div>
-    <div class="seg2 hseg" role="tablist" aria-label="Colour the map by">${[["votes","Votes"],["claims","Claims"]].map(([k,l])=>`<button role="tab" data-hlayer="${k}" aria-pressed="${Lr===k}">${l}</button>`).join("")}</div>
+    <div class="seg2 hseg" role="tablist" aria-label="Colour the map by">${[["votes","Votes"],["claims","Claims"],["voices","Voices"]].map(([k,l])=>`<button role="tab" data-hlayer="${k}" aria-pressed="${Lr===k}">${l}</button>`).join("")}</div>
     <div class="hrow${Lr==="votes"?" on":""}"><span class="hk">Statuses</span>${sbar(H.tv,STATS,"",Lr==="votes")}</div>
     <div class="hrow${Lr==="claims"?" on":""}"><span class="hk">Claims</span>${sbar({against:H.against,for:H.support},SIDES2,`<span class="hn">${H.against} against · ${H.support} support</span>`,Lr==="claims")}</div>
     <div class="hrow${Lr==="voices"?" on":""}"><span class="hk">Voices</span>${sbar(H.te,EL,"",Lr==="voices")}</div>
@@ -2312,7 +2329,7 @@ let loadT;
 function pickCountry(cc,fly=true){S.cc=cc;S.world=false;S.zout=false;S.story=null;S.card="list";S.picker=false;stopMedia();S.loading=false;render();if(fly&&window.G)G.flyCountry(cc);
   clearTimeout(loadT);loadT=setTimeout(()=>{S.loading=false;if(!S.story)render()},650)}
 function openStory(id,card){const st=byId[id];if(S.story&&S.story!==id&&view()==="open")PREV=S.story;S.cc=st.cc;S.card=card||"open";if(S.card==="open"&&S.story!==id)S.tab="evidence";S.story=id;S.picker=false;S.pan=null;S.nopen={};S.nall={};S.pg={};S.clist=false;S.trend=null;stopMedia();render();if(window.G)G.focus(st)}
-let recT,playT;
+let recT,playT,PVT;
 function stopMedia(){S.flash=null;S.recPick=false;S.hopen=false;S.vplay=null;S.vfE=null;S.vfS=null;clearInterval(recT);clearTimeout(playT);S.ci=0;S.clist=false;S.rec=null;S.playing=null;S.msel=null;S.mv=null;S.mt=null;S.attaching=false;S.nsel=null;S.lsel=null;S.ntab="vote";S.atTo=null;S.panTo=null}
 // bring any node into view: its parent becomes the centre, its page is shown, and it is selected
 function goNode(id){const root=treeOf(byId[S.story]),n=findNode(root,id);S.lsel=null;S.ntab="vote";if(!n||n.root){S.nsel=null;return}
@@ -2439,6 +2456,7 @@ mainEl.addEventListener("click",e=>{
       if(hit){hit.by++;S.lsel=null;S.nsel=hit.parent&&!hit.parent.root?hit.parent.id:null;S.ntab="vote";const P=sidePage(hit.parent,hit.side);S.pg[P.key]=Math.floor(P.all.indexOf(hit)/3);S.flash=hit.id;render(true);toast("Already on the map. Counted as +1 there.","link")}
       else{const to=findNode(root,S.atTo)||root,k=kindOf(url),host=url.replace(/^https?:\/\/(www\.)?/i,"").split("/")[0]||"link";
         const n={id:to.id+(to.root?"-u":".u")+(++UID),sid:st.id,parent:to,kids:[],k,from:S.home,outlet:host,t:`New claim from ${host}`,side:S.side,url,v:{trust:0,accurate:0,rec:0,misinfo:0,bias:0,lie:0,unrel:0},by:1,mine:true};
+        pvApply(n,PV[url.trim()]);if(!n.real)pvGet(url,p=>{pvApply(n,p);if(n.real)render(true)});
         to.kids.push(n);S.lsel=null;S.nsel=to.root?null:to.id;S.ntab="vote";S.pg[to.id]=0;S.flash=n.id;render(true);S.hopen=false;toast("Claim added. Hold it to vote, tap it to open the post.","link")}
       break}
     case "rec":startRec();break;
@@ -2452,7 +2470,8 @@ mainEl.addEventListener("click",e=>{
   }
 });
 mainEl.addEventListener("input",e=>{
-  if(e.target.id==="att-url"){S.url=e.target.value;const g=mainEl.querySelector('[data-act="attach"]');if(g)g.disabled=!S.url.trim()||(g.dataset.need==="side"&&!S.side);const pv=mainEl.querySelector("#att-prev");if(pv){const k=S.url.trim()?kindOf(S.url):null;pv.innerHTML=k?`${platIcon(k,16)}<b>${KINDS[k]}</b> · ${esc(S.url.replace(/^https?:\/\/(www\.)?/i,"").split("/")[0])}`:"The preview shows here"}}
+  if(e.target.id==="att-url"){S.url=e.target.value;const g=mainEl.querySelector('[data-act="attach"]');if(g)g.disabled=!S.url.trim()||(g.dataset.need==="side"&&!S.side);const pv=mainEl.querySelector("#att-prev");if(pv)pv.innerHTML=pvHtml(S.url);
+    clearTimeout(PVT);const u=S.url.trim();PVT=setTimeout(()=>{if(pvGet(u,()=>{const el=mainEl.querySelector("#att-prev");if(el&&S.url.trim()===u)el.innerHTML=pvHtml(u)})){const el=mainEl.querySelector("#att-prev");if(el&&S.url.trim()===u)el.innerHTML=pvHtml(u)}},450)}
   if(e.target.id==="talk-in"){S.draft=e.target.value;const g=uiEl.querySelector('[data-act="post"]');if(g)g.disabled=!S.draft.trim();const n=uiEl.querySelector("#talk-n");if(n)n.textContent=S.draft.length+"/140"}});
 mainEl.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches?.('.mk[role="button"]')){e.preventDefault();e.target.click();return}if(e.key!=="Enter")return;if(e.target.id==="att-url")mainEl.querySelector('[data-act="attach"]')?.click();if(e.target.id==="talk-in")uiEl.querySelector('[data-act="post"]')?.click()});
 mainEl.addEventListener("change",e=>{if(e.target.id==="w-home"){S.home=S.cc=e.target.value;render();if(window.G)G.flyCountry(S.home)}});
@@ -2690,7 +2709,7 @@ function attachHtml(to,st){const k=S.url.trim()?kindOf(S.url):null,host=S.url.re
   return `<div class="oatt"><span class="osec">Add a claim to ${to.root?"this headline":esc(to.outlet)}</span>
     <div class="seg2" role="group" aria-label="Which side the claim takes"><button data-side="against" aria-pressed="${S.side==="against"}">Against</button><button data-side="for" aria-pressed="${S.side==="for"}">Support</button></div>
     <label class="sr" for="att-url">Link to a news article, YouTube, TikTok, Facebook or X post</label><input class="in" id="att-url" type="url" value="${esc(S.url)}" placeholder="Paste a news, YouTube, TikTok, Facebook or X link">
-    <span id="att-prev">${k?`${platIcon(k,16)}<b>${KINDS[k]}</b> · ${esc(host)}`:"The preview shows here"}</span>
+    <span id="att-prev">${pvHtml(S.url)}</span>
     <div class="oact"><button class="ghost sm" data-act="attachclose">Cancel</button><span style="flex:1"></span><button class="go sm" data-act="attach" ${S.url.trim()?"":"disabled"}>${ic("plus",14,2.4)}Add claim</button></div></div>`}
 const PLATURL={yt:"https://www.youtube.com",tt:"https://www.tiktok.com",x:"https://x.com",fb:"https://www.facebook.com"};
 const kfmt=v=>{v=Math.floor(v);return v>=1e6?(v/1e6).toFixed(1).replace(/\.0$/,"")+"M":v>=1e3?(v/1e3).toFixed(1).replace(/\.0$/,"")+"K":String(v)};
@@ -2751,7 +2770,7 @@ function rSplit(s){const st=byId[s.story],root=treeOf(st),n=s.lsel&&findNode(roo
 function ocHtml(n,st){if(S._ofFor!==n.id){S._ofFor=n.id;S.ofold=true}const fold=S.ofold&&!S.rec&&!S.recPick&&!(S.attaching&&S.atTo===n.id),tot=vTot(n.v)||1,mine=S.my[n.id],E=emoT(n),ET=eTot(E)||1,LV=liveVoices(n),LA=voicesOf(n).filter(({c})=>isLive(c)),tab=S.otab||"vote";
   const rank=Object.entries(n.v).sort((a,b)=>b[1]-a[1]).slice(0,3);
   if(S.lmin)return `<span class="pill-in">${platIcon(n.k,16)}<b>${esc(n.outlet)}</b><span class="tn-c">${ic("mic",11,2.2)}${LA.length}</span>${ic("expand",13,2.2)}</span>`;
-  const media=realPost(n,st)+phrase(n),mediaOLD=isVid(n)?`<span class="ov${S.vplay===n.id?" playing":""}" style="${thumbBg(n)}"><b class="ctt">${esc(thumbText(n))}</b>${platIcon(n.k,20)}<button class="ovp" data-act="vplay" aria-label="${S.vplay===n.id?"Pause":"Play"} video">${ic(S.vplay===n.id?"pause":"play",20,2.4)}</button><span class="ovt">${vdur(n)}</span>${S.vplay===n.id?'<span class="ovbar"><i></i></span>':""}</span>`
+  const media=n.real?`<div class="pvx">${n.img?`<img src="${esc(n.img)}" alt="" referrerpolicy="no-referrer">`:""}<div class="pvx-b"><small>${platIcon(n.k,13)}${esc(n.outlet||KINDS[n.k])}</small><b>${esc(n.t)}</b>${n.desc&&n.desc!==n.t?`<p>${esc(n.desc)}</p>`:""}<a class="rp-open" href="${esc(n.url)}" target="_blank" rel="noopener">${platIcon(n.k,13)}Open on ${KINDS[n.k]} &#8599;</a></div></div>`+phrase(n):realPost(n,st)+phrase(n),mediaOLD=isVid(n)?`<span class="ov${S.vplay===n.id?" playing":""}" style="${thumbBg(n)}"><b class="ctt">${esc(thumbText(n))}</b>${platIcon(n.k,20)}<button class="ovp" data-act="vplay" aria-label="${S.vplay===n.id?"Pause":"Play"} video">${ic(S.vplay===n.id?"pause":"play",20,2.4)}</button><span class="ovt">${vdur(n)}</span>${S.vplay===n.id?'<span class="ovbar"><i></i></span>':""}</span>`
     :`<span class="ov sm" style="${thumbBg(n)}"><b class="ctt">${esc(thumbText(n))}</b>${platIcon(n.k,20)}</span>`;
   const tabs=`<div class="otabs" role="tablist">${[["vote",`Vote · ${vTot(n.v)}`],["post",isVid(n)?"About":"Full post"],["voices",`Voices · ${LA.length}`]].map(([k,l])=>`<button role="tab" data-otab="${k}" aria-selected="${!fold&&tab===k}" aria-expanded="${!fold&&tab===k}">${l}</button>`).join("")}</div>`;
   let body;const tk=rank[0];
