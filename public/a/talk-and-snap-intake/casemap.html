@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iLoveLawyer Case Map</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="dc-core.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#e9e8e4}
+a{color:#8a6200}a:hover{color:#6d4d00}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid #8a6200;outline-offset:2px}
+.ez{transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s ease,filter .6s ease,left .9s cubic-bezier(.2,.8,.2,1),top .9s cubic-bezier(.2,.8,.2,1)}
+.fl{animation:fl 7s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.rise{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.96);filter:blur(6px)}}
+.dots{position:absolute;background:radial-gradient(circle,#4d4d48 1.05px,transparent 1.55px) 0 0/8px 8px,radial-gradient(circle,#4d4d48 .9px,transparent 1.35px) 4px 4px/8px 8px}
+.clu .lbl{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.clu:hover .lbl{transform:translate(-50%,-50%) scale(1.06);box-shadow:0 10px 24px -8px rgba(0,0,0,.35)}
+.fly{animation:fly 2.6s cubic-bezier(.5,0,.3,1) both}
+@keyframes fly{0%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1)}18%{opacity:1}75%{opacity:1;transform:translate(calc(var(--dx)*.15),calc(var(--dy)*.15)) scale(.8)}100%{opacity:0;transform:translate(0,0) scale(.3)}}
+.orb{animation:morph 9s ease-in-out infinite}
+@keyframes morph{0%,100%{border-radius:47% 53% 50% 50%/52% 46% 54% 48%}50%{border-radius:53% 47% 46% 54%/48% 54% 46% 52%}}
+.mist{animation:mist 26s ease-in-out infinite alternate}
+@keyframes mist{to{transform:translate(8%,6%) scale(1.15)}}
+.itm{transition:left .85s cubic-bezier(.2,.8,.2,1),top .85s cubic-bezier(.2,.8,.2,1),width .5s,height .5s,opacity .35s}
+.itm:active{cursor:grabbing}
+.stage.live .itm,.stage.live .ez{transition:width .4s,height .4s,opacity .3s!important}
+.stage.panning{cursor:grabbing!important}
+.leaving .cp{transition:transform .45s cubic-bezier(.5,0,.75,0),opacity .4s ease,filter .4s ease!important;transform:translate(-50%,-50%) scale(.22)!important;opacity:0!important;filter:blur(10px)!important}
+.stage.gather .itm,.stage.gather .ez{opacity:0!important;transition:opacity .3s!important}
+.todayL .cp{transition:transform .7s cubic-bezier(.5,0,.2,1),opacity .55s ease,filter .55s ease!important}
+@media (max-width:760px){.todayL{display:none!important}}
+.mapin{animation:rise .8s cubic-bezier(.2,.8,.2,1) .25s both}
+.pop{animation:pop .45s cubic-bezier(.2,.9,.3,1.2) both}
+.grow{display:block;transform-origin:50% 50%;animation:grow .62s cubic-bezier(.22,.9,.28,1) both}
+@keyframes grow{0%{opacity:0;transform:scale(.06);filter:blur(6px)}35%{opacity:1;filter:blur(1.5px)}100%{opacity:1;transform:scale(1);filter:blur(0)}}
+.shrink{display:block;transform-origin:50% 50%;animation:shrink .34s cubic-bezier(.5,0,.75,0) both}
+@keyframes shrink{to{opacity:0;transform:scale(.06);filter:blur(6px)}}
+.grow .pop,.shrink .pop{animation:none}
+@media (prefers-reduced-motion:reduce){.grow,.shrink{animation:none}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}}
+@media (max-width:760px){.cw{transform:none!important;position:static!important}.cp{position:static!important;transform:none!important;width:auto!important;filter:none!important;opacity:1!important;margin-bottom:14px}.stage-t{height:auto!important;aspect-ratio:auto!important;padding:16px}.cbk{display:none}}
+@media (min-width:641px){.ph-only{display:none!important}}
+@media (max-width:640px){.ph-hide{display:none!important}
+.tbar{top:8px!important;height:50px!important;gap:2px!important;padding:0 4px!important}
+.tbar .vbtn{min-width:0!important;height:40px!important;padding:0 10px 0 12px!important;font-size:13px!important}
+.tbar>button{height:40px!important;padding:0 11px!important}
+.legend{left:10px!important;right:10px!important;bottom:10px!important;max-width:none!important;padding:7px 10px!important;border-radius:12px!important}
+.legend .lg1{flex-wrap:nowrap!important;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.legend .lg2{display:none}
+.chatw{bottom:56px!important;width:calc(100% - 20px)!important;left:50%!important}
+.chatw.shut{display:none}
+.brief{bottom:118px!important}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; min-height: 100vh; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #252525; background: #e9e8e4">
+  <div aria-hidden="true" class="mist" style="position: absolute; left: -10%; top: -20%; width: 70%; height: 80%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.85), rgba(255,255,255,0)); pointer-events: none"></div>
+  <div aria-hidden="true" class="mist" style="position: absolute; right: -15%; bottom: -25%; width: 70%; height: 80%; border-radius: 50%; background: radial-gradient(closest-side, rgba(246,239,223,.9), rgba(246,239,223,0)); animation-delay: -9s; pointer-events: none"></div>
+
+  <header class="ph-hide" style="position: relative; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 22px 0; flex-wrap: wrap">
+    <span style="font-family: 'Libre Caslon Text', Georgia, serif; font-size: 21px; letter-spacing: -0.02em">ilovelawyer</span>
+    <span></span>
+    <span style="font-size: 13px; color: #6b6b6b" class="hidemob">Flat 3B · Sample case</span>
+  </header>
+
+  <sc-if value="{{isIntro}}" hint-placeholder-val="{{ false }}">
+    <section aria-label="Connecting your case" style="position: relative; height: 760px; display: grid; place-items: center">
+      <div class="orb" style="width: 300px; height: 300px; background: radial-gradient(circle at 34% 28%, #fff 0, rgba(255,255,255,0) 38%), radial-gradient(circle at 62% 70%, rgba(217,169,76,.75), rgba(217,169,76,0) 58%), radial-gradient(circle at 30% 72%, rgba(232,170,180,.7), rgba(232,170,180,0) 55%), #e4e2dc; box-shadow: inset 0 -20px 40px rgba(0,0,0,.08), 0 40px 80px -40px rgba(0,0,0,.35)"></div>
+      <sc-for list="{{sources}}" as="s" hint-placeholder-count="6">
+        <span class="fly" style="position: absolute; left: 50%; top: 50%; margin: -24px 0 0 -24px; --dx: {{s.dx}}px; --dy: {{s.dy}}px; animation-delay: {{s.d}}ms; width: 48px; height: 48px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 8px 20px -8px rgba(0,0,0,.35); color: {{s.c}}" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{s.icon}}"></path></svg></span>
+      </sc-for>
+      <div style="position: absolute; bottom: 120px; text-align: center; display: flex; flex-direction: column; gap: 6px" class="rise">
+        <span style="font-family: 'Libre Caslon Text', Georgia, serif; font-size: 30px">Reading your case</span>
+        <span style="font-size: 15px; color: #6b6b6b">Email, WhatsApp, photos, your bank and scanned post · 214 items</span>
+      </div>
+      <button type="button" onClick="{{skip}}" style="position: absolute; bottom: 60px; height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid #d8d8d8; background: rgba(255,255,255,.8); font-size: 14px; font-weight: 600">Skip</button>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{isMap}}" hint-placeholder-val="{{ false }}">
+    <section aria-label="Case map" style="position: absolute; inset: 0; z-index: 1">
+      <div data-nopan="1" class="mapin ph-hide" style="position: absolute; left: 22px; top: 72px; z-index: 42; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; max-width: calc(100% - 44px); pointer-events: none">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 13.5px; color: #6b6b6b">Monday 7 December</span>
+          <span style="display: flex; align-items: center; gap: 12px"><img src="img/2db604c80e0bab94fb0d00250a16e3c8.jpg" alt="Amira" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px #fff, 0 6px 14px -6px rgba(0,0,0,.4)"><h1 style="margin: 0; font-family: 'Libre Caslon Text', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.1; letter-spacing: -0.02em">Good morning, Amira</h1></span>
+          <span style="font-size: 14px; color: #3a3a3a; max-width: 420px; line-height: 1.5">Your deposit and notice case: <b style="font-weight: 600">{{todayN}} things this week</b>. This is your week, at the end of your case timeline. Zoom out to see all {{count}} items by date.</span>
+          <button type="button" onClick="{{briefStart}}" style="pointer-events: auto; height: 42px; padding: 0 16px 0 12px; border-radius: 999px; border: 0; background: #252525; color: #fff; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; background: #c48a00; display: grid; place-items: center; font-size: 10px">▶</span>Play today's briefing</button>
+        </div>
+      </div>
+
+      <div data-nopan="1" class="ph-only mapin" style="position: absolute; left: 10px; right: 10px; top: 66px; z-index: 43; display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 4px 0 4px; border-radius: 999px; background: rgba(255,255,255,.94); backdrop-filter: blur(14px); box-shadow: 0 8px 22px -14px rgba(0,0,0,.35)">
+          <button type="button" onClick="{{gxToggle}}" aria-expanded="{{gxOpen}}" style="flex: 1; min-width: 0; height: 40px; border: 0; background: transparent; display: flex; align-items: center; gap: 8px; padding: 0 4px; text-align: left">
+            <img src="img/2db604c80e0bab94fb0d00250a16e3c8.jpg" alt="" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex: none">
+            <span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px"><b style="font-weight: 600">Good morning, Amira</b> <span style="color: #6b6b6b">· {{todayN}} this week</span></span>
+            <span aria-hidden="true" style="font-size: 11px; color: #6b6b6b; transform: rotate({{gxRot}}); transition: transform .2s">▾</span>
+          </button>
+          <button type="button" onClick="{{briefStart}}" aria-label="Play today's briefing" style="width: 40px; height: 40px; border-radius: 50%; border: 0; background: #252525; color: #fff; flex: none; display: grid; place-items: center"><span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; background: #c48a00; display: grid; place-items: center; font-size: 9px">▶</span></button>
+        </div>
+        <sc-if value="{{gxOpen}}" hint-placeholder-val="{{ false }}">
+          <div class="pop" style="padding: 14px 16px; border-radius: 20px; background: rgba(255,255,255,.97); box-shadow: 0 14px 34px -18px rgba(0,0,0,.4); display: flex; flex-direction: column; gap: 10px">
+            <span style="font-size: 12.5px; color: #6b6b6b">Monday 7 December · Flat 3B</span>
+            <span style="font-size: 14px; line-height: 1.5; color: #3a3a3a">Your deposit and notice case: <b style="font-weight: 600">{{todayN}} things this week</b>. Pinch to zoom out and see all {{count}} items by date.</span>
+            <span style="display: flex; gap: 8px; flex-wrap: wrap">
+              <button type="button" onClick="{{briefStart}}" style="height: 40px; padding: 0 14px 0 10px; border-radius: 999px; border: 0; background: #252525; color: #fff; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; background: #c48a00; display: grid; place-items: center; font-size: 9px">▶</span>Play today's briefing</button>
+              <button type="button" onClick="{{replay}}" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #d8d8d8; background: #fff; font-size: 13px; font-weight: 600">Replay intro</button>
+            </span>
+          </div>
+        </sc-if>
+      </div>
+
+      <div data-nopan="1" class="mapin tbar" style="position: absolute; left: calc((100% - {{stageR}}px) / 2); top: 12px; transform: translateX(-50%); transition: left .5s cubic-bezier(.2,.8,.2,1); z-index: 44; display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 6px; border-radius: 999px; background: rgba(255,255,255,.94); backdrop-filter: blur(14px); box-shadow: 0 8px 24px -14px rgba(0,0,0,.35); font-size: 13px; white-space: nowrap">
+        <span style="position: relative">
+          <button type="button" onClick="{{toggleGroupMenu}}" aria-expanded="{{gmOpen}}" aria-haspopup="true" class="vbtn" style="height: 44px; min-width: 168px; padding: 0 14px 0 16px; border: 1px solid {{gmBd}}; border-radius: 999px; background: {{gmBg}}; color: {{gmFg}}; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer"><span style="display: inline-flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>{{modeName}}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{gmRot}}); transition: transform .2s"><path d="M6 9l6 6 6-6"></path></svg></button>
+          <sc-if value="{{gmOpen}}" hint-placeholder-val="{{ false }}">
+            <span class="pop" role="menu" style="position: absolute; left: 0; top: 52px; min-width: 220px; padding: 8px; border-radius: 16px; background: #fff; box-shadow: 0 18px 40px -18px rgba(0,0,0,.4); display: flex; flex-direction: column">
+              <sc-for list="{{modes}}" as="mo" hint-placeholder-count="6"><button type="button" role="menuitemradio" aria-checked="{{mo.on}}" onClick="{{mo.go}}" style="height: 46px; padding: 0 14px; border: 0; border-radius: 12px; background: {{mo.mbg}}; text-align: left; font-size: 15px; cursor: pointer; font-weight: {{mo.fw}}; display: flex; justify-content: space-between; align-items: center">{{mo.name}}<span style="color: #8a6200">{{mo.chk}}</span></button></sc-for>
+            </span>
+          </sc-if>
+        </span>
+        <i aria-hidden="true" style="width: 1px; height: 20px; background: #e3e2dc"></i>
+        <button type="button" onClick="{{toggleOnly}}" aria-pressed="{{onlyOn}}" style="height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: {{onlyBg}}; color: {{onlyFg}}; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px"><i style="width: 8px; height: 8px; border-radius: 50%; background: #c48a00"></i>Needs you</button>
+        <button type="button" onClick="{{showToday}}" aria-pressed="{{tfOn}}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: {{tfBg}}; color: {{tfFg}}; font-size: 13px; font-weight: 600">Today</button>
+        <i aria-hidden="true" class="ph-hide" style="width: 1px; height: 20px; background: #e3e2dc"></i>
+        <button type="button" class="ph-hide" onClick="{{zoomOut}}" aria-label="Zoom out" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; font-size: 17px">−</button>
+        <span class="ph-hide" style="min-width: 42px; text-align: center; font-size: 12.5px; color: #4a4a4a; font-variant-numeric: tabular-nums">{{zoomLbl}}</span>
+        <button type="button" class="ph-hide" onClick="{{zoomIn}}" aria-label="Zoom in" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; font-size: 17px">+</button>
+        <button type="button" class="ph-hide" onClick="{{whole}}" aria-label="Fit the whole case" title="Whole case" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; display: grid; place-items: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg></button>
+      </div>
+
+      <div ref="{{stRef}}" class="stage {{liveCls}}" onClick="{{stageClick}}" onDoubleClick="{{dbl}}" onMouseMove="{{mmove}}" onMouseLeave="{{mleave}}" style="touch-action: none; cursor: grab; position: absolute; top: 0; left: 0; bottom: 0; right: {{stageR}}px; transition: right .5s cubic-bezier(.2,.8,.2,1); overflow: hidden; background: radial-gradient(120% 100% at 50% 50%, #f7f6f2, #e3e2dc); user-select: none">
+        <canvas ref="{{cvRef}}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none"></canvas>
+        <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none">
+          <sc-for list="{{lines}}" as="l" hint-placeholder-count="0"><line x1="{{l.x1}}" y1="{{l.y1}}" x2="{{l.x2}}" y2="{{l.y2}}" stroke="#8a6200" stroke-width="{{l.sw}}" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"></line></sc-for>
+        </svg>
+
+        <sc-for list="{{groups}}" as="g" hint-placeholder-count="6">
+          <button type="button" class="ez" onClick="{{g.go}}" aria-label="{{g.aria}}" style="position: absolute; left: {{g.x}}%; top: {{g.y}}%; transform: translate(-50%, -50%); opacity: {{g.op}}; pointer-events: {{g.pe}}; z-index: 3; white-space: nowrap; height: 32px; padding: 0 12px; border: 0; border-radius: 10px; background: rgba(255,255,255,.95); font-size: 13px; font-weight: 600; box-shadow: 0 4px 14px -6px rgba(0,0,0,.25)">{{g.name}} <span style="font-weight: 400; color: #6b6b6b">{{g.n}}</span></button>
+        </sc-for>
+        <span class="ez" style="position: absolute; left: 50%; top: {{cloudLblY}}%; transform: translate(-50%, -50%); opacity: {{cloudLblOp}}; pointer-events: none; z-index: 3; padding: 6px 12px; border-radius: 10px; background: rgba(255,255,255,.95); font-size: 13px; font-weight: 600; box-shadow: 0 4px 14px -6px rgba(0,0,0,.25)">Everything in your case · {{count}}</span>
+
+        <sc-for list="{{items}}" as="it" hint-placeholder-count="45">
+          <button type="button" draggable="true" class="itm" onClick="{{it.open}}" onMouseEnter="{{it.enter}}" onMouseLeave="{{leave}}" onFocus="{{it.enter}}" onBlur="{{leave}}" onDragStart="{{it.dstart}}" onDragEnd="{{endDrag}}" aria-label="{{it.aria}}" style="position: absolute; left: {{it.x}}%; top: {{it.y}}%; width: {{it.w}}px; height: {{it.h}}px; transform: translate(-50%, -50%); opacity: {{it.op}}; z-index: {{it.zi}}; transition-delay: {{it.d}}ms; border: 0; padding: 0; background: transparent; display: grid; place-items: center; cursor: pointer">
+            <sc-if value="{{it.isDot}}" hint-placeholder-val="{{ true }}"><span style="display: block; width: 16px; height: 16px; border-radius: 50%; box-shadow: {{it.glow}}"></span></sc-if>
+            <sc-if value="{{it.isThumb}}" hint-placeholder-val="{{ false }}"><span style="position: relative; box-sizing: border-box; width: 72px; height: 56px; border-radius: 11px; background: {{it.tbg}}; border: {{it.tbd}}; box-shadow: 0 10px 20px -12px rgba(0,0,0,.45), {{it.glow}}; display: flex; flex-direction: column; justify-content: flex-end; padding: 6px 7px; text-align: left; overflow: hidden"><span style="font-size: 11px; font-weight: 700; line-height: 1.1; color: {{it.tfg}}">{{it.sh}}</span><span style="position: absolute; top: 6px; right: 6px; width: 9px; height: 9px; border-radius: 50%; background: {{it.sc}}; box-shadow: 0 0 0 2px #fff"></span></span></sc-if>
+            <sc-if value="{{it.isCard}}" hint-placeholder-val="{{ false }}"><span class="{{it.gcls}}" style="animation-delay: {{it.gd}}s"><span class="fl" style="display: block; animation-delay: {{it.fd}}s"><span class="pop" data-mid="{{it._id}}" style="transform: scale({{it.cs}}); transform-origin: left top; flex: none; box-sizing: border-box; width: 264px; border-radius: 22px; background: {{it.cbg}}; border: {{it.tbd}}; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 18px 40px -22px rgba(0,0,0,.35), {{it.glow}}, {{it.ring}}; padding: 16px; display: flex; flex-direction: column; gap: 12px; text-align: left; color: #252525">
+              <sc-if value="{{it.isPhoto}}" hint-placeholder-val="{{ false }}"><img src="{{it.src}}" alt="{{it.t}}" loading="lazy" draggable="false" style="display: block; width: calc(100% + 12px); height: 118px; margin: -6px -6px 0; border-radius: 14px; object-fit: cover; background: {{it.tbg}}"></sc-if>
+              <sc-if value="{{it.isDue}}" hint-placeholder-val="{{ false }}">
+                <span style="display: flex; justify-content: space-between; font-size: 13px"><b style="color: #b3261e; font-weight: 600">{{it.t}}</b><span style="color: #6b6b6b">{{it.dueDate}}</span></span>
+                <span style="font-family: 'Libre Caslon Text', Georgia, serif; font-size: 52px; line-height: .95">{{it.big}} <span style="font-family: Inter, sans-serif; font-size: 16px">days left</span></span>
+              </sc-if>
+              <sc-if value="{{it.isNext}}" hint-placeholder-val="{{ false }}">
+                <span style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px"><b style="color: #8a6200; font-weight: 600">Next date you mentioned</b><span style="color: #6b6b6b">{{it.dueDate}}</span></span>
+                <span style="font-family: 'Libre Caslon Text', Georgia, serif; font-size: 52px; line-height: .95">{{it.big}} <span style="font-family: Inter, sans-serif; font-size: 16px">days to go</span></span>
+                <span style="font-size: 14px; line-height: 1.45; color: #4a4a4a">{{it.nextLine}}</span>
+              </sc-if>
+              <sc-if value="{{it.isStats}}" hint-placeholder-val="{{ false }}">
+                <span style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px"><b style="font-weight: 600">Your case at a glance</b><span style="color: #6b6b6b">Today</span></span>
+                <span style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+                  <sc-for list="{{it.tiles}}" as="tl" hint-placeholder-count="3"><span style="padding: 10px 10px 9px; border-radius: 14px; background: {{tl.bg}}; display: flex; flex-direction: column; gap: 2px; min-width: 0"><b style="font-family: 'Libre Caslon Text', Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1; color: {{tl.fg}}">{{tl.n}}</b><span style="font-size: 11.5px; line-height: 1.3; color: #4a4a4a">{{tl.l}}</span></span></sc-for>
+                </span>
+              </sc-if>
+              <sc-if value="{{it.hasHead}}" hint-placeholder-val="{{ true }}">
+                <span style="display: flex; gap: 12px; align-items: center">
+                  <sc-if value="{{it.showAv}}" hint-placeholder-val="{{ false }}"><span style="width: 42px; height: 42px; border-radius: 50%; overflow: hidden; background: {{it.av}}; color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 14px; flex: none"><sc-if value="{{it.hasAv}}" hint-placeholder-val="{{ false }}"><img src="{{it.avSrc}}" alt="" style="width: 42px; height: 42px; border-radius: 50%; object-fit: cover; display: block"></sc-if><sc-if value="{{it.noAv}}" hint-placeholder-val="{{ true }}">{{it.ini}}</sc-if></span></sc-if>
+                  <sc-if value="{{it.hasIcon}}" hint-placeholder-val="{{ false }}"><span style="width: 40px; height: 40px; border-radius: 12px; background: {{it.icBg}}; color: {{it.icFg}}; display: grid; place-items: center; flex: none; font-size: 15px; font-weight: 700">{{it.icTx}}</span></sc-if>
+                  <span style="min-width: 0"><b style="display: block; font-size: 15px; font-weight: 600; line-height: 1.3">{{it.head}}</b><span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #6b6b6b"><i style="width: 8px; height: 8px; border-radius: 50%; flex: none; background: {{it.sc}}; border: {{it.sbd}}"></i>{{it.date}}</span></span>
+                </span>
+              </sc-if>
+              <sc-if value="{{it.hasQuote}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14.5px; line-height: 1.5; color: #4a4a4a">{{it.quote}}</span></sc-if>
+              <sc-if value="{{it.hasAtt}}" hint-placeholder-val="{{ false }}"><span style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{it.att}}" as="a" hint-placeholder-count="2"><span style="display: flex; gap: 8px; align-items: center; padding: 9px; border-radius: 14px; background: #f2f1ec; font-size: 12.5px; line-height: 1.3; min-width: 0"><span style="width: 24px; height: 30px; border-radius: 4px; background: {{a.bg}}; border: 1px solid #d8d8d8; flex: none"></span><span style="min-width: 0"><b style="display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{a.t}}</b><span style="color: #6b6b6b">{{a.k}}</span></span></span></sc-for></span></sc-if>
+              <sc-if value="{{it.hasTiles}}" hint-placeholder-val="{{ false }}"><span style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><span style="padding: 9px 11px; border-radius: 14px; background: #f2f1ec; font-size: 12.5px; color: #4a4a4a"><b style="display: block; font-size: 16px; color: {{it.amtCol}}">{{it.amt}}</b>{{it.amtSub}}</span><span style="padding: 9px 11px; border-radius: 14px; background: #f2f1ec; font-size: 12.5px; color: #4a4a4a"><b style="display: block; font-size: 14px; color: #252525">{{it.f2}}</b>{{it.f2Sub}}</span></span></sc-if>
+              <sc-if value="{{it.hasBtn}}" hint-placeholder-val="{{ false }}"><span style="display: grid; place-items: center; height: 46px; border-radius: 999px; font-size: 14.5px; font-weight: 600; background: {{it.btnBg}}; color: {{it.btnFg}}; border: {{it.btnBd}}">{{it.btn}}</span></sc-if>
+            </span></span></span></sc-if>
+          </button>
+        </sc-for>
+
+        <sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">
+          <div class="pop" style="position: absolute; left: 50%; top: 78px; transform: translateX(-50%); z-index: 45; display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 16px; border-radius: 999px; background: rgba(255,255,255,.95); backdrop-filter: blur(12px); box-shadow: 0 12px 30px -16px rgba(0,0,0,.45); max-width: calc(100% - 300px)">
+            <span style="min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 14px"><b style="font-weight: 600">{{selName}}</b> <span style="color: #6b6b6b">· {{selSub}}</span></span>
+            <button type="button" onClick="{{selOpen}}" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: #252525; color: #fff; font-size: 13px; font-weight: 600; flex: none">{{selOpenLbl}}</button>
+            <button type="button" onClick="{{selBack}}" style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #d8d8d8; background: #fff; font-size: 13px; font-weight: 600; flex: none">Whole case</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{briefOn}}" hint-placeholder-val="{{ false }}">
+          <div data-nopan="1" class="pop brief" role="status" style="position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 47; width: min(620px, calc(100% - 32px)); display: flex; align-items: center; gap: 14px; padding: 14px 14px 14px 18px; border-radius: 22px; background: #252525; color: #fff; box-shadow: 0 20px 44px -20px rgba(0,0,0,.6)">
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+              <span style="font-size: 12px; opacity: .7">Today's briefing · {{briefStep}}</span>
+              <span style="font-size: 15px; line-height: 1.45">{{briefLine}}</span>
+              <span style="display: flex; gap: 4px; margin-top: 4px"><sc-for list="{{briefDots}}" as="b" hint-placeholder-count="5"><i style="height: 3px; border-radius: 2px; width: {{b.w}}px; background: {{b.bg}}"></i></sc-for></span>
+            </span>
+            <button type="button" onClick="{{briefToggle}}" aria-label="{{briefPlayAria}}" style="width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; font-size: 14px; flex: none">{{briefPlayIc}}</button>
+            <button type="button" onClick="{{briefNext}}" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 0; background: #fff; color: #252525; font-size: 13px; font-weight: 600; flex: none">{{briefNextLbl}}</button>
+            <button type="button" onClick="{{briefClose}}" aria-label="Close briefing" style="width: 40px; height: 40px; border-radius: 50%; border: 0; background: transparent; color: #fff; font-size: 16px; flex: none">✕</button>
+          </div>
+        </sc-if>
+        <div data-nopan="1" class="mapin legend" style="position: absolute; right: 16px; bottom: 22px; z-index: 40; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,.9); backdrop-filter: blur(10px); font-size: 12px; color: #4a4a4a; max-width: calc(100% - 28px)">
+          <span class="lg1" style="display: flex; flex-wrap: wrap; gap: 4px 12px"><span style="display: inline-flex; align-items: center; gap: 5px"><i style="width: 9px; height: 9px; border-radius: 50%; background: #c48a00"></i>Needs you</span><span style="display: inline-flex; align-items: center; gap: 5px"><i style="width: 9px; height: 9px; border-radius: 50%; background: #252525"></i>New</span><span style="display: inline-flex; align-items: center; gap: 5px"><i style="width: 9px; height: 9px; border-radius: 50%; background: #b5b4ad"></i>Seen by Daniel</span><span style="display: inline-flex; align-items: center; gap: 5px"><i style="width: 9px; height: 9px; border-radius: 50%; background: #2e8b57"></i>In reply pack</span><span style="display: inline-flex; align-items: center; gap: 5px"><i style="width: 9px; height: 9px; border-radius: 50%; border: 1.5px dashed #6b6b6b; box-sizing: border-box"></i>Suggested, still missing</span></span>
+          <span class="lg2" style="color: #6b6b6b">Coloured dot = one item · small dots = its pages, messages or photos</span>
+        </div>
+
+      </div>
+
+    </section>
+  </sc-if>
+
+  <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+    <div class="pop" role="status" style="position: absolute; left: 50%; top: 66px; transform: translateX(-50%); z-index: 80; padding: 10px 16px; border-radius: 999px; background: #252525; color: #fff; font-size: 14px; font-weight: 500; box-shadow: 0 12px 30px -12px rgba(0,0,0,.5)">{{toast}}</div>
+  </sc-if>
+
+  <div class="chatw {{chatShut}}" style="position: absolute; left: calc((100% - {{stageR}}px) / 2); bottom: 22px; transform: translateX(-50%); transition: left .5s cubic-bezier(.2,.8,.2,1), width .5s; z-index: 30; width: min(580px, calc(100% - {{stageR}}px - 32px))">
+    <label onDragOver="{{over}}" onDrop="{{dropChat}}" class="ez" style="display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 30px; background: rgba(255,255,255,.94); backdrop-filter: blur(14px); box-shadow: 0 14px 34px -16px rgba(0,0,0,.4); outline: 2px dashed {{chatBd}}; outline-offset: 2px">
+      <button type="button" onClick="{{upload}}" aria-label="Upload a photo or file" style="width: 42px; height: 42px; border-radius: 50%; border: 1px solid #d8d8d8; background: #fff; font-size: 22px; line-height: 1; flex: none">+</button>
+      <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask about your case</span>
+      <input type="text" value="{{q}}" onChange="{{onQ}}" placeholder="{{chatPh}}" style="flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 16px; background: transparent; height: 42px">
+      <button type="button" class="ph-only" onClick="{{cbxClose}}" aria-label="Close chat" style="width: 36px; height: 36px; border-radius: 50%; border: 0; background: transparent; font-size: 15px; flex: none">✕</button>
+      <button type="button" aria-label="Send" onClick="{{submit}}" style="width: 42px; height: 42px; border-radius: 50%; border: 0; background: #8a6200; color: #fff; display: grid; place-items: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
+    </label>
+  </div>
+  <sc-if value="{{cbxBtn}}" hint-placeholder-val="{{ false }}"><button type="button" class="ph-only" onClick="{{cbxOpen}}" onDragOver="{{over}}" onDrop="{{dropChat}}" aria-label="Ask about your case" style="position: absolute; right: 12px; bottom: 56px; z-index: 30; width: 56px; height: 56px; border-radius: 50%; border: 0; background: #252525; color: #fff; display: grid; place-items: center; box-shadow: 0 14px 30px -12px rgba(0,0,0,.5)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></button></sc-if>
+  <button type="button" class="ph-hide" onClick="{{replay}}" style="position: absolute; left: 20px; bottom: 30px; z-index: 30; height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #d8d8d8; background: rgba(255,255,255,.8); font-size: 13px; font-weight: 600">Replay intro</button>
+
+  <aside aria-label="File overview" class="ez" style="position: absolute; top: 0; right: 0; bottom: 0; z-index: 50; width: min(460px, 100%); background: #fff; box-shadow: -20px 0 50px -30px rgba(0,0,0,.35); transform: translateX({{ovX}}); padding: 18px 22px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; overflow-y: auto">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
+      <span style="font-size: 13px; color: #6b6b6b"><b style="color: #252525; font-weight: 600">{{o.kl}}</b> · {{o.date}}</span>
+      <button type="button" onClick="{{closeOv}}" aria-label="Close" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #e0dfda; background: #fff; font-size: 16px">✕</button>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <h2 style="margin: 0; font-family: 'Libre Caslon Text', Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1.2">{{o.t}}</h2>
+      <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #4a4a4a"><i style="width: 9px; height: 9px; border-radius: 50%; background: {{o.sc}}; border: {{o.sbd}}"></i>{{o.stt}}</span>
+    </div>
+
+    <sc-if value="{{o.isPhoto}}" hint-placeholder-val="{{ false }}"><img src="{{o.src}}" alt="{{o.t}}" style="display: block; width: 100%; height: 260px; border-radius: 18px; object-fit: cover; background: {{o.img}}"></sc-if>
+    <sc-if value="{{o.isPage}}" hint-placeholder-val="{{ false }}">
+      <div style="border-radius: 14px; background: #f2f1ec; padding: 18px; display: grid; place-items: center">
+        <div style="width: 70%; background: #fff; border-radius: 6px; box-shadow: 0 10px 24px -14px rgba(0,0,0,.4); padding: 16px; display: flex; flex-direction: column; gap: 7px">
+          <b style="font-size: 12px">{{o.t}}</b>
+          <i style="height: 5px; border-radius: 3px; background: #ecebe6"></i><i style="height: 5px; border-radius: 3px; background: #ecebe6; width: 90%"></i><i style="height: 5px; border-radius: 3px; background: #f6efdf; width: 70%"></i><i style="height: 5px; border-radius: 3px; background: #ecebe6; width: 85%"></i><i style="height: 5px; border-radius: 3px; background: #ecebe6; width: 60%"></i>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{o.isConvo}}" hint-placeholder-val="{{ false }}">
+      <div style="border-radius: 22px; overflow: hidden; border: 1px solid #e3e2dc; box-shadow: 0 18px 40px -26px rgba(0,0,0,.4); display: flex; flex-direction: column; font-family: {{o.sk.font}}">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: {{o.sk.hBg}}; color: {{o.sk.hFg}}; border-bottom: 1px solid {{o.sk.hLine}}">
+          <span aria-hidden="true" style="font-size: 24px; line-height: 1; color: {{o.sk.accent}}">‹</span>
+          <span style="width: 38px; height: 38px; border-radius: 50%; overflow: hidden; background: {{o.avBg}}; color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 700; flex: none"><sc-if value="{{o.hasAv}}" hint-placeholder-val="{{ false }}"><img src="{{o.avSrc}}" alt="" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; display: block"></sc-if><sc-if value="{{o.noAv}}" hint-placeholder-val="{{ true }}">{{o.ini}}</sc-if></span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><b style="font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{o.who}}</b><span style="font-size: 12px; opacity: .65">{{o.sk.sub}}</span></span>
+          <span aria-hidden="true" style="display: flex; gap: 14px; color: {{o.sk.accent}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="13" height="12" rx="2"></rect><path d="M16 10l5-3v10l-5-3"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg></span>
+        </div>
+
+        <sc-if value="{{o.isChat}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 10px 14px; background: {{o.sk.pattern}}, {{o.sk.bodyBg}}; min-height: 260px">
+            <span style="align-self: center; font-size: 12px; padding: 4px 10px; border-radius: 8px; background: {{o.sk.dayBg}}; color: #54656f; margin-bottom: 4px">{{o.day}}</span>
+            <sc-for list="{{o.msgs}}" as="m" hint-placeholder-count="5">
+              <div style="align-self: {{m.al}}; max-width: 80%; padding: 7px 10px 6px; border-radius: {{m.rad}}; background: {{m.bg}}; color: {{m.fg}}; font-size: 14.5px; line-height: 1.4; box-shadow: {{o.sk.bubShadow}}">
+                <span>{{m.txt}}</span>
+                <span style="float: right; margin: 6px 0 -2px 10px; font-size: 11px; opacity: .7; white-space: nowrap">{{m.time}} <b style="color: {{m.tickC}}; font-weight: 600">{{m.tick}}</b></span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{o.isMailUI}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; background: #fff; padding: 14px 16px 6px; gap: 4px">
+            <span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><b style="font-size: 18px; font-weight: 500; color: #1f1f1f">{{o.subj}}</b><span style="font-size: 12px; padding: 2px 8px; border-radius: 4px; background: #e8eaed; color: #444">Inbox</span></span>
+            <sc-for list="{{o.msgs}}" as="m" hint-placeholder-count="3">
+              <div style="display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid #eceff1">
+                <span style="width: 36px; height: 36px; border-radius: 50%; overflow: hidden; background: {{m.avBg}}; color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 700; flex: none"><sc-if value="{{m.hasAv}}" hint-placeholder-val="{{ false }}"><img src="{{m.avSrc}}" alt="" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; display: block"></sc-if><sc-if value="{{m.noAv}}" hint-placeholder-val="{{ true }}">{{m.ini}}</sc-if></span>
+                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+                  <span style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px"><span><b style="font-size: 14px; font-weight: 600; color: #1f1f1f">{{m.name}}</b> <span style="color: #5f6368">{{m.to}}</span></span><span style="color: #5f6368; white-space: nowrap">{{m.date}}</span></span>
+                  <span style="font-size: 14px; line-height: 1.5; color: #222">{{m.txt}}</span>
+                </span>
+              </div>
+            </sc-for>
+            <span style="display: flex; gap: 8px; padding: 12px 0 8px"><span style="height: 36px; padding: 0 18px; border-radius: {{o.sk.btnRad}}; border: 1px solid #747775; display: inline-flex; align-items: center; font-size: 14px; color: #444">↩ Reply</span><span style="height: 36px; padding: 0 18px; border-radius: {{o.sk.btnRad}}; border: 1px solid #747775; display: inline-flex; align-items: center; font-size: 14px; color: #444">Forward ↪</span></span>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{o.isList}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; background: #fff; padding: 8px 14px">
+            <sc-for list="{{o.msgs}}" as="m" hint-placeholder-count="3">
+              <div style="display: flex; gap: 10px; padding: 10px 0">
+                <span style="width: 32px; height: 32px; border-radius: 50%; overflow: hidden; background: {{m.avBg}}; color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; flex: none"><sc-if value="{{m.hasAv}}" hint-placeholder-val="{{ false }}"><img src="{{m.avSrc}}" alt="" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover; display: block"></sc-if><sc-if value="{{m.noAv}}" hint-placeholder-val="{{ true }}">{{m.ini}}</sc-if></span>
+                <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 13.5px"><b style="font-weight: 600; color: rgba(0,0,0,.9)">{{m.name}}</b> <span style="color: rgba(0,0,0,.6); font-size: 12px">· {{m.time}}</span></span><span style="font-size: 14px; line-height: 1.45; color: rgba(0,0,0,.9)">{{m.txt}}</span></span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <label style="display: flex; gap: 8px; align-items: center; padding: 8px 10px; background: {{o.sk.cBg}}; border-top: 1px solid {{o.sk.hLine}}">
+          <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Reply</span>
+          <input type="text" value="{{draft}}" onChange="{{onDraft}}" placeholder="{{o.sk.ph}}" style="flex: 1; min-width: 0; height: 42px; padding: 0 14px; border-radius: {{o.sk.inRad}}; border: {{o.sk.inBd}}; background: {{o.sk.inBg}}; outline: 0; font: inherit; font-size: 16px">
+          <button type="button" onClick="{{sendDraft}}" aria-label="Send" style="min-width: 42px; height: 42px; padding: {{o.sk.sendPad}}; border-radius: {{o.sk.sendRad}}; border: 0; background: {{o.sk.sendBg}}; color: {{o.sk.sendFg}}; font-size: 15px; font-weight: 600; white-space: nowrap; flex: none">{{o.sk.sendTx}}</button>
+        </label>
+      </div>
+      <span style="font-size: 12px; color: #6b6b6b; margin-top: -8px">Replies send through your {{o.plat}} account. Layout modelled on {{o.plat}}; logos left out.</span>
+      <sc-if value="{{warn}}" hint-placeholder-val="{{ false }}">
+        <div class="pop" style="border-radius: 16px; background: #fbf5e6; border: 1px solid #ecd9a8; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+          <b style="font-size: 14px">Check before you send</b>
+          <span style="font-size: 13.5px; line-height: 1.5; color: #4a4a4a">Words like “{{warnWord}}” could read as agreeing you owe the arrears or will leave. That could be used against you. Daniel can check it first, usually within a few hours.</span>
+          <span style="display: flex; flex-wrap: wrap; gap: 8px">
+            <button type="button" onClick="{{askDaniel}}" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 0; background: #252525; color: #fff; font-size: 13px; font-weight: 600">Ask Daniel to check</button>
+            <button type="button" onClick="{{editMsg}}" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #d8d8d8; background: #fff; font-size: 13px; font-weight: 600">Edit message</button>
+            <button type="button" onClick="{{sendNow}}" style="height: 40px; padding: 0 10px; border: 0; background: transparent; font-size: 13px; font-weight: 600; color: #6b6b6b; text-decoration: underline">Send anyway</button>
+          </span>
+        </div>
+      </sc-if>
+    </sc-if>
+
+    <sc-if value="{{o.isMiss}}" hint-placeholder-val="{{ false }}">
+      <div style="border-radius: 18px; border: 2px dashed #b5b4ad; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 13px; font-weight: 600; color: #6b6b6b">Suggested by your assistant · Daniel hasn't asked for this yet</span>
+        <span style="display: flex; flex-wrap: wrap; gap: 8px">
+          <button type="button" onClick="{{fillMiss}}" style="height: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: #252525; color: #fff; font-size: 14px; font-weight: 600">Upload it</button>
+          <button type="button" onClick="{{dropMiss}}" style="height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #d8d8d8; background: #fff; font-size: 14px; font-weight: 600">I don't have this</button>
+        </span>
+      </div>
+    </sc-if>
+
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <b style="font-size: 14px">{{o.sumH}}</b>
+      <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3a3a3a">{{o.sum}}</p>
+    </div>
+    <sc-if value="{{o.hasFacts}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <b style="font-size: 14px">Key facts</b>
+        <sc-for list="{{o.facts}}" as="f" hint-placeholder-count="3"><span style="display: flex; gap: 8px; font-size: 14px; color: #3a3a3a; padding: 8px 0; border-bottom: 1px solid #ecebe6">{{f.f}}</span></sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{o.hasLinks}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <b style="font-size: 14px">Connected to</b>
+        <span style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{o.links}}" as="k" hint-placeholder-count="3"><button type="button" onClick="{{k.go}}" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #d8d8d8; background: #fff; font-size: 13px; font-weight: 500">{{k.t}}</button></sc-for></span>
+      </div>
+    </sc-if>
+    <sc-if value="{{o.notMiss}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px">
+        <button type="button" onClick="{{togglePack}}" style="height: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: {{o.packBg}}; color: #fff; font-size: 14px; font-weight: 600">{{o.packLbl}}</button>
+        <button type="button" onClick="{{askThis}}" style="height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #d8d8d8; background: #fff; font-size: 14px; font-weight: 600">Ask about this</button>
+        <button type="button" onClick="{{openSrc}}" style="height: 44px; padding: 0 12px; border: 0; background: transparent; font-size: 14px; font-weight: 600; color: #8a6200">{{o.srcLbl}}</button>
+      </div>
+    </sc-if>
+  </aside>
+
+  <aside aria-label="Assistant" class="ez" style="position: absolute; top: 0; right: 0; bottom: 0; z-index: 45; width: min(380px, 100%); background: #fff; box-shadow: -20px 0 50px -30px rgba(0,0,0,.35); transform: translateX({{chatX}}); padding: 18px 20px 110px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; overflow-y: auto">
+    <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 13px; color: #6b6b6b">Ask about your case</span><button type="button" onClick="{{closeChat}}" aria-label="Close" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #e0dfda; background: #fff; font-size: 16px">✕</button></div>
+    <sc-for list="{{msgs}}" as="m" hint-placeholder-count="2">
+      <div class="pop" style="align-self: {{m.al}}; max-width: 92%; padding: {{m.pad}}; border-radius: 18px; background: {{m.bg}}; font-size: 14.5px; line-height: 1.5; display: flex; flex-direction: column; gap: 8px">
+        <span>{{m.txt}}</span>
+        <span style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{m.refs}}" as="r" hint-placeholder-count="0"><button type="button" onClick="{{r.go}}" style="min-height: 34px; padding: 0 11px; border-radius: 999px; border: 1px solid #d8d8d8; background: #fff; font-size: 12.5px; font-weight: 500">{{r.t}}</button></sc-for></span>
+      </div>
+    </sc-for>
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={view:(/nointro/.test(location.search)?'map':'intro'),focus:null,mem:3,mode:'date',z:2.6,fx:88,fy:54,tf:true,done:[],fly:{},more:false,brief:-1,bp:false,hov:null,open:null,drag:null,pack:[],chat:false,msgs:[],q:'',draft:'',warn:false,sent:{},extra:[],arr:{},gone:[],toast:'',sel:null,selG:null,leaving:false,gather:false,only:false};this.t=[];this.up=0;this.mouse=null;this.parts={};this.tg=null;this.cvRef=el=>{this.cv=el;if(el)this.loop();};this.stRef=el=>this.bindStage(el);}
+  componentDidMount(){this.startIntro();}
+  componentWillUnmount(){this.t.forEach(clearTimeout);clearTimeout(this._bt);this.bindStage(null);cancelAnimationFrame(this._an);cancelAnimationFrame(this._cf);clearTimeout(this._lt);cancelAnimationFrame(this.raf);this.raf=0;}
+  clampCam(c){return {z:Math.min(8,Math.max(.85,c.z)),fx:Math.min(115,Math.max(-15,c.fx)),fy:Math.min(115,Math.max(-15,c.fy))};}
+  setCam(c,extra){const k=this.clampCam({...{z:this.state.z,fx:this.state.fx,fy:this.state.fy},...c});this._pend={...(this._pend||{}),...k,...(extra||{}),live:true};
+    if(!this._cf)this._cf=requestAnimationFrame(()=>{this._cf=0;const p=this._pend;this._pend=null;this.setState(p);});
+    clearTimeout(this._lt);this._lt=setTimeout(()=>this.setState({live:false}),180);}
+  animTo(c,extra,ms){cancelAnimationFrame(this._an);const a={z:this.state.z,fx:this.state.fx,fy:this.state.fy},b=this.clampCam({...a,...c}),t0=performance.now(),D=this.rm?0:(ms||520);if(extra)this.setState(extra);
+    const st=now=>{const u=D?Math.min(1,(now-t0)/D):1,e=1-Math.pow(1-u,3);const za=Math.log(a.z),zb=Math.log(b.z);this.setCam({z:Math.exp(za+(zb-za)*e),fx:a.fx+(b.fx-a.fx)*e,fy:a.fy+(b.fy-a.fy)*e});if(u<1)this._an=requestAnimationFrame(st);};this._an=requestAnimationFrame(st);}
+  zoomAt(z2,mx,my){const s=this.state;z2=Math.min(8,Math.max(.85,z2));const wx=(mx-50)/s.z+s.fx,wy=(my-50)/s.z+s.fy;return {z:z2,fx:wx-(mx-50)/z2,fy:wy-(my-50)/z2};}
+  bindStage(el){if(this.st===el)return;if(this.st){const o=this.st;o.removeEventListener('wheel',this._wh);o.removeEventListener('pointerdown',this._pd);}this.st=el;if(this._ro){this._ro.disconnect();this._ro=null;}if(!el)return;
+    if(window.ResizeObserver){this._ro=new ResizeObserver(()=>{const W=el.clientWidth,H=el.clientHeight;if(!this.dim||Math.abs(this.dim.W-W)>8||Math.abs(this.dim.H-H)>8){this.dim={W,H};this.forceUpdate();}});this._ro.observe(el);}
+    this._wh=e=>{e.preventDefault();cancelAnimationFrame(this._an);if(this.state.tf)this.setState({tf:false,focus:null});const b=el.getBoundingClientRect(),mx=(e.clientX-b.left)/b.width*100,my=(e.clientY-b.top)/b.height*100,s=this.state;
+      const lines=e.deltaMode===1,mouse=lines||(Math.abs(e.deltaY)>=50&&Math.abs(e.deltaX)<1&&Number.isInteger(e.deltaY));
+      if(e.ctrlKey||mouse){const dy=e.deltaY*(lines?40:1);this.setCam(this.zoomAt(s.z*Math.exp(-dy*(e.ctrlKey?.011:.0018)),mx,my));}
+      else this.setCam({fx:s.fx+e.deltaX/b.width*100/s.z,fy:s.fy+e.deltaY/b.height*100/s.z});};
+    const pts=new Map();let g=null;
+    const mv=e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const b=el.getBoundingClientRect(),P=[...pts.values()];
+      if(P.length>=2&&g&&g.pinch){const d=Math.hypot(P[0].x-P[1].x,P[0].y-P[1].y)||1,mx=((P[0].x+P[1].x)/2-b.left)/b.width*100,my=((P[0].y+P[1].y)/2-b.top)/b.height*100;const z2=Math.min(8,Math.max(.85,g.z*d/g.d));this.setCam({z:z2,fx:g.wx-(mx-50)/z2,fy:g.wy-(my-50)/z2});g.moved=true;return;}
+      if(g){const dx=e.clientX-g.x,dy=e.clientY-g.y;if(Math.hypot(dx,dy)>4)g.moved=true;if(g.moved){if(this.state.tf)this.setState({tf:false,focus:null});this.setCam({fx:g.fx-dx/b.width*100/g.z,fy:g.fy-dy/b.height*100/g.z});}}};
+    const up=e=>{pts.delete(e.pointerId);if(g&&g.moved){this.noClick=true;setTimeout(()=>{this.noClick=false;},0);}if(pts.size===0){g=null;el.classList.remove('panning');window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);}};
+    this._pd=e=>{if(e.button!==0&&e.pointerType==='mouse')return;if(e.target.closest&&e.target.closest('button,.itm,input,label,[data-nopan]'))return;cancelAnimationFrame(this._an);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const s=this.state,b=el.getBoundingClientRect(),P=[...pts.values()];
+      if(P.length===2){const mx=((P[0].x+P[1].x)/2-b.left)/b.width*100,my=((P[0].y+P[1].y)/2-b.top)/b.height*100;g={pinch:true,d:Math.hypot(P[0].x-P[1].x,P[0].y-P[1].y)||1,z:s.z,wx:(mx-50)/s.z+s.fx,wy:(my-50)/s.z+s.fy,moved:true};}
+      else{g={x:e.clientX,y:e.clientY,fx:s.fx,fy:s.fy,z:s.z,moved:false};el.classList.add('panning');window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);}};
+    el.addEventListener('wheel',this._wh,{passive:false});el.addEventListener('pointerdown',this._pd);}
+  loop(){if(this.raf)return;this.rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;const step=ts=>{this.raf=requestAnimationFrame(step);try{this.frame(ts/1000);}catch(_){}};this.raf=requestAnimationFrame(step);}
+  componentDidUpdate(){const M=this._mh||(this._mh={});let ch=false;try{document.querySelectorAll('[data-mid]').forEach(el=>{const h=el.offsetHeight,k=el.getAttribute('data-mid');if(h&&Math.abs((M[k]||0)-h)>3){M[k]=h;ch=true;}});}catch(_){}if(ch&&!this._mq){this._mq=requestAnimationFrame(()=>{this._mq=0;this.forceUpdate();});}}
+  frame(t){const cv=this.cv,tg=this.tg;if(!cv||!cv.isConnected||!tg)return;
+    const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;const dpr=Math.min(2,window.devicePixelRatio||1);
+    if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+    const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
+    const cm=this._cam;if(cm&&cm.W===W&&cm.H===H&&(cm.z!==tg.z||cm.fx!==tg.fx||cm.fy!==tg.fy)&&!this.seed){const k=tg.z/cm.z;for(const key in this.parts){const p=this.parts[key];p.x=(((p.x/W*100-50)/cm.z+cm.fx-tg.fx)*tg.z+50)*W/100;p.y=(((p.y/H*100-50)/cm.z+cm.fy-tg.fy)*tg.z+50)*H/100;p.vx*=k;p.vy*=k;}this._mv=t;}this._cam={z:tg.z,fx:tg.fx,fy:tg.fy,W,H};const still=!this._mv||t-this._mv>.35;
+    const sd=this.seed,sr=sd?cv.getBoundingClientRect():null,gath=!!this.state.gather;const pulse=tg.z<1.8&&!this.rm&&!this.state.gather,zf=Math.max(1,tg.z*.72),c=2.2*zf,P=this.parts,seen={},m=this.mouse,R=80,rm=this.rm;
+    for(const it of tg.list){const n=it.n+1;for(let j=0;j<n;j++){const key=it.id+':'+j;seen[key]=1;
+      let p=P[key];const main=j===0,a=j*2.39996+it.seed,rr=main?0:c*Math.sqrt(j+.4);
+      const sb=it.subs&&!main?it.subs[j-1]:null,ox=it.x*W/100+Math.cos(a)*rr,oy=it.y*H/100+Math.sin(a)*rr,bb=tg.bt||0;const hx=sb?sb[0]*W/100:ox,hy=sb?sb[1]*H/100:oy;
+      if(!p){p=P[key]={x:hx,y:hy,vx:0,vy:0,ph:Math.random()*6.28,k:.03+Math.random()*.05};if(sd&&sd.length){const q=sd[(j*7+it.seed+it.id.length)%sd.length];p.x=q[0]-sr.left+(Math.random()-.5)*70;p.y=q[1]-sr.top+(Math.random()-.5)*50;p.vx=(Math.random()-.5)*6;p.vy=(Math.random()-.5)*6;}}
+      let gx=hx,gy=hy,wv=0;if(pulse){const cx=hx-W/2,cy=hy-H/2,dd=Math.hypot(cx,cy)||1;wv=Math.sin(t*2.1-dd/48);const amp=Math.min(1,dd/120)*2.4;gx+=cx/dd*wv*amp;gy+=cy/dd*wv*amp;}if(gath){gx=W/2+Math.cos(p.ph)*26;gy=H/2+Math.sin(p.ph)*26;}if(!rm){gx+=Math.sin(t*.55+p.ph)*1.3;gy+=Math.cos(t*.47+p.ph*1.3)*1.3;}
+      if(m&&!rm&&still){const dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy)||1;if(d<R){const f=(1-d/R)**2*22;gx+=dx/d*f;gy+=dy/d*f;}}
+      if(rm){p.x=gx;p.y=gy;}else{p.vx=(p.vx+(gx-p.x)*p.k)*.8;p.vy=(p.vy+(gy-p.y)*p.k)*.8;p.x+=p.vx;p.y+=p.vy;}
+      const al=(it.dim?(this.state.only?.12:.4):1)*(gath?.45:1);
+      if(!main){if(tg.rects&&tg.rects.length){const ux=p.x/W*100,uy=p.y/H*100;let under=false;for(const q of tg.rects){if(ux>q[0]&&ux<q[2]&&uy>q[1]&&uy<q[3]){under=true;break;}}if(under)continue;}x.globalAlpha=al*tg.subA*(pulse?.72+.28*wv:1);x.fillStyle='#4a4a45';x.beginPath();x.arc(p.x,p.y,1.75*(pulse?1+.3*Math.max(0,wv):1),0,6.283);x.fill();continue;}
+      if(it.hm)continue;
+      const br=(it.st==='new'&&!rm?1+.18*Math.sin(t*3+p.ph):1)*(pulse?1+.16*Math.max(0,wv):1),sz=(it.hov?5.6:4)*br;if(pulse&&it.st==='need'&&!it.dim){const f=((t*.45+p.ph/6.283)%1);x.globalAlpha=(1-f)*.55;x.strokeStyle=it.col;x.lineWidth=1.5;x.beginPath();x.arc(p.x,p.y,sz+2+f*18,0,6.283);x.stroke();}x.globalAlpha=al;
+      if(it.hov){x.fillStyle='rgba(138,98,0,.18)';x.beginPath();x.arc(p.x,p.y,12,0,6.283);x.fill();}
+      x.beginPath();if(it.k==='miss'){x.setLineDash([2,2]);x.strokeStyle='#6b6b6b';x.lineWidth=1.4;x.arc(p.x,p.y,sz,0,6.283);x.stroke();x.setLineDash([]);}else{x.fillStyle=it.col;x.arc(p.x,p.y,sz,0,6.283);x.fill();}}}
+    if(sd)this.seed=null;for(const k in P)if(!seen[k])delete P[k];x.globalAlpha=1;}
+  switchTo(v,extra){const s=this.state,ex=extra||{};if(s.view===v){if(extra)this.setState(ex);return;}
+    if(!this.rm&&s.view==='intro'&&v==='map'){this.seed=[[innerWidth/2,innerHeight/2]];this.parts={};this.setState({view:'map',...ex});return;}
+    if(!this.rm&&s.view==='today'&&v==='map'){this.seed=[...document.querySelectorAll('[data-seed]')].map(el=>{const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];}).filter(p=>p[0]||p[1]);this.parts={};this.setState({leaving:true,focus:null});this.later(()=>this.setState({view:'map',leaving:false,hov:null,...ex}),430);return;}
+    if(!this.rm&&s.view==='map'){this.setState({gather:true,open:null,chat:false,hov:null});this.later(()=>this.setState({view:v,gather:false,focus:null,...ex}),430);return;}
+    this.setState({view:v,focus:null,open:null,hov:null,...ex});}
+  briefTimer(){clearTimeout(this._bt);this._bt=setTimeout(()=>{if(this.state.brief>=0&&!this.state.bp)this.briefGo(this.state.brief+1);},6500);}
+  briefGo(i){const L=this._brief||[];if(i>L.length){clearTimeout(this._bt);this.setState({brief:-1,sel:null,focus:null});this.animTo({z:2.6,fx:88,fy:54});return;}
+    if(i===0){this.setState({brief:0,bp:false,tf:true,open:null,chat:false,focus:null,mode:'date'});this.animTo({z:2.6,fx:88,fy:54},{sel:null});}
+    else{const id=L[i-1],w=this._wpos?this._wpos(id):[88,54];this.setState({brief:i,bp:false,tf:true});this.animTo({z:3.4,fx:w[0],fy:w[1]},{sel:id,hov:null});this.later(()=>{const q=this._pos&&this._pos[id],st=this.state;if(q&&st.sel===id)this.animTo({fx:st.fx+(q[0]-50)/st.z,fy:st.fy+(q[1]-50)/st.z},null,360);},620);}
+    this.briefTimer();}
+  later(f,ms){this.t.push(setTimeout(f,ms));}
+  startIntro(){this.later(()=>{if(this.state.view==='intro')this.switchTo('map');},3600);}
+  say(m){this.setState({toast:m});this.later(()=>{if(this.state.toast===m)this.setState({toast:''});},2800);}
+  data(){
+    if(this._d)return this._d;
+    const ph=(a,b)=>({img:'linear-gradient(140deg,'+a+','+b+')'});
+    const cv=(p,ab,who,mail,m)=>({p,ab,who,mail,m});
+    const I=[
+      ['notice','L','doc','Section 8 notice','Notice','From Mr Hughes · 29 Nov','need',['wa','oct','stmt','due','expl'],'Your landlord wants the flat back and says you owe two months’ rent (£2,300). Your bank shows you paid October, so the real figure is at most £1,150. That can change which grounds he can use.',['Served 29 Nov 2026','Grounds 8, 10 and 11 (rent arrears)','Claims £2,300 owed','Court can’t be asked before 13 Dec']],
+      ['tenancy','L','doc','Tenancy agreement','Tenancy','Signed · Mar 2024','seen',['deposit','checkin'],'Your assured shorthold tenancy, now rolling month to month. Rent is £1,150, due on the 1st. The landlord is responsible for damp caused by the building.',['Started 1 Mar 2024','Rent £1,150 a month','Repairs: landlord']],
+      ['deposit','L','doc','Deposit certificate','Deposit','DPS · Mar 2024','seen',['dep','tenancy'],'Your £1,150 deposit is protected in a government scheme, as the law requires.',['Scheme: DPS','Protected 12 Mar 2024','Amount £1,150']],
+      ['inspect','L','doc','Inspection letter','Inspection','Kestrel Lettings · 3 Dec','new',['agent','insp'],'The agent wants to inspect on 10 Dec. They must give at least 24 hours’ notice, and you can ask for a different time.',['Proposed 10 Dec, 11:00','Notice given: 7 days']],
+      ['stmt','L','doc','Rent statement','Statement','Kestrel Lettings · Nov','need',['notice','oct','sep','tg'],'The agent’s statement leaves out your 1 October payment. That is where the wrong arrears figure comes from.',['Shows £2,300 owed','Missing: £1,150 paid 1 Oct']],
+      ['repreq','L','doc','Repair request you sent','Repair email','To the agent · 15 Sep','seen',['agent','damp1','first'],'You reported the damp in writing the day after you noticed it. This shows the landlord knew.',['Sent 15 Sep 2026','2 photos attached']],
+      ['checkin','L','doc','Check-in inventory','Inventory','Mar 2024','seen',['ciph','tenancy'],'Records the flat as in good condition with no damp when you moved in.',['Signed by you and the agent','Kitchen walls: good']],
+      ['council','L','doc','Council officer letter','Council','Housing team · 21 Oct','new',['council_c','damp2'],'The council inspected and found a damp and mould hazard that the landlord must fix.',['Hazard: damp and mould','Landlord given 28 days to act']],
+      ['gas','L','doc','Gas safety certificate','Gas cert','Expired Feb 2026','new',[],'This expired in February and hasn’t been renewed. Daniel may raise it.',['Issued Feb 2025','Expired Feb 2026']],
+      ['damp1','P','photo','Kitchen damp','','14 Sep · your phone','seen',['repreq','first'],'Taken the evening you first noticed it. Black mould above the cooker.',['Taken 14 Sep 2026, 19:42','From your Photos']],
+      ['damp2','P','photo','Bedroom mould','','2 Oct · WhatsApp','need',['council','wa','dnote'],'Daniel asked you to confirm this date: it was sent to your landlord on WhatsApp the same day.',['Taken 2 Oct 2026','Sent to Mr Hughes 2 Oct']],
+      ['win','P','photo','Window seal','','3 Oct','seen',[],'Gap in the bedroom window seal where water gets in.',['Taken 3 Oct 2026']],
+      ['ceil','P','photo','Ceiling stain','','3 Oct','seen',[],'Brown water mark spreading from the corner.',['Taken 3 Oct 2026']],
+      ['bath','P','photo','Broken extractor fan','','3 Oct','new',['plumber'],'The bathroom fan doesn’t run, so steam has nowhere to go.',['Taken 3 Oct 2026']],
+      ['ward','P','photo','Mould behind wardrobe','','19 Oct','need',['dehum','dnote'],'The worst patch so far. Daniel wants to know if it has spread since.',['Taken 19 Oct 2026']],
+      ['ciph','P','photo','Kitchen at check-in','','Mar 2024','seen',['checkin'],'The same kitchen wall, clean, on the day you moved in.',['Taken 1 Mar 2024']],
+      ['boiler','P','photo','Boiler error screen','','Nov','new',[],'Error F28, no heating for two days.',['Taken 12 Nov 2026']],
+      ['wa','C','convo','Mr Hughes (landlord)','WA','WhatsApp · 46 messages','need',['notice','oct','damp2'],'Your main chat with the landlord. He says October wasn’t paid; you sent proof on 4 Oct.',['46 messages since Mar 2024','Last message 28 Nov'],cv('WhatsApp','WA','Mr Hughes',0,[[0,'Rent is late again. I need it by Friday.'],[1,'I paid on 1 Oct, here’s the bank screenshot.'],[0,'Agent says nothing came in.'],[1,'The mould is back in the bedroom too.'],[0,'Open a window. Not my problem.']])],
+      ['agent','C','convo','Kestrel Lettings','GM','Gmail · 12 emails','new',['inspect','repreq','stmt'],'Emails with the letting agent about repairs, rent and the inspection.',['12 emails since Sep','Last email 3 Dec'],cv('Gmail','GM','Kestrel Lettings',1,[[1,'Damp in kitchen','The mould is spreading. When will someone come?'],[0,'Re: Damp in kitchen','We have passed this to the landlord.'],[0,'Inspection 10 Dec','We will attend on 10 Dec at 11:00.']])],
+      ['council_c','C','convo','Council housing team','OL','Outlook · 5 emails','seen',['council'],'Your emails with the council’s housing officer.',['5 emails'],cv('Outlook','OL','Council housing team',1,[[1,'Damp and mould report','Please could someone inspect?'],[0,'Re: Damp and mould report','Our officer visited on 20 Oct. Letter attached.']])],
+      ['plumber','C','convo','Dave (plumber)','SMS','Text · 4 messages','seen',['bath'],'Texts with the plumber who looked at the fan.',['4 messages, Oct'],cv('Text','SMS','Dave',0,[[0,'Fan motor’s gone. Landlord needs to replace it.'],[1,'Thanks, can you put that in writing?'],[0,'Sure, will email.']])],
+      ['nbr','C','convo','Priya, flat 3A','MS','Messenger · 9 messages','new',['wit'],'Your neighbour says her flat has had the same mould since summer.',['9 messages','Offered to be a witness'],cv('Messenger','MS','Priya',0,[[0,'Same mould in ours since summer.'],[1,'Would you say that in writing?'],[0,'Happy to.']])],
+      ['ig','C','convo','@former_tenant_3b','IG','Instagram · 6 messages','need',['damp1'],'A former tenant of your flat says the landlord painted over the same damp in 2023.',['6 messages','Lived in Flat 3B 2021–2023'],cv('Instagram','IG','@former_tenant_3b',0,[[0,'We had that exact mould in 2023.'],[0,'He just painted over it before we left.'],[1,'That really helps, thank you.']])],
+      ['li','C','convo','Hannah (housing adviser)','IN','LinkedIn · 3 messages','seen',[],'A volunteer housing adviser who offered to read your reply.',['3 messages'],cv('LinkedIn','IN','Hannah',0,[[0,'Happy to look over your reply before it goes.'],[1,'Thank you, I’ll send it this week.']])],
+      ['x','C','convo','Kestrel Lettings support','X','X · 2 messages','seen',['agent'],'The agent’s public support account asked you to message them privately.',['2 messages'],cv('X','X','Kestrel Lettings support',0,[[1,'Still no reply about my repairs.'],[0,'Sorry to hear this, please DM us your address.']])],
+      ['tg','C','convo','Sam (flatmate)','TG','Telegram · 20 messages','need',['oct','stmt'],'Sam confirms he sent you his half of October’s rent on 30 Sep, the day before you paid.',['20 messages','Mentions October rent'],cv('Telegram','TG','Sam',0,[[0,'Sent my half for October!'],[1,'Got it, paying Hughes tomorrow.']])],
+      ['sol','C','convo','Daniel Okafor (solicitor)','GM','Gmail · 7 emails','seen',['wit','dnote'],'Your emails with your solicitor.',['7 emails since 2 Dec'],cv('Gmail','GM','Daniel Okafor',1,[[0,'Witness statement draft','Please check the photo dates.'],[1,'Re: Witness statement draft','Will do tonight.']])],
+      ['oct','M','pay','October rent','£1,150','Bank · 1 Oct','need',['notice','stmt','wa','tg'],'This is the payment the agent says never arrived. Your bank shows it left your account on 1 October.',['£1,150 to Kestrel Lettings','Ref: FLAT3B OCT']],
+      ['sep','M','pay','September rent','£1,150','Bank · 1 Sep','seen',['stmt'],'Paid on time.',['£1,150 on 1 Sep']],
+      ['nov','M','pay','November rent','£1,150','Bank · 1 Nov','seen',[],'Paid on time.',['£1,150 on 1 Nov']],
+      ['dep','M','pay','Deposit','£1,150','Mar 2024','seen',['deposit'],'Paid when you moved in and protected with DPS.',['£1,150 on 28 Feb 2024']],
+      ['held','M','pay','Held for Daniel','£350','iLoveLawyer · 2 Dec','new',['call'],'Held safely until your call with Daniel, then released to him. Refunded if the call doesn’t happen.',['£350 held','Release after Thu call']],
+      ['dehum','M','pay','Dehumidifier','£85','Receipt · 20 Oct','new',['ward'],'You bought this because of the damp. You may be able to claim it back.',['£85 at Argyle Home','20 Oct 2026']],
+      ['next','D','date','Inspection by Kestrel Lettings','10 Dec','Wed 10 Dec','new',['inspect','insp','agent'],'The next date in your case is the agent’s inspection on Wednesday at 11:00. You can ask them for another time if it doesn’t suit you.',['Wed 10 Dec, 11:00','Proposed by Kestrel Lettings','3 days to go']],
+      ['stats','N','note','Your case at a glance','Glance','Today','new',['sol','held'],'A quick count of what is waiting for you: one quote, three new messages and the credits left on your account.',['1 quote waiting','3 new messages','40 credits left']],
+      ['due','D','date','Reply to the notice','13 Dec','6 days left','need',['notice','wit'],'The notice says the landlord can apply to court from 13 December. Daniel wants your reply pack by Friday.',['Court possible from 13 Dec','Pack due to Daniel Fri 11 Dec']],
+      ['insp','D','date','Inspection','10 Dec','11:00','new',['inspect'],'The agent’s proposed inspection. You can ask to move it.',['Wed 10 Dec, 11:00']],
+      ['call','D','date','Call with Daniel','Thu','10:00, 30 min','new',['held','sol'],'Your first video call. Your reply pack and questions will be on screen.',['Thu 11 Dec, 10:00']],
+      ['first','D','date','Damp first noticed','14 Sep','2026','seen',['damp1','repreq'],'The start of the problem, and the date your timeline counts from.',['14 Sep 2026']],
+      ['story','N','note','Your story','Voice','Voice note · 4 min','seen',['wit'],'Your first account of what happened, recorded on 2 Dec.',['4 min 12 s','Recorded 2 Dec']],
+      ['dnote','N','note','Daniel: check photo dates','Daniel','9:12 today','need',['damp2','ward','sol'],'Daniel needs the exact dates of the damp photos for your witness statement.',['From Daniel, today 9:12']],
+      ['wit','N','note','Witness statement draft','Draft','Daniel · DOCX','need',['story','nbr','due'],'Daniel’s first draft of your statement. Read it and tell him what’s wrong.',['Draft 1, 6 pages','Needs your check']],
+      ['expl','N','note','The notice explained','Explainer','Your assistant','new',['notice'],'A plain-English guide to what a Section 8 notice can and can’t do.',['Written for your case']],
+      ['m_aug','M','miss','August bank statement','Missing','Suggested','miss',['oct'],'It would show your rent record before the dispute started, so a judge can see you usually pay on time.',[]],
+      ['m_rec','L','miss','Proof the agent got your repair email','Missing','Suggested','miss',['repreq'],'A reply or read receipt would prove the agent received your 15 Sep report.',[]],
+      ['m_pri','N','miss','Priya’s written statement','Missing','Suggested','miss',['nbr'],'Priya offered on Messenger to put her account in writing. A signed statement carries more weight.',[]],
+      ['m_now','P','miss','A photo of the mould today','Missing','Suggested','miss',['ward'],'Shows whether it has got worse since 19 Oct.',[]]
+    ];
+    const P={damp1:ph('#4e5b52','#c7cdc2'),damp2:ph('#3f4a44','#aab3a8'),win:ph('#7d8f99','#dfe6ea'),ceil:ph('#9c8a6e','#e9e1d1'),bath:ph('#8fa3a6','#e1e8e8'),ward:ph('#2f3a33','#8c968a'),ciph:ph('#d9d4c7','#f6f3ec'),boiler:ph('#3a4a5a','#9fb3c4')};
+    const G={L:['Documents',22,28],P:['Photos',50,24],C:['Conversations',78,30],M:['Payments',23,73],D:['Dates',50,77],N:['Notes',77,73]};
+    this._d={I,P,G};return this._d;
+  }
+  renderVals(){
+    const s=this.state,set=o=>this.setState(o),{I,P,G:GT}=this.data();
+    const B='img/',IMGS={damp1:B+'9e43b50346b6a863e32e7a289f43e5bb.jpg',damp2:B+'090ea346e99a9df48e1137db6b95424b.jpg',ward:B+'d106437ce401de609250564f9c806bbc.jpg',win:B+'f03dab8f920368f14384fe831c9e184c.jpg',ceil:B+'60fedde3a051a4e40e364ee968080a47.jpg',bath:B+'e33ce6375c223dd8397a6b02bb94010e.jpg',boiler:B+'a3fab184544bca397858e98fcee71d36.jpg',ciph:B+'c92cc4d8c4d2fe7024c1e6f384c46783.jpg',now:B+'89c9ba61ddc49c63b852f0beb0a0cf40.jpg'},AVP={amira:B+'2db604c80e0bab94fb0d00250a16e3c8.jpg',sam:B+'e26e7d6da74b0f104498dcfbefa6933d.jpg',dave:B+'1e124366813b5ca22bb8d43b31c26edc.jpg',priya:B+'86588e77deac9233fad5373f472ad284.jpg',daniel:B+'9ca50263d2daa85c5814ee3f41ea7c8e.jpg',hughes:B+'64c03f55bd4668eb3aba9bbc684c3579.jpg'};
+    const AVI={wa:AVP.hughes,sol:AVP.daniel,dnote:AVP.daniel,wit:AVP.daniel,call:AVP.daniel,held:AVP.daniel,plumber:AVP.dave,nbr:AVP.priya,tg:AVP.sam,story:AVP.amira};
+    const ST={need:['#c48a00','Needs you'],new:['#252525','New'],seen:['#b5b4ad','Seen by Daniel'],pack:['#2e8b57','In your reply pack'],miss:['transparent','Suggested, still missing']};
+    const KL={doc:'Document',photo:'Photo',pay:'Payment',date:'Date',note:'Note',miss:'Suggested'};
+    const all=[...I,...s.extra].filter(r=>!s.gone.includes(r[0]));
+    const byId={};all.forEach(r=>byId[r[0]]=r);
+    const WEEK=['due','next','stats','dnote','deposit','inspect','call','held'];
+    const MO={notice:'nov',tenancy:'early',deposit:'early',inspect:'dec',stmt:'nov',repreq:'sep',checkin:'early',council:'oct',gas:'early',damp1:'sep',damp2:'oct',win:'oct',ceil:'oct',bath:'oct',ward:'oct',ciph:'early',boiler:'nov',wa:'nov',agent:'dec',council_c:'oct',next:'dec',stats:'dec',plumber:'oct',nbr:'nov',ig:'nov',li:'dec',x:'nov',tg:'sep',sol:'dec',oct:'oct',sep:'sep',nov:'nov',dep:'early',held:'dec',dehum:'oct',due:'dec',insp:'dec',call:'dec',first:'sep',story:'dec',dnote:'dec',wit:'dec',expl:'dec',m_aug:'early',m_rec:'sep',m_pri:'nov',m_now:'dec'};
+    const PE={notice:'landlord',tenancy:'landlord',deposit:'landlord',gas:'landlord',wa:'landlord',due:'landlord',next:'agent',inspect:'agent',stmt:'agent',checkin:'agent',agent:'agent',x:'agent',insp:'agent',m_rec:'agent',council:'council',council_c:'council',sol:'daniel',held:'daniel',call:'daniel',dnote:'daniel',wit:'daniel',plumber:'others',nbr:'others',ig:'others',li:'others',tg:'others',expl:'others',m_pri:'others'};
+    const SRCK=r=>{const k=r[2],id=r[0];if(k==='photo')return id==='damp2'?'chats':'photos';if(k==='convo')return /Gmail|Outlook/.test(r[10].p)?'email':'chats';if(k==='pay')return id==='held'?'app':'bank';if(k==='date'||k==='note')return ['wit'].includes(id)?'email':'app';if(k==='miss')return {M:'bank',L:'email',N:'chats',P:'photos'}[r[1]]||'app';return ['repreq','stmt'].includes(id)?'email':'post';};
+    const GDEF={type:[['L','Documents'],['P','Photos'],['C','Conversations'],['M','Payments'],['D','Dates'],['N','Notes']],
+      date:[['early','Before September'],['sep','September'],['oct','October'],['nov','November'],['dec','Earlier in December'],['week','This week']],
+      status:[['need','Needs you'],['new','New'],['seen','Seen by Daniel'],['pack','In reply pack'],['miss','Still missing']],
+      person:[['landlord','Mr Hughes (landlord)'],['agent','Kestrel Lettings'],['you','You'],['daniel','Daniel (solicitor)'],['council','Council'],['others','Neighbours & others']],
+      source:[['photos','Your photos'],['email','Email'],['chats','Chats & social'],['bank','Bank'],['post','Letters & post'],['app','iLoveLawyer']]};
+    const grp=s.mode!=='cloud';
+    const gk=r=>s.mode==='type'?r[1]:s.mode==='date'?(WEEK.includes(r[0])?'week':(MO[r[0]]||'dec')):s.mode==='status'?(r[2]==='miss'?'miss':s.pack.includes(r[0])?'pack':r[6]):s.mode==='person'?(PE[r[0]]||'you'):s.mode==='source'?SRCK(r):'all';
+    const G={};if(grp){const L0=GDEF[s.mode].filter(([k])=>all.some(r=>gk(r)===k)),n=L0.length;
+      if(s.mode==='date')L0.forEach(([k,nm],i)=>{G[k]=[nm,n>1?12+i*76/(n-1):50,54];});
+      else{const cols=n<=3?n:3,rows=Math.ceil(n/cols);L0.forEach(([k,nm],i)=>{const row=Math.floor(i/cols),inRow=Math.min(cols,n-row*cols),c=i%cols;G[k]=[nm,52+(c-(inRow-1)/2)*28,rows===1?54:(row===0?39:78)];});}}
+    const byG={};all.forEach(r=>{const k=gk(r);(byG[k]=byG[k]||[]).push(r[0]);});
+    if(byG.week)byG.week.sort((x,y)=>WEEK.indexOf(x)-WEEK.indexOf(y));
+    const hash=id=>{let h=7;for(const ch of id)h=(h*31+ch.charCodeAt(0))%9973;return h;};
+    const ci={};all.map(r=>r[0]).sort((a,b)=>hash(a)-hash(b)).forEach((id,j)=>ci[id]=j);
+    const CNT={stats:2,next:1,notice:6,tenancy:18,deposit:2,inspect:1,stmt:3,repreq:2,checkin:24,council:4,gas:2,story:3,dnote:1,wit:6,expl:2};
+    const cnt=r=>{const k=r[2];if(k==='convo'){const m=r[5].match(/(\d+)/);return m?+m[1]:4;}if(k==='photo')return 5;if(k==='pay')return 3;if(k==='date')return 2;if(k==='miss')return 0;return CNT[r[0]]||(k==='note'?3:4);};
+    const xy2d=(n,x,y)=>{let d=0;for(let q=n/2;q>=1;q=Math.floor(q/2)){const rx=(x&q)>0?1:0,ry=(y&q)>0?1:0;d+=q*q*((3*rx)^ry);if(ry===0){if(rx===1){x=q-1-x;y=q-1-y;}const tt=x;x=y;y=tt;}}return d;};
+    const disc=(N,cx,cy)=>{const S=16,h=S*.866;let R=Math.sqrt(N*S*h/Math.PI)*1.02,pts=[];for(let tr=0;tr<10;tr++){pts=[];const J=Math.ceil(R/h)+1,II=Math.ceil(R/S)+2;for(let j=-J;j<=J;j++)for(let i=-II;i<=II;i++){const px=i*S+((j&1)?S/2:0),py=j*h;if(px*px+py*py<=R*R)pts.push({px,py,i,j});}if(pts.length>=N)break;R*=1.04;}
+      pts.sort((a,b)=>(a.px*a.px+a.py*a.py)-(b.px*b.px+b.py*b.py));pts=pts.slice(0,N);pts.forEach(p=>p.d=xy2d(256,p.i+128,p.j+128));pts.sort((a,b)=>a.d-b.d);
+      return {R,pts:pts.map(p=>[cx+p.px/(SW/100),cy+p.py/(SH/100)])};};
+    const stOf=r=>r[2]==='miss'?'miss':s.pack.includes(r[0])?'pack':r[6];
+    const isToday=r=>WEEK.includes(r[0])&&!s.done.includes(r[0]);
+    const RANK=['due','dnote','wit','insp','call','notice','stmt','oct','tg','wa','ig','damp2','ward'];
+    const todayIds=all.filter(isToday).map(r=>r[0]).sort((a,b)=>((RANK.indexOf(a)+1)||99)-((RANK.indexOf(b)+1)||99));
+    const SW=(this.dim&&this.dim.W)||1200,SH=(this.dim&&this.dim.H)||800;
+    const layKey=SW+'x'+SH+'|'+s.mode+'|'+todayIds.join(',')+'|'+(s.mode==='status'?s.pack.join(','):'')+'|'+all.map(r=>r[0]).join(',');
+    if(!this._lay||this._lay.key!==layKey){const L={key:layKey,m:{},gR:{},cR:0};
+      const assign=(list,d)=>{let k=0;list.forEach(r=>{const n=cnt(r)+1,pts=d.pts.slice(k,k+n);k+=n;const cxm=pts.reduce((a,p)=>a+p[0],0)/n,cym=pts.reduce((a,p)=>a+p[1],0)/n;let bi=0,bd=1e9;pts.forEach((p,i)=>{const dd=((p[0]-cxm)*SW)**2+((p[1]-cym)*SH)**2;if(dd<bd){bd=dd;bi=i;}});L.m[r[0]]={main:pts[bi],subs:pts.filter((_,i)=>i!==bi)};});};
+      const ordered=[...all].sort((a,b)=>'LPCMDN'.indexOf(a[1])-'LPCMDN'.indexOf(b[1])||hash(a[0])-hash(b[0]));
+      if(s.mode==='cloud'){const tot=ordered.reduce((a,r)=>a+cnt(r)+1,0),d=disc(tot,50,50);L.cR=d.R;const td=ordered.filter(r=>todayIds.includes(r[0])),rest=ordered.filter(r=>!todayIds.includes(r[0])),NT=td.reduce((a,r)=>a+cnt(r)+1,0);
+        const rad=d.pts.map((p,i)=>[i,((p[0]-50)*SW/100)**2+((p[1]-50)*SH/100)**2]).sort((a,b)=>a[1]-b[1]),inner=new Set(rad.slice(0,NT).map(x=>x[0]));
+        assign(td,{pts:d.pts.filter((_,i)=>inner.has(i))});assign(rest,{pts:d.pts.filter((_,i)=>!inner.has(i))});}
+      else Object.keys(G).forEach(g=>{const list=ordered.filter(r=>gk(r)===g),tot=list.reduce((a,r)=>a+cnt(r)+1,0),d=disc(tot,G[g][1],G[g][2]);L.gR[g]=d.R;assign(list,d);});
+      this._lay=L;}
+    const LY=this._lay,bt=Math.min(1,Math.max(0,(s.z-3)/2)),packed=s.z<4;
+    const wpg=r=>{if(grp&&G[gk(r)]){const g=G[gk(r)],arr=byG[gk(r)],k=arr.indexOf(r[0]),n=arr.length,rows=Math.ceil(n/4),row=Math.floor(k/4),inRow=Math.min(4,n-row*4);return [g[1]+(k%4-(inRow-1)/2)*4.4,g[2]+(row-(rows-1)/2)*6.4];}const j=ci[r[0]],a=j*2.39996,rr=2.7*Math.sqrt(j+.6);return [50+rr*Math.cos(a),50+rr*Math.sin(a)*SW/SH];};
+    const wp=r=>{if(s.tf&&isToday(r))return wpg(r);if(LY.m[r[0]]){const a=LY.m[r[0]].main;if(bt<=0)return a;const g=wpg(r);return [a[0]+(g[0]-a[0])*bt,a[1]+(g[1]-a[1])*bt];}if(grp&&G[gk(r)]){const g=G[gk(r)],arr=byG[gk(r)],k=arr.indexOf(r[0]),n=arr.length,rows=Math.ceil(n/4),row=Math.floor(k/4),inRow=Math.min(4,n-row*4);return [g[1]+(k%4-(inRow-1)/2)*4.4,g[2]+(row-(rows-1)/2)*6.4];}
+      const j=ci[r[0]],a=j*2.39996,rr=2.7*Math.sqrt(j+.6);return [50+rr*Math.cos(a),50+rr*Math.sin(a)*SW/SH];};
+    const sp=(x,y)=>[(x-s.fx)*s.z+50,(y-s.fy)*s.z+50];
+    const phone=!!this.dim&&this.dim.W<=640,rawRep=s.z<1.8?'dot':'card',nowT=performance.now();if(this._rep==='card'&&rawRep==='dot'&&!this.rm){this._shrinkT=nowT+340;clearTimeout(this._shT);this._shT=setTimeout(()=>this.forceUpdate(),360);}if(rawRep==='card')this._shrinkT=0;this._rep=rawRep;const shrinking=rawRep==='dot'&&this._shrinkT>nowT;const rep=shrinking?'card':rawRep,cs=Math.min(1,Math.max(.55,.55+(s.z-1.8)*.2))*(phone?.84:1);
+    const linksOf=id=>{const r=byId[id];if(!r)return [];const set2=new Set(r[7].filter(x=>byId[x]));all.forEach(o=>{if(o[7].includes(id))set2.add(o[0]);});return [...set2];};
+    const act=s.hov;const hl=act?new Set(linksOf(act)):null;
+    const pos={};
+    const openItem=id=>()=>{this.setState({open:id,chat:false,draft:'',warn:false,hov:null});this.later(()=>{const q=this._pos&&this._pos[id],st=this.state;if(q&&st.open===id&&(Math.abs(q[0]-50)>4||Math.abs(q[1]-50)>4))this.animTo({fx:st.fx+(q[0]-50)/st.z,fy:st.fy+(q[1]-50)/st.z},null,420);},560);};
+    const focusItem=id=>{const r=byId[id];if(!r)return;if(rep==='card'){openItem(id)();return;}const z=s.z<2.6?3:6;const w=z<4&&LY.m[id]?LY.m[id].main:wpg(r);this.animTo({z,fx:w[0],fy:w[1]},{sel:id,selG:null,hov:null,tf:false,focus:null});this.later(()=>{const q=this._pos&&this._pos[id];const st=this.state;if(q&&st.sel===id&&(Math.abs(q[0]-50)>1.5||Math.abs(q[1]-50)>1.5))this.animTo({fx:st.fx+(q[0]-50)/st.z,fy:st.fy+(q[1]-50)/st.z},null,380);},600);};
+    const items=all.map((r,i)=>{const [id,g,k,t,sh,sub]=r;const st=stOf(r),[sc,stt]=ST[st];let [x,y]=sp(...wp(r));
+      if(id.startsWith('up')&&!s.arr[id]){x=50;y=106;}pos[id]=[x,y];
+      const miss=k==='miss',hov=s.hov===id,c=r[10];
+      const D={doc:[11,11,'2px'],photo:[12,12,'50%'],convo:[11,11,'2px'],pay:[12,12,'50%'],date:[12,12,'50% 50% 50% 2px'],note:[17,8,'4px'],miss:[13,13,'50%']}[k];
+      const img=P[id]?P[id].img:(r[10]&&r[10].img)||'';
+const rp=(s.tf&&!todayIds.includes(id))?'dot':rep;const avU=AVI[id]||'',showAv=k==='convo'||!!avU;const isNext=id==='next',isStats=id==='stats';const isDue=id==='due',hasIcon=k!=='convo'&&k!=='photo'&&!isDue&&!showAv,need=st==='need';
+      const IC={doc:['#fff','#252525','≡'],note:['#f6efdf','#8a6200','✎'],pay:['#e7efe8','#1f6b42','£'],date:['#f6efdf','#8a6200','◷'],miss:['transparent','#6b6b6b','?']}[k]||['#fff','#252525',''];
+      const att=k==='convo'?r[7].filter(x=>byId[x]).slice(0,2).map(x=>({t:byId[x][3],k:KL[byId[x][2]]||'',bg:P[x]?P[x].img:'#fff'})):[];
+      const quote=(isNext||isStats)?'':k==='convo'?'“'+c.m[c.m.length-1][c.mail?2:1]+'”':(need&&k!=='photo'&&!isDue)||miss?r[8].split('. ')[0].replace(/\.$/,'')+'.':'';
+      const who=k==='convo'?c.who:'';
+      const btn=isNext?'Ask to move it':isStats?'':k==='convo'?(c.mail?'Reply by email':'Reply on '+c.p):miss?'Upload it':isDue?'Build my reply pack':need?(k==='photo'?'Confirm the date':'Review it'):'';
+      const CH=(this._mh&&this._mh[id])||(isStats?150:isNext?190:k==='convo'?(att.length?262:200):k==='photo'?(btn?268:210):isDue?200:k==='pay'?(btn?220:170):(quote?(btn?210:150):(btn?150:90)));
+      return {isNext,isStats,nextLine:isNext?'Inspection by Kestrel Lettings, 11:00. You can ask for another time.':'',tiles:isStats?[{n:'1',l:'quote waiting',bg:'#f6efdf',fg:'#8a6200'},{n:'3',l:'new messages',bg:'#e7efe8',fg:'#1f6b42'},{n:'40',l:'credits left',bg:'#f2f1ec',fg:'#252525'}]:[],src:IMGS[id]||(id.startsWith('up')?IMGS.now:''),avSrc:avU,hasAv:!!avU,noAv:!avU,showAv,_id:id,_g:gk(r),_need:need,x,y,t,isDue,hasIcon,isConvo:k==='convo',hasHead:!isDue&&!isNext&&!isStats,head:k==='convo'?t:t,ini:who.replace(/[^A-Za-z@ ]/g,'').split(' ').filter(Boolean).slice(0,2).map(w=>w.replace('@','')[0].toUpperCase()).join(''),av:id==='sol'?'#1e4f9a':'#252525',icBg:IC[0],icFg:IC[1],icTx:IC[2],quote,hasQuote:!!quote,att,hasAtt:att.length>0,hasTiles:k==='pay',amt:sh,amtCol:st==='seen'||st==='pack'?'#1f6b42':'#252525',amtSub:k==='pay'?(st==='need'?'Proof it was paid':'Paid'):'',f2:k==='pay'?(r[9][0]||''):'',f2Sub:k==='pay'?'From your bank':'',big:isNext?'3':'6',dueDate:sub,btn,hasBtn:!!btn,btnBg:need||isDue?'#252525':'#fff',btnFg:need||isDue?'#fff':'#252525',btnBd:need||isDue?'0':'1px solid #d8d8d8',fd:-(hash(String(grp?gk(r):'all'))%7),sh:k==='convo'?c.ab:sh,kl:k==='convo'?c.p:KL[k],date:sub,stt,sc,sbd:miss?'1.5px dashed #6b6b6b':'0',
+        isDot:rp==='dot',isThumb:false,isCard:rp==='card',gcls:shrinking?'shrink':'grow',gd:shrinking?0:(i%6)*.035,isPhoto:k==='photo',
+        w:rp==='dot'?20:Math.round(268*cs),h:rp==='dot'?20:Math.round(CH*cs),cs,
+        dw:D[0],dh:D[1],dr:D[2],dbg:k==='pay'||miss?'transparent':sc,dbd:k==='pay'?'3px solid '+sc:miss?'1.5px dashed #6b6b6b':'0',drot:k==='convo'?'45deg':k==='date'?'-45deg':'0deg',
+        glow:hov?'0 0 0 5px rgba(138,98,0,.28)':'0 0 0 0 transparent',
+        tbg:k==='photo'?img:miss?'rgba(255,255,255,.4)':k==='convo'?'#f6efdf':'#fff',tfg:k==='photo'?'#fff':'#252525',tbd:miss?'1.5px dashed #8e8e8e':'0',
+        cbg:miss?'rgba(255,255,255,.55)':'#fff',hasSnip:k==='convo',snip:k==='convo'?'“'+c.m[c.m.length-1][c.mail?2:1]+'”':'',
+        d:0,op:(s.tf&&!todayIds.includes(id))?.28:(s.only&&st!=='need')?.12:hl&&!(id===act||hl.has(id))?.45:1,ring:s.sel===id||s.open===id?'0 0 0 3px #c48a00':(!s.hov&&(s.open||s.sel)&&linksOf(s.open||s.sel).includes(id))?'0 0 0 2px rgba(196,138,0,.45)':'0 0 0 0 transparent',zi:hov?30:rep==='card'?2:1,d:i*10,
+        aria:(k==='convo'?c.p+' conversation with ':KL[k]+': ')+t+', '+stt,
+        open:e=>{if(e&&e.stopPropagation)e.stopPropagation();focusItem(id);},enter:()=>{if(this.state.hov!==id)set({hov:id});},
+        dstart:e=>{try{e.dataTransfer.setData('text/plain',id);e.dataTransfer.effectAllowed='copy';}catch(_){}set({drag:id,hov:null});}};});
+    const rects=[],gBox={};
+    if(rep!=='dot'){const CI=items.map((it,i)=>it.isCard?i:-1).filter(i=>i>=0);const PX=CI.map(i=>{const it=items[i];return {x:it.x*SW/100,y:it.y*SH/100,w:it.w,h:it.h};});const GAP=24,BG=64,byGp={},blocks=[];
+      CI.forEach((ii,i)=>{const g=grp?items[ii]._g:'all';(byGp[g]=byGp[g]||[]).push(i);});
+      /* each group is laid out like a Truffle cluster: a hero card in the middle column, the rest in columns either side, each column centred on its own and slightly staggered */
+      Object.keys(byGp).forEach(g=>{const L=byGp[g],n=L.length,an=grp&&G[g]?sp(G[g][1],G[g][2]):null,cx=an?an[0]*SW/100:L.reduce((t,i)=>t+PX[i].x,0)/n,cy=an?an[1]*SH/100:L.reduce((t,i)=>t+PX[i].y,0)/n;
+        let nc=phone?Math.min(2,n):n<=2?n:n<=9?3:Math.min(7,Math.round(Math.sqrt(n*1.3)));if(!phone&&nc%2===0&&nc<n)nc++;
+        const sc=i=>PX[i].h+(items[CI[i]]._need?40:0),hero=L.reduce((b2,i)=>sc(i)>sc(b2)?i:b2,L[0]),mid=Math.floor((nc-1)/2);
+        const cols=Array.from({length:nc},()=>({l:[],h:0,w:0}));const put=(c,i)=>{const C=cols[c];C.h+=(C.l.length?GAP:0)+PX[i].h;C.w=Math.max(C.w,PX[i].w);C.l.push(i);};
+        put(mid,hero);L.forEach(i=>{if(i===hero)return;let bc=0,bv=1e9;cols.forEach((C,c)=>{const v=C.h+Math.abs(c-mid)*26+(c===mid&&n>3?60:0);if(v<bv){bv=v;bc=c;}});put(bc,i);});
+        const cx2=[];cx2[mid]=0;for(let c=mid+1;c<nc;c++)cx2[c]=cx2[c-1]+cols[c-1].w/2+GAP+cols[c].w/2;for(let c=mid-1;c>=0;c--)cx2[c]=cx2[c+1]-cols[c+1].w/2-GAP-cols[c].w/2;
+        const off=(cx2[0]-cols[0].w/2+cx2[nc-1]+cols[nc-1].w/2)/2;const bk={L,x0:1e9,x1:-1e9,y0:1e9,y1:-1e9};
+        cols.forEach((C,c)=>{let top=cy-C.h/2+((c-mid)%2?18:0);C.l.forEach(i=>{const p=PX[i];p.x=cx+cx2[c]-off;p.y=top+p.h/2;top+=p.h+GAP;bk.x0=Math.min(bk.x0,p.x-p.w/2);bk.x1=Math.max(bk.x1,p.x+p.w/2);bk.y0=Math.min(bk.y0,p.y-p.h/2);bk.y1=Math.max(bk.y1,p.y+p.h/2);});});
+        blocks.push(bk);});
+      /* keep whole clusters apart without breaking them up */
+      for(let k=0;k<60;k++){let moved=false;for(let i=0;i<blocks.length;i++)for(let j=i+1;j<blocks.length;j++){const A=blocks[i],B=blocks[j];
+        const ox=Math.min(A.x1,B.x1)-Math.max(A.x0,B.x0)+BG,oy=Math.min(A.y1,B.y1)-Math.max(A.y0,B.y0)+BG;if(ox>0&&oy>0){moved=true;const dx=(B.x0+B.x1)-(A.x0+A.x1),dy=(B.y0+B.y1)-(A.y0+A.y1);
+          const mv=(K,ddx,ddy)=>{K.x0+=ddx;K.x1+=ddx;K.y0+=ddy;K.y1+=ddy;K.L.forEach(q=>{PX[q].x+=ddx;PX[q].y+=ddy;});};
+          if(ox<oy){const m=ox/2*(dx>=0?1:-1);mv(A,-m,0);mv(B,m,0);}else{const m=oy/2*(dy>=0?1:-1);mv(A,0,-m);mv(B,0,m);}}}if(!moved)break;}
+      CI.forEach((ii,i)=>{const it=items[ii],p=PX[i];it.x=p.x/SW*100;it.y=p.y/SH*100;pos[it._id]=[it.x,it.y];rects.push([(p.x-p.w/2-5)/SW*100,(p.y-p.h/2-5)/SH*100,(p.x+p.w/2+5)/SW*100,(p.y+p.h/2+5)/SH*100]);
+        const gb=gBox[it._g]||(gBox[it._g]={x0:1e9,x1:-1e9,y0:1e9});gb.x0=Math.min(gb.x0,p.x-p.w/2);gb.x1=Math.max(gb.x1,p.x+p.w/2);gb.y0=Math.min(gb.y0,p.y-p.h/2);});}
+    this._pos=pos;
+    const subsOf=r=>{const L2=LY.m[r[0]];if(!L2)return null;if(rep==='dot')return L2.subs.map(p=>sp(p[0],p[1]));const [mx,my]=L2.main,[px,py]=pos[r[0]];return L2.subs.map(p=>[px+(p[0]-mx)*s.z,py+(p[1]-my)*s.z]);};
+    this.tg={z:s.z,fx:s.fx,fy:s.fy,bt,rects,hideMain:rawRep!=='dot',subA:rawRep==='card'?.3:.85,list:all.map(r=>({id:r[0],k:r[2],st:stOf(r),col:ST[stOf(r)][0],n:cnt(r),x:pos[r[0]][0],y:pos[r[0]][1],seed:hash(r[0])%7,hm:rawRep!=='dot'&&!(s.tf&&!todayIds.includes(r[0])),subs:subsOf(r),hov:s.hov===r[0]||s.sel===r[0]||s.open===r[0],dim:(!!hl&&act!==r[0]&&!hl.has(r[0]))||(!!s.only&&stOf(r)!=='need')||(!!s.tf&&!todayIds.includes(r[0]))}))};
+    const lsrc=(s.hov&&pos[s.hov])?s.hov:(s.open&&pos[s.open])?s.open:(s.sel&&pos[s.sel])?s.sel:null,lset=lsrc?linksOf(lsrc):[];const lines=lsrc?lset.filter(id=>pos[id]).map(id=>({x1:pos[lsrc][0],y1:pos[lsrc][1],x2:pos[id][0],y2:pos[id][1],sw:s.hov===lsrc?1.5:2})):[];this._lnk=lsrc?new Set(lset):null;
+    const groups=Object.entries(G).map(([g,[name,cx,cy]])=>{const n=(byG[g]||[]).length,rows=Math.ceil(n/4);const gb=gBox[g];const [x,y]=gb?[(gb.x0+gb.x1)/2/SW*100,(gb.y0-22)/SH*100]:packed?sp(cx,cy-(LY.gR[g]||40)/(SH/100)-3.2):sp(cx,cy-rows*3.2-4.2);
+      return {name,n,x,y,op:grp&&s.z<4&&(!s.tf||g==='week')?1:0,pe:grp&&(!s.tf||g==='week')?'auto':'none',aria:'Zoom into '+name,go:e=>{if(e&&e.stopPropagation)e.stopPropagation();this.animTo({z:3,fx:cx,fy:cy},{hov:null,sel:null,selG:g,tf:false});}};});
+    // overview
+    const orow=byId[s.open];
+    const o={src:'',avSrc:'',hasAv:false,noAv:true,sk:{},plat:'',who:'',ini:'',avBg:'#888',day:'',subj:'',isChat:false,isMailUI:false,isList:false,kl:'',date:'',t:'',stt:'',sc:'transparent',sbd:'0',isPhoto:false,isPage:false,isConvo:false,isMiss:false,notMiss:false,sumH:'',sum:'',facts:[],hasFacts:false,links:[],hasLinks:false,msgs:[],ph:'',sendLbl:'',packLbl:'',packBg:'#252525',srcLbl:'',img:''};
+    if(orow){const [id,g,k,t,sh,sub]=orow,st=stOf(orow),c=orow[10],inP=s.pack.includes(id);
+      Object.assign(o,{kl:k==='convo'?c.p+' conversation':KL[k],date:sub,t,stt:ST[st][1],sc:ST[st][0],sbd:k==='miss'?'1.5px dashed #6b6b6b':'0',
+        src:IMGS[id]||(id.startsWith('up')?IMGS.now:''),isPhoto:k==='photo',isPage:k==='doc'||k==='note',isConvo:k==='convo',isMiss:k==='miss',notMiss:k!=='miss',
+        img:P[id]?P[id].img:(c&&c.img)||'',sumH:k==='miss'?'Why it would help':'In plain words',sum:orow[8],
+        facts:orow[9].map(f=>({f})),hasFacts:orow[9].length>0,
+        links:linksOf(id).map(l=>({t:byId[l][3],go:openItem(l)})),
+        packLbl:inP?'Remove from reply pack':'Add to reply pack',packBg:inP?'#6b6b6b':'#2e8b57',
+        srcLbl:k==='convo'?'Open in '+c.p:k==='photo'?'Open original photo':'Open original'});
+      o.hasLinks=o.links.length>0;
+      if(k==='convo'){const SKN={
+          WhatsApp:{mode:'chat',font:'Inter, system-ui, sans-serif',hBg:'#f0f2f5',hFg:'#111b21',hLine:'#e9edef',accent:'#54656f',sub:'online',bodyBg:'#efeae2',pattern:'radial-gradient(rgba(0,0,0,.045) 1.2px, transparent 1.6px) 0 0/16px 16px',dayBg:'#ffffff',meBg:'#d9fdd3',meFg:'#111b21',thBg:'#ffffff',thFg:'#111b21',meRad:'8px 0 8px 8px',thRad:'0 8px 8px 8px',tick:'✓✓',tickC:'#53bdeb',bubShadow:'0 1px .5px rgba(11,20,26,.13)',cBg:'#f0f2f5',inBg:'#fff',inBd:'0',inRad:'21px',ph:'Message',sendBg:'#00a884',sendFg:'#fff',sendTx:'➤',sendRad:'50%',sendPad:'0',av:'#6b8e9e'},
+          Telegram:{mode:'chat',font:'Inter, system-ui, sans-serif',hBg:'#ffffff',hFg:'#000',hLine:'#e6e6e6',accent:'#3390ec',sub:'last seen recently',bodyBg:'#c8dcb4',pattern:'radial-gradient(rgba(255,255,255,.35) 2px, transparent 2.6px) 0 0/24px 24px',dayBg:'rgba(0,0,0,.18)',meBg:'#effdde',meFg:'#000',thBg:'#fff',thFg:'#000',meRad:'14px 14px 4px 14px',thRad:'14px 14px 14px 4px',tick:'✓✓',tickC:'#4fae4e',bubShadow:'0 1px 1px rgba(0,0,0,.12)',cBg:'#fff',inBg:'#fff',inBd:'0',inRad:'10px',ph:'Message',sendBg:'#3390ec',sendFg:'#fff',sendTx:'➤',sendRad:'50%',sendPad:'0',av:'#e17076'},
+          Text:{mode:'chat',font:'-apple-system, Inter, system-ui, sans-serif',hBg:'#f6f6f6',hFg:'#000',hLine:'#e5e5e5',accent:'#007aff',sub:'Text Message · SMS',bodyBg:'#ffffff',pattern:'linear-gradient(transparent, transparent)',dayBg:'transparent',meBg:'#34c759',meFg:'#fff',thBg:'#e9e9eb',thFg:'#000',meRad:'18px 18px 4px 18px',thRad:'18px 18px 18px 4px',tick:'',tickC:'#fff',bubShadow:'none',cBg:'#fff',inBg:'#fff',inBd:'1px solid #d1d1d6',inRad:'20px',ph:'Text Message',sendBg:'#34c759',sendFg:'#fff',sendTx:'↑',sendRad:'50%',sendPad:'0',av:'#8e8e93'},
+          Messenger:{mode:'chat',font:'Inter, system-ui, sans-serif',hBg:'#ffffff',hFg:'#050505',hLine:'#e4e6eb',accent:'#0a7cff',sub:'Active 5m ago',bodyBg:'#ffffff',pattern:'linear-gradient(transparent, transparent)',dayBg:'transparent',meBg:'linear-gradient(160deg,#00b2ff,#006aff)',meFg:'#fff',thBg:'#f0f0f0',thFg:'#050505',meRad:'18px 18px 4px 18px',thRad:'18px 18px 18px 4px',tick:'',tickC:'#fff',bubShadow:'none',cBg:'#fff',inBg:'#f0f2f5',inBd:'0',inRad:'20px',ph:'Aa',sendBg:'transparent',sendFg:'#0a7cff',sendTx:'➤',sendRad:'50%',sendPad:'0',av:'#a06cd5'},
+          Instagram:{mode:'chat',font:'Inter, system-ui, sans-serif',hBg:'#ffffff',hFg:'#000',hLine:'#efefef',accent:'#000',sub:'former_tenant_3b · Instagram',bodyBg:'#ffffff',pattern:'linear-gradient(transparent, transparent)',dayBg:'transparent',meBg:'linear-gradient(135deg,#7638fa,#3797f0)',meFg:'#fff',thBg:'#efefef',thFg:'#000',meRad:'22px',thRad:'22px',tick:'',tickC:'#fff',bubShadow:'none',cBg:'#fff',inBg:'#fff',inBd:'1px solid #dbdbdb',inRad:'22px',ph:'Message...',sendBg:'transparent',sendFg:'#0095f6',sendTx:'Send',sendRad:'8px',sendPad:'0 8px',av:'#c13584'},
+          X:{mode:'chat',font:'Inter, system-ui, sans-serif',hBg:'#ffffff',hFg:'#0f1419',hLine:'#eff3f4',accent:'#0f1419',sub:'@KestrelLettings',bodyBg:'#ffffff',pattern:'linear-gradient(transparent, transparent)',dayBg:'transparent',meBg:'#1d9bf0',meFg:'#fff',thBg:'#eff3f4',thFg:'#0f1419',meRad:'22px 22px 4px 22px',thRad:'22px 22px 22px 4px',tick:'',tickC:'#fff',bubShadow:'none',cBg:'#fff',inBg:'#eff3f4',inBd:'0',inRad:'16px',ph:'Start a new message',sendBg:'transparent',sendFg:'#1d9bf0',sendTx:'➤',sendRad:'50%',sendPad:'0',av:'#536471'},
+          LinkedIn:{mode:'list',font:'Inter, system-ui, sans-serif',hBg:'#ffffff',hFg:'rgba(0,0,0,.9)',hLine:'#e8e8e8',accent:'#0a66c2',sub:'Housing adviser · volunteer',bodyBg:'#fff',pattern:'linear-gradient(transparent, transparent)',dayBg:'transparent',cBg:'#fff',inBg:'#f4f2ee',inBd:'0',inRad:'6px',ph:'Write a message…',sendBg:'#0a66c2',sendFg:'#fff',sendTx:'Send',sendRad:'16px',sendPad:'0 16px',av:'#5e8fb8'},
+          Gmail:{mode:'mail',font:'Inter, system-ui, sans-serif',hBg:'#f6f8fc',hFg:'#1f1f1f',hLine:'#e8eaed',accent:'#444746',sub:'Inbox',btnRad:'18px',cBg:'#fff',inBg:'#fff',inBd:'1px solid #c4c7c5',inRad:'8px',ph:'Write a reply',sendBg:'#0b57d0',sendFg:'#fff',sendTx:'Send',sendRad:'18px',sendPad:'0 18px',av:'#5f6368'},
+          Outlook:{mode:'mail',font:'Inter, system-ui, sans-serif',hBg:'#0f6cbd',hFg:'#ffffff',hLine:'#0f6cbd',accent:'#ffffff',sub:'Inbox · Outlook',btnRad:'4px',cBg:'#fff',inBg:'#fff',inBd:'1px solid #d1d1d1',inRad:'4px',ph:'Write a reply',sendBg:'#0f6cbd',sendFg:'#fff',sendTx:'Send',sendRad:'4px',sendPad:'0 18px',av:'#8764b8'}};
+        const sk=SKN[c.p]||SKN.WhatsApp,ini=w=>w.replace(/\(.*\)/,'').replace(/[^A-Za-z ]/g,' ').split(' ').filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('')||'?';
+        const sent=(s.sent[id]||[]).map(txt=>c.mail?[1,'Re: '+c.m[c.m.length-1][1],txt]:[1,txt]);const all2=[...c.m,...sent];
+        const tm=i=>(8+((i*3)%11))+':'+String((i*17+5)%60).padStart(2,'0');
+        o.sk=sk;o.plat=c.p;o.who=c.who;o.ini=ini(c.who);o.avSrc=AVI[id]||'';o.hasAv=!!o.avSrc;o.noAv=!o.avSrc;o.avBg=id==='sol'?'#1e4f9a':sk.av;o.day=sub.indexOf('·')>0?'Earlier this month':'Today';o.isChat=sk.mode==='chat';o.isMailUI=sk.mode==='mail';o.isList=sk.mode==='list';
+        o.subj=c.mail?all2[all2.length-1][1]:'';
+        o.msgs=all2.map((m,i)=>{const me=!!m[0];return {al:me?'flex-end':'flex-start',bg:me?sk.meBg:sk.thBg,fg:me?sk.meFg:sk.thFg,rad:me?sk.meRad:sk.thRad,txt:c.mail?m[2]:m[1],time:tm(i),tick:me?sk.tick:'',tickC:sk.tickC,
+          name:me?'You':c.who,ini:me?'AK':ini(c.who),avSrc:me?AVP.amira:(AVI[id]||''),hasAv:me||!!AVI[id],noAv:!me&&!AVI[id],avBg:me?'#252525':(id==='sol'?'#1e4f9a':sk.av),to:me?'to '+c.who:'to me',date:(1+i*2)+' Dec'};});
+        o.ph=sk.ph;o.sendLbl=sk.sendTx;}}
+    const RISK=/(owe|sorry|my fault|i'?ll pay|i will pay|agree|admit|move out|leave the flat)/i;
+    const plat=orow&&orow[10]?orow[10].p:'';
+    const sendNow=()=>{const d=this.state.draft.trim();if(!d)return;const id=this.state.open;this.setState({sent:{...this.state.sent,[id]:[...(this.state.sent[id]||[]),d]},draft:'',warn:false});this.say(plat==='Gmail'||plat==='Outlook'?'Email sent from '+plat:'Sent on '+plat);};
+    const addPack=id=>{if(!id||this.state.pack.includes(id)||(byId[id]&&byId[id][2]==='miss'))return;this.setState({pack:[...this.state.pack,id],drag:null});this.say('Added “'+byId[id][3]+'” to your reply pack');};
+    const ref=id=>({t:byId[id]?byId[id][3]:id,go:openItem(id)});
+    const pushMsgs=arr=>this.setState({chat:true,open:null,msgs:[...this.state.msgs,...arr]});
+    const ask=()=>{const PK=['notice','stmt','oct','tg','wa','damp1','repreq','council'];this.switchTo('map',{tf:false,focus:null,mode:'type',z:1,fx:50,fy:50,open:null,focus:null,chat:true,pack:[...new Set([...this.state.pack,...PK])],
+      msgs:[...this.state.msgs,{me:1,txt:'Gather everything for my reply to the notice'},{me:0,txt:'Done. I added 8 items to your reply pack. Your 1 October bank transfer and Sam’s Telegram message both show October was paid, so the notice overstates the arrears by £1,150.',refs:['oct','tg','stmt','notice']}]});};
+    const upload=(tpl)=>{const n=++this.up,id='up'+n;const base=tpl||['','P','photo','Mould behind wardrobe, today','','Just uploaded · your phone','need',['ward'],'Uploaded just now. I filed it in Photos next to your 19 Oct photo, so Daniel can see how far the mould has spread.',['Taken today','Filed in Photos']];
+      const r=[id,base[1],base[2],base[3],base[4],base[5],base[6],base[7],base[8],base[9],{img:'linear-gradient(140deg,#29332d,#7f8a7e)'}];
+      this.setState({view:'map',open:null,extra:[...this.state.extra,r]});this.later(()=>this.setState({arr:{...this.state.arr,[id]:1}}),80);this.later(()=>this.say('Filed in '+GT[r[1]][0]),950);};
+    const ql=s.q.trim().toLowerCase();
+    const tab=(name,v)=>{const on=s.view===v||(v==='today'&&s.view==='intro');return {name,on,bg:on?'#fff':'transparent',fg:on?'#252525':'#6b6b6b',go:()=>this.switchTo(v)};};
+    const cardIds={due:[16,56],dan:[50,27],dep:[84,20],let:[30,84],call:[84,84],held:[84,56]};const CDOT={due:'due',dan:'dnote',dep:'deposit',let:'inspect',call:'call',held:'held'};
+    const cd={};Object.entries(cardIds).forEach(([id,[x,y]])=>{const on=s.focus===id,other=s.focus&&!on,q=pos[CDOT[id]];
+      if(!s.tf){const dx=q?Math.round((q[0]-x)*SW/100):0,dy=q?Math.round((q[1]-y)*SH/100):0;cd[id]={on:false,z:1,wrap:'translate(0%, 0%)',tf:`translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.04)`,fl:'blur(6px)',op:0,pe:'none',pick:()=>{}};return;}
+      cd[id]={on,z:on?5:1,pe:'auto',wrap:on?`translate(${50-x}%, ${46-y}%)`:other?`translate(${(x-50)*.4}%, ${(y-46)*.4}%)`:'translate(0%, 0%)',tf:`translate(-50%, -50%) scale(${on?1.12:other?.86:1})`,fl:other?'blur(6px)':'blur(0px)',op:other?.4:1,pick:()=>set({focus:on?null:id,sel:on?null:CDOT[id]})};});
+    const MEM=[['28 Nov','You keep receipts as WhatsApp photos. I check there first now.','rgba(168,200,190,.8)','rgba(200,220,240,.7)'],['1 Dec','You’d rather talk after 5 pm. I suggest call times then.','rgba(200,190,240,.7)','rgba(240,200,210,.7)'],['3 Dec','The notice date matters most to Daniel. I flag anything that changes it.','rgba(217,169,76,.6)','rgba(240,190,170,.7)'],['5 Dec','You checked the deposit twice. I’ll keep its status on Today until this is settled.','rgba(140,200,170,.7)','rgba(217,169,76,.6)'],['7 Dec','Damp is the heart of your side of this. I’m sorting every photo of it by date.','rgba(120,170,210,.75)','rgba(232,170,180,.75)']];
+    const mems=MEM.map(([date,text,c1,c2],i)=>{const k=i-s.mem,on=k===0;return {date,text,c1,c2,tx:k*30,s:on?1:.62,fl:on?'saturate(1) blur(0px)':'saturate(.15) blur(2px)',op:Math.abs(k)>2?0:on?1:.75,d:-i*1.7,aria:date+' memory',go:()=>set({mem:i})};});
+    const SRC=[['M4 6h16v12H4zM4 7l8 6 8-6','#b3261e',-330,-180],['M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.3A8 8 0 1 1 21 12z','#1f6b42',320,-200],['M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4','#1e4f9a',-360,120],['M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18','#8a6200',360,140],['M3 7h7l2 2h9v10H3z','#5e6f72',-120,-300],['M6 3h9l4 4v14H6zM9 12h7M9 16h7','#252525',140,290]];
+    const warnWord=(s.draft.match(RISK)||[''])[0];
+    return {
+      tabs:[tab('Today','today'),tab('Case map','map')],
+      isIntro:s.view==='intro',isToday:s.view==='today',isMap:s.view==='map',gxOpen:!!s.gx,gxRot:s.gx?'180deg':'0deg',gxToggle:()=>set({gx:!s.gx}),chatShut:phone&&!s.cbx?'shut':'',cbxBtn:phone&&!s.cbx&&s.view==='map',cbxOpen:()=>set({cbx:true}),cbxClose:()=>set({cbx:false}),packDisp:phone&&s.cbx?'none':'flex',isMem:s.view==='memory',
+      sources:SRC.map(([icon,c,dx,dy],i)=>({icon,c,dx,dy,d:i*260})),skip:()=>this.switchTo('map'),
+      replay:()=>{this.setState({mode:'date',z:2.6,fx:88,fy:54,tf:true,brief:-1,view:'intro',chat:false,open:null,focus:null});this.startIntro();},
+      cd,bkPe:s.focus&&s.tf?'auto':'none',unfocus:()=>set({focus:null,sel:null}),
+      mems,memNow:[mems[s.mem]],memPrev:()=>set({mem:Math.max(0,s.mem-1)}),memNext:()=>set({mem:Math.min(MEM.length-1,s.mem+1)}),
+      count:all.length,items,lines,groups,leave:()=>{if(this.state.hov)set({hov:null});},
+      cloudLblY:sp(50,50-(LY.cR||120)/(SH/100)-3.5)[1],cloudLblOp:s.mode==='cloud'&&s.z===1?1:0,
+      cloudOn:s.mode==='cloud',typeOn:s.mode==='type',cloudBg:s.mode==='cloud'?'#252525':'transparent',cloudFg:s.mode==='cloud'?'#fff':'#4a4a4a',typeBg:s.mode==='type'?'#252525':'transparent',typeFg:s.mode==='type'?'#fff':'#4a4a4a',
+      gmOpen:!!s.gm,gmBg:s.gm?'#252525':'#fff',gmFg:s.gm?'#fff':'#252525',gmBd:s.gm?'#252525':'#d8d8d8',gmRot:s.gm?'180deg':'0deg',toggleGroupMenu:e=>{if(e&&e.stopPropagation)e.stopPropagation();set({gm:!s.gm});},modeName:{cloud:'All together',type:'By type',date:'By date',status:'By status',person:'By people',source:'By source'}[s.mode],
+      modes:[['cloud','All together'],['type','By type'],['date','By date'],['status','By status'],['person','By people'],['source','By source']].map(([m,name])=>({name,on:s.mode===m,mbg:s.mode===m?'#f6efdf':'transparent',fw:s.mode===m?'600':'500',chk:s.mode===m?'✓':'',bg:s.mode===m?'#252525':'transparent',fg:s.mode===m?'#fff':'#4a4a4a',go:()=>{set({gm:false,mode:m,hov:null,sel:null,selG:null,tf:false,focus:null});this.animTo({z:1,fx:50,fy:50});}})),
+      onlyOn:!!s.only,onlyBg:s.only?'#252525':'transparent',onlyFg:s.only?'#fff':'#252525',toggleOnly:()=>set({only:!s.only}),
+      modeCloud:()=>{set({mode:'cloud',hov:null,sel:null,selG:null});this.animTo({z:1,fx:50,fy:50});},modeType:()=>{set({mode:'type',hov:null,sel:null,selG:null});this.animTo({z:1,fx:50,fy:50});},
+      zoomLbl:Math.round(s.z*100)+'%',zoomIn:()=>this.animTo({z:s.z*1.8},{tf:false,focus:null},380),zoomOut:()=>{const z=s.z/1.8;if(z<1.1)this.animTo({z:1,fx:50,fy:50},{sel:null,selG:null},420);else this.animTo({z},{tf:false},380);},whole:()=>this.animTo({z:1,fx:50,fy:50},{sel:null,selG:null,tf:false,focus:null}),showToday:()=>{set({mode:'date',tf:true,sel:null,selG:null,hov:null,open:null,gm:false});this.animTo({z:2.6,fx:88,fy:54});},tfOn:!!s.tf,tfBg:s.tf?'#252525':'transparent',tfFg:s.tf?'#fff':'#252525',
+      dbl:e=>{const b=e.currentTarget.getBoundingClientRect();this.animTo(this.zoomAt(s.z*2,(e.clientX-b.left)/b.width*100,(e.clientY-b.top)/b.height*100),{tf:false,focus:null},420);},stRef:this.stRef,
+      stageClick:e=>{if(this.state.gm){set({gm:false});return;}if(this.noClick)return;const b=e.currentTarget.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top,W=b.width,H=b.height;if(!this.tg)return;let best=null,bd=22;
+        this.tg.list.forEach(it=>{[[it.x,it.y],...(it.subs||[])].forEach(p=>{const d=Math.hypot(p[0]*W/100-mx,p[1]*H/100-my);if(d<bd){bd=d;best=it.id;}});});
+        if(best){focusItem(best);return;}
+        if(grp&&s.z<1.8){let bg=null,gd=1e9;Object.entries(G).forEach(([g,v])=>{const d=Math.hypot(v[1]*W/100-mx,v[2]*H/100-my);if(d<gd){gd=d;bg=g;}});if(bg&&gd<(LY.gR[bg]||60)*s.z+30)this.animTo({z:3,fx:G[bg][1],fy:G[bg][2]},{sel:null,selG:bg,hov:null,tf:false});}},
+      hasSel:!!(s.sel||s.selG),selName:s.sel&&byId[s.sel]?byId[s.sel][3]:s.selG?G[s.selG][0]:'',selSub:s.sel&&byId[s.sel]?byId[s.sel][5]:s.selG?(byG[s.selG]||[]).length+' items':'',
+      selOpen:()=>{if(s.sel)openItem(s.sel)();else this.animTo({z:6});},selOpenLbl:s.sel?'Open':'Show cards',selBack:()=>this.animTo({z:1,fx:50,fy:50},{sel:null,selG:null}),
+      stageR:(()=>{const PW=orow?460:s.chat?380:0,full=(this.dim?this.dim.W:1200)+(this._sr||0),r=full>=900?PW:0;this._sr=r;return r;})(),
+      liveCls:(s.live?'live ':'')+(s.gather?'gather':''),leavCls:s.leaving?'leaving':'',cvRef:this.cvRef,mmove:e=>{const b=e.currentTarget.getBoundingClientRect();this.mouse={x:e.clientX-b.left,y:e.clientY-b.top};},mleave:()=>{this.mouse=null;},
+      over:e=>{e.preventDefault();},endDrag:()=>set({drag:null}),
+      dropPack:e=>{e.preventDefault();let id=this.state.drag;try{id=e.dataTransfer.getData('text/plain')||id;}catch(_){}addPack(id);},
+      dropChat:e=>{e.preventDefault();let id=this.state.drag;try{id=e.dataTransfer.getData('text/plain')||id;}catch(_){}const r=byId[id];this.setState({drag:null});if(!r)return;
+        pushMsgs([{me:1,txt:'What does “'+r[3]+'” mean for my case?'},{me:0,txt:r[8],refs:linksOf(id).slice(0,3)}]);},
+      packN:s.pack.length,packDots:s.pack.map(id=>({id})),packHint:s.drag?'Drop here to add it':s.pack.length?'Daniel sees these on Thursday':'Drag items here',
+      packBg:s.drag?'rgba(231,239,232,.95)':'rgba(255,255,255,.9)',packBd:s.drag?'#2e8b57':'#d8d8d8',packS:s.drag?1.04:1,
+      openPack:()=>pushMsgs([{me:0,txt:s.pack.length?'Your reply pack has '+s.pack.length+' items. Daniel will see them before Thursday’s call.':'Your reply pack is empty. Drag items onto it, or ask me to gather everything for your reply.',refs:s.pack.slice(0,6)}]),
+      chatBd:s.drag?'#8a6200':'transparent',chatPh:s.drag?'Drop here to ask about it':'Ask about your case, or drop an item here',
+      q:s.q,onQ:e=>set({q:e.target.value}),
+      submit:()=>{if(!ql||/pack|reply|gather|everything/.test(ql)){set({q:''});return ask();}
+        const words=ql.split(/\s+/).filter(w=>w.length>2);const hits=all.filter(r=>r[2]!=='miss'&&words.some(w=>(r[3]+' '+r[8]+' '+r[5]).toLowerCase().includes(w))).slice(0,5).map(r=>r[0]);
+        this.setState({q:''});pushMsgs([{me:1,txt:s.q.trim()},{me:0,txt:hits.length?'I found '+hits.length+' items about that. Tap one to open it.':'Nothing in your case mentions that yet. You can add it with the + button.',refs:hits}]);},
+      ...(()=>{const BR={due:'Your reply to the notice is due Sunday. Daniel needs your pack by Friday, so that comes first.',dnote:'Daniel needs the exact dates on your damp photos for the witness statement.',wit:'His draft witness statement is ready. Read it and tell him what is wrong.',insp:'The agent wants to inspect on Wednesday at 11. You can ask for another time.',call:'Thursday at 10 is your video call with Daniel. Your pack will be on screen.',notice:'The notice claims £2,300. Your bank shows October was paid.',stmt:'The agent’s statement leaves out your October payment.',oct:'This transfer is your proof that October was paid.',tg:'Sam’s message backs up that October was paid.',wa:'Mr Hughes says October wasn’t paid. You sent proof on 4 October.',ig:'A former tenant says the landlord painted over the same damp in 2023.',damp2:'Confirm the date on this photo for Daniel.',ward:'Daniel wants to know if this mould has spread.'};
+        const BRC={dnote:'Daniel has drafted your witness statement and needs the exact dates on your damp photos.',inspect:'The letting agent wants to inspect on 10 December. You can ask them for another time.',deposit:'Good news: your deposit is protected, so it can\u2019t be used against the arrears without your agreement.',due:'Your reply to the notice is due Sunday. Daniel needs your reply pack by Friday, so build that first.',dan:'Daniel has drafted your witness statement and needs the exact dates on your damp photos.',let:'The letting agent wants to inspect on 10 December. You can ask them for another time.',call:'Thursday at 10 is your video call with Daniel. Your pack and questions will be on screen.',held:'£350 is held safely for that call and only released to Daniel afterwards.',dep:'Good news: your deposit is protected, so it can\u2019t be used against the arrears without your agreement.'};
+        const line=id=>BR[id]||String(byId[id][8]).split('. ')[0]+'.';
+        const shown=s.more?todayIds:todayIds.slice(0,4),wpos=id=>{const r=byId[id];return LY.m[id]?LY.m[id].main:wpg(r);};
+        this._brief=['due','dnote','inspect','call','held','deposit'];this._wpos=wpos;
+        const tcards=shown.map(id=>{const r=byId[id],k=r[2],c=r[10],isDue=id==='due';const MET={due:['Due Sun 13 Dec','#b3261e'],insp:['Wed 10 Dec, 11:00','#8a6200'],call:['Thu 11 Dec, 10:00','#8a6200']}[id]||['Needs you','#8a6200'];
+          return {title:k==='convo'?c.who:r[3],line:line(id),meta:MET[0],metaC:MET[1],ic:isDue?'6':k==='convo'?c.ab:k==='photo'?'▣':k==='pay'?'£':k==='date'?'◷':k==='note'?'✎':'≡',icBg:isDue?'#fdf3f2':k==='photo'&&P[id]?P[id].img:k==='convo'?'#252525':'#f6efdf',icFg:isDue?'#b3261e':k==='convo'||k==='photo'?'#fff':'#8a6200',icR:k==='convo'?'50%':'12px',icSz:isDue?'24px':'14px',icFont:isDue?"'Libre Caslon Text', Georgia, serif":'Inter, sans-serif',
+            aria:'Show '+r[3]+' on the map',doneAria:'Mark '+r[3]+' as done',tf:s.fly[id]||'translate(0px, 0px) scale(1)',op:s.fly[id]?0:1,ring:s.sel===id||(s.brief>0&&this._brief[s.brief-1]===id)?'0 0 0 3px #c48a00':'0 0 0 0 transparent',
+            go:()=>{const w=wpos(id);this.animTo({z:4.4,fx:w[0],fy:w[1]},{sel:id,selG:null,hov:null});this.later(()=>{const q=this._pos&&this._pos[id],st=this.state;if(q&&st.sel===id)this.animTo({fx:st.fx+(q[0]-50)/st.z,fy:st.fy+(q[1]-50)/st.z},null,360);},600);},
+            done:e=>{const el=e.currentTarget.closest('[data-tc]'),q=this._pos&&this._pos[id];let tf='translate(60px, 0px) scale(.4)';if(el&&q&&this.st){const a=el.getBoundingClientRect(),b=this.st.getBoundingClientRect();tf='translate('+Math.round(b.left+q[0]/100*b.width-(a.left+a.width/2))+'px, '+Math.round(b.top+q[1]/100*b.height-(a.top+a.height/2))+'px) scale(.05)';}
+              this.setState({fly:{...this.state.fly,[id]:tf}});this.later(()=>{this.setState({done:[...this.state.done,id]});this.say('Done. “'+r[3]+'” is back in your case map.');},560);}};});
+        const steps=this._brief.length+1,bi=s.brief;
+        return {todayN:todayIds.length,tcards,hasMore:todayIds.length>4,moreLbl:s.more?'Show fewer':'+'+(todayIds.length-4)+' more',toggleMore:()=>set({more:!s.more}),allDone:todayIds.length===0,
+          briefOn:bi>=0,briefStep:(bi+1)+' of '+steps,briefLine:bi===0?'Good morning, Amira. Here is what is in your week.':bi>0&&this._brief[bi-1]?BRC[this._brief[bi-1]]:'',
+          briefDots:Array.from({length:steps},(_,i)=>({w:i===bi?22:8,bg:i<=bi?'#fff':'rgba(255,255,255,.3)'})),briefPlayIc:s.bp?'▶':'❚❚',briefPlayAria:s.bp?'Resume briefing':'Pause briefing',briefNextLbl:bi>=steps-1?'Finish':'Next',
+          briefStart:()=>this.briefGo(0),briefNext:()=>this.briefGo(this.state.brief+1),briefToggle:()=>{const p=!this.state.bp;this.setState({bp:p});if(!p)this.briefTimer();else clearTimeout(this._bt);},briefClose:()=>{clearTimeout(this._bt);this.setState({brief:-1,sel:null,focus:null});}};})(),
+      ask,upload:()=>upload(),openMap:()=>this.switchTo('map'),needN:all.filter(r=>stOf(r)==='need').length,
+      hasToast:!!s.toast,toast:s.toast,
+      ovX:orow?'0%':'105%',o,closeOv:()=>set({open:null,warn:false}),
+      draft:s.draft,onDraft:e=>set({draft:e.target.value,warn:false}),warn:s.warn,warnWord,
+      sendDraft:()=>{const d=s.draft.trim();if(!d)return;if(RISK.test(d))return set({warn:true});sendNow();},sendNow,
+      askDaniel:()=>{set({draft:'',warn:false});this.say('Sent to Daniel to check before it goes');},editMsg:()=>set({warn:false}),
+      togglePack:()=>{const id=s.open;if(s.pack.includes(id)){set({pack:s.pack.filter(x=>x!==id)});this.say('Removed from your reply pack');}else addPack(id);},
+      askThis:()=>{const r=orow;if(r)pushMsgs([{me:1,txt:'What does “'+r[3]+'” mean for my case?'},{me:0,txt:r[8],refs:linksOf(r[0]).slice(0,3)}]);},
+      openSrc:()=>this.say(plat?'In the live app this opens the conversation in '+plat:'In the live app this opens the original file'),
+      fillMiss:()=>{const r=orow;if(!r)return;this.setState({gone:[...this.state.gone,r[0]]});upload(['',r[1],r[1]==='P'?'photo':r[1]==='M'?'pay':r[1]==='N'?'note':'doc',r[3],'New',r[3]==='A photo of the mould today'?'Just uploaded · your phone':'Just uploaded','new',r[7],'Uploaded just now and filed where it belongs. Daniel will see it in his next review.',['Uploaded today']]);},
+      dropMiss:()=>{const r=orow;if(!r)return;set({gone:[...s.gone,r[0]],open:null});this.say('Got it. I won’t suggest that again.');},
+      chatX:s.chat?'0%':'105%',closeChat:()=>set({chat:false}),
+      msgs:s.msgs.map(m=>({al:m.me?'flex-end':'flex-start',bg:m.me?'#f2f1ec':'transparent',pad:m.me?'10px 14px':'0',txt:m.txt,refs:(m.refs||[]).filter(id=>byId[id]).map(ref)}))
+    };
+  }
+}
+</script>
+</body>
+</html>

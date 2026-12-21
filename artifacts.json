@@ -40,6 +40,14 @@
       "code": "5Y48UH4T",
       "added": "2026-12-16",
       "updated": "2026-12-16"
+    },
+    "talk-and-snap-intake": {
+      "title": "Talk & Snap Intake",
+      "description": "",
+      "visibility": "private",
+      "code": "JAPJRJU4",
+      "added": "2026-12-21",
+      "updated": "2026-12-21"
     }
   }
 }
