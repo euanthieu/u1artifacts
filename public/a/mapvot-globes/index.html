@@ -1222,12 +1222,12 @@ p{margin:0}
 html,body{touch-action:pan-x pan-y}
 body.fsm{overflow:hidden}
 body.app .fsx{display:none!important}
-body.fsm .phone-fit{position:fixed;inset:0;justify-self:stretch!important;align-self:stretch!important;z-index:9999;width:auto!important;height:auto!important;background:#0B1626}
-body.fsm .phone{padding:0;border-radius:0;background:none;box-shadow:none;width:390px;height:844px}
-body.fsm .phone::after{display:none}
-body.fsm .screen{border-radius:0}
-body.fsm .sb{visibility:hidden}
-body.fsm .fsx{display:grid;place-items:center;position:fixed;z-index:10001;right:max(12px,env(safe-area-inset-right,0px));top:max(8px,env(safe-area-inset-top,0px));width:30px;height:30px;border-radius:50%;background:rgba(29,53,87,.78);color:#F1FAEE;box-shadow:0 6px 16px rgba(0,0,0,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+body.fsm .fs-t{position:fixed;inset:0;justify-self:stretch!important;align-self:stretch!important;z-index:9999;width:auto!important;height:auto!important;background:#0B1626}
+body.fsm .fs-t .phone{padding:0;border-radius:0;background:none;box-shadow:none;width:390px;height:844px}
+body.fsm .fs-t .phone::after{display:none}
+body.fsm .fs-t .screen{border-radius:0}
+body.fsm .fs-t .sb{visibility:hidden}
+body.fsm .fsx-old{display:grid;place-items:center;position:fixed;z-index:10001;right:max(12px,env(safe-area-inset-right,0px));top:max(8px,env(safe-area-inset-top,0px));width:30px;height:30px;border-radius:50%;background:rgba(29,53,87,.78);color:#F1FAEE;box-shadow:0 6px 16px rgba(0,0,0,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 [hidden]{display:none!important}
 /* ===== v4: calm palette. Cards carry news, not colour ===== */
 .gw canvas{transition:filter .7s ease}
@@ -1541,6 +1541,29 @@ body{background:#17090B}
 .gv8 .vic{background:radial-gradient(90% 60% at 50% 45%,#F0124C,#8A0026)}.gv8 .vic.f{background:linear-gradient(180deg,#fff,#FFD6E0)}
 
 @media (max-width:480px){body.fsm #gsw{left:10px;transform:none}#gsw button{padding:0 12px;font-size:12.5px}}
+
+/* ---- deck, swipe and full screen ---- */
+.rd .screen:not(.s-open) .backv{top:178px!important}
+.deck{display:contents}.dn,.fsbar{display:none}
+.fs-b,.dn-fs{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:22px;font-weight:700;cursor:pointer}
+.fs-b{align-self:center;margin-top:8px;height:34px;padding:0 14px;font-size:12.5px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28)}.fs-b:hover{background:rgba(255,255,255,.2)}
+:is(.fs-b,.dn button,.fsbar button):focus-visible{outline:2px solid #fff;outline-offset:2px}
+body.fsm .fs-t{background:#17171A}body.fsm .fs-t .bfx{inset:0;border-radius:0}
+body.fsm .fsbar{display:flex;align-items:center;gap:2px;position:fixed;z-index:10001;top:max(5px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);height:40px;padding:0 3px;border-radius:20px;background:rgba(23,23,26,.92);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 6px 16px rgba(0,0,0,.35);touch-action:none;user-select:none;-webkit-user-select:none}
+.fsbar button{width:40px;height:40px;display:grid;place-items:center;background:none;border:0;color:#fff;cursor:pointer}.fsbar span{min-width:128px;text-align:center;font-size:12px;color:#C6C6CC;white-space:nowrap}.fsbar b{color:#fff;font-size:13px}#fs-x{border-left:1px solid rgba(255,255,255,.22)}
+body.fsm .phone-fit:not(.fs-t){overflow:hidden}
+@media (min-aspect-ratio:3/4){body.fsm .fsbar{left:auto;right:16px;top:16px;transform:none}}
+@media (max-width:760px){
+ .intro{order:3}
+ .deck{grid-column:1/-1;position:relative;display:flex;min-width:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-16px;padding-inline:10vw}.deck::-webkit-scrollbar{display:none}
+ .deck .duo,.deck .quad{display:contents}.deck figure{flex:0 0 80vw!important;scroll-snap-align:center;scroll-snap-stop:always}
+ .deck .fs-b{display:none}
+ body:not(.fsm) .deck :is(.mir-fit,.phone-fit),body:not(.fsm) .deck :is(.mir-fit,.phone-fit) *{touch-action:pan-x pan-y!important}
+ .dn{grid-column:1/-1;display:grid;justify-items:center;gap:4px;margin-top:-14px}.dn p{font-size:13.5px;color:#DDBFB9}.dn b{color:#fff}
+ .dn-r{display:flex;align-items:center}.dn-r>button{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:#fff}
+ .dots{display:flex}.dots button{width:26px;height:44px;display:grid;place-items:center;background:none;border:0;padding:0}.dots button::before{content:"";width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.35);transition:width .2s,background .2s}.dots [aria-current]::before{width:20px;background:#fff}
+ .dn-fs{height:46px;padding:0 24px;font-size:15px;background:#D91F2D;color:#fff;border:0}
+}
 </style>
 
 
@@ -1569,9 +1592,9 @@ body{background:#17090B}
           <button class="try-b hot" id="bt-end" type="button">End the cycle</button>
       </div></div>
     </section>
-    <div class="duo" id="duo"><figure><figcaption><b>Poster red</b><span>Flat red, bold type, black buttons</span></figcaption><div class="mir-fit gv rd gv7 lt" data-mir="7" aria-hidden="true"><div class="phone"><div class="screen"></div><div class="bfx"></div></div></div></figure><figure><figcaption><b>Arena red</b><span>Near-black, glowing crimson, sharp corners</span></figcaption><div class="mir-fit gv rd gv3" data-mir="3" aria-hidden="true"><div class="phone"><div class="screen"></div><div class="bfx"></div></div></div></figure></div>
-    <div class="quad" id="trio"><figure><figcaption><b>Ruby Pearl</b><span>Light grey globe, darker grey land</span></figcaption><div class="mir-fit gv rd gv8 lt gv10" data-mir="10" aria-hidden="true"><div class="phone"><div class="screen"></div><div class="bfx"></div></div></div></figure><figure><figcaption><b>Ruby Graphite</b><span>Charcoal globe, grey land</span></figcaption><div class="mir-fit gv rd gv8 lt gv11" data-mir="11" aria-hidden="true"><div class="phone"><div class="screen"></div><div class="bfx"></div></div></div></figure><figure><figcaption><b>Ruby Map</b><span>White sea, black land</span></figcaption><div class="mir-fit gv rd gv8 lt gv12" data-mir="12" aria-hidden="true"><div class="phone"><div class="screen"></div><div class="bfx"></div></div></div></figure><figure><figcaption><b>Ruby Satellite</b><span>Real terrain in black and white</span></figcaption><div class="mir-fit gv rd gv8 lt gv13" data-mir="13" aria-hidden="true"><div class="phone"><div class="screen"></div><div class="bfx"></div></div></div></figure></div>
-    <div class="quad"><figure><figcaption><b>Paper</b><span>White globe on a blue-grey background</span></figcaption><div class="mir-fit gv gv1" data-mir="1" aria-hidden="true"><div class="phone"><div class="screen"></div></div></div></figure><figure><figcaption><b>Ink</b><span>Black globe on a slate background</span></figcaption><div class="mir-fit gv gv2" data-mir="2" aria-hidden="true"><div class="phone"><div class="screen"></div></div></div></figure><figure><figcaption><b>Current</b><span>Default. Satellite, then navy and teal</span></figcaption><div class="phone-fit" id="fit">
+    <div class="deck" id="deck"><div class="duo" id="duo"><figure><figcaption><b>Poster red</b><span>Flat red, bold type, black buttons</span><button class="fs-b" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button></figcaption><div class="mir-fit gv rd gv7 lt" data-mir="7" aria-hidden="true"><div class="phone"><div class="screen"></div><div class="bfx"></div></div></div></figure><figure><figcaption><b>Arena red</b><span>Near-black, glowing crimson, sharp corners</span><button class="fs-b" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button></figcaption><div class="mir-fit gv rd gv3" data-mir="3" aria-hidden="true"><div class="phone"><div class="screen"></div><div class="bfx"></div></div></div></figure></div>
+    <div class="quad" id="trio"><figure><figcaption><b>Ruby Pearl</b><span>Light grey globe, darker grey land</span><button class="fs-b" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button></figcaption><div class="mir-fit gv rd gv8 lt gv10" data-mir="10" aria-hidden="true"><div class="phone"><div class="screen"></div><div class="bfx"></div></div></div></figure><figure><figcaption><b>Ruby Graphite</b><span>Charcoal globe, grey land</span><button class="fs-b" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button></figcaption><div class="mir-fit gv rd gv8 lt gv11" data-mir="11" aria-hidden="true"><div class="phone"><div class="screen"></div><div class="bfx"></div></div></div></figure><figure><figcaption><b>Ruby Map</b><span>White sea, black land</span><button class="fs-b" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button></figcaption><div class="mir-fit gv rd gv8 lt gv12" data-mir="12" aria-hidden="true"><div class="phone"><div class="screen"></div><div class="bfx"></div></div></div></figure><figure><figcaption><b>Ruby Satellite</b><span>Real terrain in black and white</span><button class="fs-b" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button></figcaption><div class="mir-fit gv rd gv8 lt gv13" data-mir="13" aria-hidden="true"><div class="phone"><div class="screen"></div><div class="bfx"></div></div></div></figure></div>
+    <div class="quad"><figure><figcaption><b>Paper</b><span>White globe on a blue-grey background</span><button class="fs-b" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button></figcaption><div class="mir-fit gv gv1" data-mir="1" aria-hidden="true"><div class="phone"><div class="screen"></div></div></div></figure><figure><figcaption><b>Ink</b><span>Black globe on a slate background</span><button class="fs-b" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button></figcaption><div class="mir-fit gv gv2" data-mir="2" aria-hidden="true"><div class="phone"><div class="screen"></div></div></div></figure><figure><figcaption><b>Current</b><span>Default. Satellite, then navy and teal</span><button class="fs-b" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button></figcaption><div class="phone-fit" id="fit">
       <button class="fsx" id="fsx" type="button" aria-label="Exit full screen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <div class="phone" id="phone">
         <div class="screen s-welcome" id="main">
@@ -1581,7 +1604,9 @@ body{background:#17090B}
           <div class="sb" aria-hidden="true"><span>9:41</span><span class="sb-r"><i style="width:3px;height:8px"></i><i style="width:3px;height:10px"></i><i style="width:3px;height:12px"></i><i style="width:22px;height:11px;border-radius:3px;margin-left:4px"></i></span></div>
         </div>
       </div>
-    </div></figure></div>
+    </div></figure></div></div>
+    <div class="dn" id="dn"><p id="dn-t" aria-live="polite"></p><div class="dn-r"><button type="button" data-go="-1" aria-label="Previous look"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots" id="dots"></div><button type="button" data-go="1" aria-label="Next look"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><button class="dn-fs" id="dn-fs" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button></div>
+    <div class="fsbar" id="fsbar"><button type="button" data-go="-1" aria-label="Previous look"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="fs-t"></span><button type="button" data-go="1" aria-label="Next look"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" id="fs-x" aria-label="Exit full screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   </div>
   <section class="screens" aria-labelledby="sc-h">
     <div class="sc-head"><span class="mono try-l">Screens</span><h2 id="sc-h">Every state, one globe</h2><p>Each still is rendered from the live prototype. Tap one to open it in the phone.</p></div>
@@ -2731,21 +2756,17 @@ function fillStrip(out){[...stripEl.children].forEach((b,i)=>{const o=out[i];if(
   b.querySelector(".shot-f").innerHTML=`<span class="phone" inert aria-hidden="true"><span class="${o.cls}" style="display:block"><span class="gw" style="display:block"><img class="snap" src="${o.img}" alt=""><span class="pins" style="display:block">${clean(o.pins)}</span><span class="${o.mcls}" style="display:block">${clean(o.marks)}</span></span><span class="ui" style="display:block">${clean(o.ui)}</span>${SB}</span></span>`})}
 /* fit phone */
 const fit=document.getElementById("fit");
-function fitPhone(){const scr=phone.querySelector(".screen");if(document.body.classList.contains("fsm")){const vw=innerWidth,vh=innerHeight;if(vw/vh<.75){const k=Math.min(vw/390,vh/780),w=Math.round(vw/k),h=Math.round(vh/k);phone.style.transform=`scale(${k.toFixed(4)})`;phone.style.width=scr.style.width=w+"px";phone.style.height=scr.style.height=h+"px";if(window.G&&G.resize)G.resize(w,h);return}const k=Math.min(vw/390,vh/844);if(scr.style.height){phone.style.height=scr.style.height=phone.style.width=scr.style.width="";if(window.G&&G.resize)G.resize(390,844)}phone.style.transform=`translate(${((vw-390*k)/2).toFixed(1)}px,${((vh-844*k)/2).toFixed(1)}px) scale(${k.toFixed(4)})`;fit.style.width="";fit.style.height="";return}if(scr.style.height){phone.style.height=scr.style.height=phone.style.width=scr.style.width="";if(window.G&&G.resize)G.resize(390,844)}const avail=Math.min(innerWidth-32,fit.parentElement.clientWidth);let sc=1;
-  {const room=document.getElementById("trio").clientWidth,sm=innerWidth<=760;sc=sm?Math.min(.8,innerWidth*.74/414):innerWidth<=1080?Math.min(.9,(innerWidth-80)/2/414):Math.min(.85,(Math.min(1320,innerWidth-32)-84)/4/414)}
+let MSW=0,MSK=.7;const mSc=()=>{if(innerWidth!==MSW){MSW=innerWidth;MSK=Math.max(.5,Math.min(.8,innerWidth*.74/414,(innerHeight-236)/868))}return MSK};
+function fitPhone(){if(document.body.classList.contains("fsm")&&/^(INPUT|TEXTAREA)$/.test(document.activeElement?.nodeName||""))return;fitMain();const F=window.FSF,p=F&&F!==fit&&F.querySelector(".phone");if(p)for(const k of ["width","height","transform"])p.style[k]=phone.style[k]}
+function fitMain(){const scr=phone.querySelector(".screen");if(document.body.classList.contains("fsm")){const vw=innerWidth,vh=innerHeight;if(vw/vh<.75){const k=Math.min(vw/390,vh/780),w=Math.round(vw/k),h=Math.round(vh/k);phone.style.transform=`scale(${k.toFixed(4)})`;phone.style.width=scr.style.width=w+"px";phone.style.height=scr.style.height=h+"px";if(window.G&&G.resize)G.resize(w,h);return}const k=Math.min(vw/390,vh/844);if(scr.style.height){phone.style.height=scr.style.height=phone.style.width=scr.style.width="";if(window.G&&G.resize)G.resize(390,844)}phone.style.transform=`translate(${((vw-390*k)/2).toFixed(1)}px,${((vh-844*k)/2).toFixed(1)}px) scale(${k.toFixed(4)})`;fit.style.width="";fit.style.height="";return}if(scr.style.height){phone.style.height=scr.style.height=phone.style.width=scr.style.width="";if(window.G&&G.resize)G.resize(390,844)}const avail=Math.min(innerWidth-32,fit.parentElement.clientWidth);let sc=1;
+  {const room=document.getElementById("trio").clientWidth,sm=innerWidth<=760;sc=sm?mSc():innerWidth<=1080?Math.min(.9,(innerWidth-80)/2/414):Math.min(.85,(Math.min(1320,innerWidth-32)-84)/4/414)}
   phone.style.transform=`scale(${sc})`;fit.style.width=414*sc+"px";fit.style.height=868*sc+"px";
-  const s2=innerWidth<=760?Math.min(.8,innerWidth*.74/414):innerWidth<=1080?Math.min(.9,(innerWidth-80)/2/414):Math.min(1,Math.max(.62,(innerHeight-110)/868),(Math.min(1320,innerWidth-32)-360-88)/2/414);
-  document.querySelectorAll(".mir-fit").forEach(f=>{const g=+f.dataset.mir,k=g===7||g===3?s2:sc;f.style.width=414*k+"px";f.style.height=868*k+"px";f.firstElementChild.style.transform=`scale(${k})`})}
+  const s2=innerWidth<=760?mSc():innerWidth<=1080?Math.min(.9,(innerWidth-80)/2/414):Math.min(1,Math.max(.62,(innerHeight-110)/868),(Math.min(1320,innerWidth-32)-360-88)/2/414);
+  document.querySelectorAll(".mir-fit").forEach(f=>{const g=+f.dataset.mir,k=g===7||g===3?s2:sc;f.style.width=414*k+"px";f.style.height=868*k+"px";const p=f.firstElementChild;p.style.width=p.style.height="";p.style.transform=`scale(${k})`})}
 addEventListener("resize",fitPhone);
 ["gesturestart","gesturechange"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
-{const fsOn=on=>{document.body.classList.toggle("fsm",on);fitPhone();window.dispatchEvent(new Event("resize"))};
-  document.getElementById("fsgo").addEventListener("click",()=>{fsOn(true);try{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen({navigationUI:"hide"});if(r&&r.catch)r.catch(()=>{})}catch(e){}});
-  document.getElementById("fsx").addEventListener("click",()=>{fsOn(false);try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}});
-  document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&document.body.classList.contains("fsm"))fsOn(false)});
-  addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("fsm"))fsOn(false)});
-  // opened from the home screen: go straight to the full-screen app, nothing to exit to
-  if(navigator.standalone||matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches){document.body.classList.add("app");fsOn(true)}};fitPhone();
+fitPhone();
 render();
 
 /* ================= globe ================= */
@@ -3317,6 +3338,7 @@ const TEAL=/#0F8B8D|#2A9D9F|#5BB5B6|#A8DADC|rgb\(15, 139, 141\)|rgb\(42, 157, 15
 const hue9=v=>v.replace(TEAL,x=>/5BB5B6|91, 181|A8DADC/i.test(x)?"#FBD5D6":"#F3A5A8").replace(NAVY,"#8E0710").replace(/#E63946|rgb\(230, 57, 70\)/gi,"#B50A18");
 function hue(v,lite){const k=(lite?"l":"d")+v;if(HX[k])return HX[k];const dk={"#0F8B8D":"#FFF1E6","#2A9D9F":"#E8CDC2","#5BB5B6":"#C4A196","#A8DADC":"#C4A196"},lt={"#0F8B8D":"#2A0D10","#2A9D9F":"#5A2A2E","#5BB5B6":"#80474A","#A8DADC":"#C9A2A0"},rg={"rgb(15, 139, 141)":"#0F8B8D","rgb(42, 157, 159)":"#2A9D9F","rgb(91, 181, 182)":"#5BB5B6"};
   return HX[k]=v.replace(TEAL,x=>{const h=rg[x]||x.toUpperCase();return (lite?lt:dk)[h]||x}).replace(NAVY,lite?"#2A0D10":"#FFE9E2")}
+const deckMode=()=>!window.FSF&&innerWidth<=760;for(const t of ["pointermove","touchmove"])mainEl.addEventListener(t,e=>{if(e.isTrusted&&deckMode())e.stopPropagation()},true);
 let AM=null;const useMir=()=>AM&&AM.on?AM:MIR.find(m=>m.on&&m.n>2)||MIR.find(m=>m.on)||null;
 // where an element shows in the phone being used, not in the main one
 window.vrect=el=>{const r=mainEl.getBoundingClientRect(),m=AM||(r.bottom>0&&r.top<innerHeight?null:useMir()),b=m&&m.from.get(el);return (b||el).getBoundingClientRect()};
@@ -3324,7 +3346,7 @@ window.mirN=()=>AM?AM.n:0;
 const nowMir=()=>{const r=mainEl.getBoundingClientRect();return AM||(r.bottom>0&&r.top<innerHeight?null:useMir())},ofocus=HTMLElement.prototype.focus;
 HTMLElement.prototype.focus=function(o){if(!mainEl.contains(this))return ofocus.call(this,o);const m=nowMir();if(!m)return ofocus.call(this,{preventScroll:true});
   if(!/^(INPUT|TEXTAREA)$/.test(this.nodeName))return;const go=n=>{const b=m.from.get(this);if(b&&b.isConnected)ofocus.call(b,{preventScroll:true});else if(n&&this.isConnected)setTimeout(()=>go(n-1),40)};go(8)};
-function mirDraw(){for(const m of MIR){if(!m.cx||!m.on)continue;uni.gv.value=m.n;renderer.render(scene,camera);const c=m.cx.canvas;if(c.width!==cv.width||c.height!==cv.height){c.width=cv.width;c.height=cv.height}else m.cx.clearRect(0,0,c.width,c.height);m.cx.drawImage(cv,0,0)}uni.gv.value=0}
+function mirDraw(){for(const m of MIR){if(!m.cx||!(window.FSF?m.f===window.FSF:m.on))continue;uni.gv.value=m.n;renderer.render(scene,camera);const c=m.cx.canvas;if(c.width!==cv.width||c.height!==cv.height){c.width=cv.width;c.height=cv.height}else m.cx.clearRect(0,0,c.width,c.height);m.cx.drawImage(cv,0,0)}uni.gv.value=0}
 function morph(a,b,m,root,lite){TO.set(b,a);if(m.n>2){if(m.lt)lite=true;m.from.set(a,b);if(!lite&&a.nodeType===1&&a.classList.contains("lk")&&!a.classList.contains("root"))lite=true}else m.from.set(a,b); // a: real node, b: its copy
   if(a.nodeType!==1){if(b.data!==a.data)b.data=a.data;return}
   const canvas=a===cv;
@@ -3338,7 +3360,7 @@ function morph(a,b,m,root,lite){TO.set(b,a);if(m.n>2){if(m.lt)lite=true;m.from.s
     morph(x,y,m,false,lite);x=nx;y=y.nextSibling}
   while(y){const n=y.nextSibling;b.removeChild(y);y=n}
   if(SCR.has(a)){if(b.scrollLeft!==a.scrollLeft)b.scrollLeft=a.scrollLeft;if(b.scrollTop!==a.scrollTop)b.scrollTop=a.scrollTop}}
-function mirSync(){for(const m of MIR)if(m.on||!m.cx)morph(mainEl,m.scr,m,true)}
+function mirSync(){for(const m of MIR)if((window.FSF?m.f===window.FSF:m.on)||!m.cx)morph(mainEl,m.scr,m,true)}
 const SCR=new WeakSet();mainEl.addEventListener("scroll",e=>{if(e.target.nodeType===1)SCR.add(e.target)},true);
 const goWorld=()=>{demo("list");const x=mainEl.querySelector('[data-act="unsel"]');if(x)x.click()},gw0=document.getElementById("goworld");
 gw0.addEventListener("click",goWorld);setInterval(()=>{const w=view()==="list"&&!!S.world&&!S.welcome;gw0.classList.toggle("on",w);if(w)document.querySelector(".try-b[data-demo=list]").classList.remove("on")},200);setTimeout(goWorld,1200);
@@ -3351,7 +3373,7 @@ for(const m of MIR){let hold=null;
     hold={id:e.pointerId,el,took,x:e.clientX,y:e.clientY,moved:false,sc:el.closest(".ui")?scroller(el):null,ly:e.clientY,lx:e.clientX}});
   const scroller=el=>{for(;el&&el!==mainEl;el=el.parentElement){const o=getComputedStyle(el);if(/auto|scroll/.test(o.overflowY)&&el.scrollHeight>el.clientHeight+1||/auto|scroll/.test(o.overflowX)&&el.scrollWidth>el.clientWidth+1)return el}return null};
   m.f.addEventListener("pointermove",e=>{if(!hold||hold.id!==e.pointerId)return;if(Math.hypot(e.clientX-hold.x,e.clientY-hold.y)>8)hold.moved=true;
-    if(hold.took)send(cv,e,"pointermove");else if(hold.sc){const k=m.scr.getBoundingClientRect().width/m.scr.offsetWidth;hold.sc.scrollTop-=(e.clientY-hold.ly)/k;hold.sc.scrollLeft-=(e.clientX-hold.lx)/k}hold.ly=e.clientY;hold.lx=e.clientX});
+    if(hold.took)deckMode()||send(cv,e,"pointermove");else if(hold.sc){const k=m.scr.getBoundingClientRect().width/m.scr.offsetWidth;hold.sc.scrollTop-=(e.clientY-hold.ly)/k;hold.sc.scrollLeft-=(e.clientX-hold.lx)/k}hold.ly=e.clientY;hold.lx=e.clientX});
   const end=e=>{if(!hold||hold.id!==e.pointerId)return;const h=hold;hold=null;if(h.took){send(cv,e,e.type);return}send(h.el,e,e.type);
     if(!h.moved&&e.type==="pointerup"){const f=h.el.closest("input,textarea,select");if(f){const b=m.from.get(f);if(b){ofocus.call(b,{preventScroll:true});if(f.nodeName==="SELECT")try{b.showPicker()}catch(_){}}}else h.el.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true,...pos(e)}))}};
   for(const ty of ["input","change"])m.f.addEventListener(ty,e=>{const a=TO.get(e.target);if(!a)return;e.stopPropagation();a.value=e.target.value;a.dispatchEvent(new Event(ty,{bubbles:true}))});
@@ -3360,6 +3382,24 @@ for(const m of MIR){let hold=null;
   m.f.addEventListener("wheel",e=>{const el=TO.get(e.target);if(!el)return;const sc=el.closest(".ui")&&scroller(el);if(sc){e.preventDefault();sc.scrollTop+=e.deltaY;return}
     if(!el.dispatchEvent(new WheelEvent("wheel",{bubbles:true,cancelable:true,deltaY:e.deltaY,...pos(e)})))e.preventDefault()},{passive:false})}
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* deck: swipe between looks on a phone, any look full screen everywhere */
+{const deck=document.getElementById("deck"),FIG=[...deck.querySelectorAll("figure")],nm=i=>FIG[i].querySelector("figcaption b").textContent,box=i=>FIG[i].querySelector(".mir-fit,.phone-fit"),dots=document.getElementById("dots"),B=document.body;let cur=0,py=0;
+  dots.innerHTML=FIG.map((_,i)=>`<button type="button" data-i="${i}" aria-label="${nm(i)}"></button>`).join("");
+  const mark=i=>{cur=i;[...dots.children].forEach((d,k)=>k===i?d.setAttribute("aria-current","true"):d.removeAttribute("aria-current"));document.getElementById("dn-t").innerHTML=`Swipe to compare · <b>${i+1} of ${FIG.length}</b>`;document.getElementById("fs-t").innerHTML=`<b>${nm(i)}</b> ${i+1}/${FIG.length}`};
+  const left=i=>FIG[i].offsetLeft-deck.offsetLeft-(deck.clientWidth-FIG[i].offsetWidth)/2,to=(i,b)=>{if(deck.scrollWidth>deck.clientWidth)deck.scrollTo({left:left(i),behavior:b||(still?"auto":"smooth")})};
+  let raf=0;deck.addEventListener("scroll",()=>{if(raf||window.FSF)return;raf=requestAnimationFrame(()=>{raf=0;let b=0,d=1e9;FIG.forEach((f,i)=>{const x=Math.abs(left(i)-deck.scrollLeft);if(x<d){d=x;b=i}});if(b!==cur)mark(b)})},{passive:true});
+  const full=i=>{const was=window.FSF;if(!was)py=scrollY;else{was.classList.remove("fs-t");const p=was.querySelector(".phone");if(p!==phone)p.style.width=p.style.height=""}
+    if(document.activeElement&&document.activeElement!==B)document.activeElement.blur();const f=window.FSF=box(i);mark(i);f.classList.add("fs-t");B.classList.add("fsm");AM=MIR.find(m=>m.f===f)||null;fitPhone()};
+  const out=()=>{if(!window.FSF)return;window.FSF.classList.remove("fs-t");window.FSF=null;B.classList.remove("fsm");fitPhone();to(cur,"auto");scrollTo(0,py);try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}};
+  const go=i=>{full(i);try{const r=!document.fullscreenElement&&document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen({navigationUI:"hide"});if(r&&r.catch)r.catch(()=>{})}catch(e){}};
+  const step=d=>{const i=(cur+d+FIG.length)%FIG.length;if(window.FSF)full(i);else{mark(i);to(i)}};
+  document.addEventListener("click",e=>{const t=e.target,b=t.closest(".fs-b"),g=t.closest("[data-go]");if(b)go(FIG.indexOf(b.closest("figure")));else if(t.closest("#dn-fs,#fsgo"))go(cur);else if(g)step(+g.dataset.go);else if(t.closest("#fs-x"))out();else if(t.closest("#dots button"))to(+t.closest("button").dataset.i)});
+  const bar=document.getElementById("fsbar");let bx=null;bar.addEventListener("pointerdown",e=>{bx=e.clientX});addEventListener("pointerup",e=>{if(bx===null)return;const d=e.clientX-bx;bx=null;if(Math.abs(d)>40)step(d<0?1:-1)});
+  document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)out()});
+  addEventListener("keydown",e=>{if(!window.FSF||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.nodeName))return;if(e.key==="Escape")out();else if(e.key==="ArrowRight")step(1);else if(e.key==="ArrowLeft")step(-1)});
+  document.addEventListener("focusout",()=>{if(window.FSF)setTimeout(fitPhone,350)});
+  addEventListener("resize",()=>{if(!window.FSF)to(cur,"auto")});
+  mark(0);if(navigator.standalone||matchMedia("(display-mode: standalone)").matches){B.classList.add("app");full(0)}}
 window.strike=(side,pts,id)=>{for(const m of MIR){if(m.n<3||!m.on)continue;const fx=m.f.querySelector(".bfx"),box=fx.getBoundingClientRect(),k=box.width/fx.offsetWidth||1;
   const at=el=>{const r=el.getBoundingClientRect();return [(r.left+r.width/2-box.left)/k,(r.top+r.height/2-box.top)/k]};
   const card=m.scr.querySelector(`.mk.lk[data-node="${CSS.escape(id)}"]:not([hidden])`)||m.scr.querySelector(".mk.lk.root"),bar=m.scr.querySelector(".spl .bt-b u"),num=m.scr.querySelector(side==="for"?".spl .bt-f b":".spl .bt-a b");if(!card||!bar)continue;

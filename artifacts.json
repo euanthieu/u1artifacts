@@ -52,7 +52,7 @@
     "mapvot-globes": {
       "title": "MapVot globe comparison",
       "description": "Red battle looks and quieter globes for MapVot, side by side",
-      "visibility": "private",
+      "visibility": "public",
       "code": "9XYW5H5J",
       "added": "2026-12-26",
       "updated": "2026-12-26"
