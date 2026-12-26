@@ -48,6 +48,14 @@
       "code": "JAPJRJU4",
       "added": "2026-12-21",
       "updated": "2026-12-21"
+    },
+    "mapvot-globes": {
+      "title": "MapVot globe comparison",
+      "description": "Red battle looks and quieter globes for MapVot, side by side",
+      "visibility": "private",
+      "code": "9XYW5H5J",
+      "added": "2026-12-26",
+      "updated": "2026-12-26"
     }
   }
 }
